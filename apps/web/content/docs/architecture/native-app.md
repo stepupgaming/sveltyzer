@@ -93,7 +93,17 @@ graph LR
     "frontendDist": "../dist"
   },
   "app": {
-    "windows": [{ "title": "Catalyzer", "width": 800, "height": 600 }],
+    "windows": [
+      {
+        "label": "main",
+        "title": "Catalyzer",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 720,
+        "minHeight": 520,
+        "decorations": false
+      }
+    ],
     "security": { "csp": null }
   },
   "bundle": {
@@ -111,6 +121,26 @@ graph LR
 ```
 
 In dev mode, Tauri runs `pnpm dev` and points the webview at `localhost:3000`. In production, it runs `pnpm build` and loads static files from `dist/`.
+
+## Titlebar
+
+The window has no native decorations. The app draws its own 38px titlebar (`packages/core/src/components/layout/titlebar.svelte`) with a hairline bottom border, in the app's background colour. The whole bar is the drag region, and double-clicking it maximizes the window. On Windows and Linux it also holds the minimize, maximize and close buttons. On macOS, `tauri.macos.conf.json` turns decorations back on with `"titleBarStyle": "Overlay"`, so the native traffic lights sit over the bar's left edge.
+
+The bar only renders inside the Tauri desktop app. On the web and on mobile it renders nothing. While it is shown, it sets `--titlebar-height` on `<html>`, which the app shell and the sidebar use to start below it. The window permissions it needs are in `capabilities/default.json`:
+
+```json title="src-tauri/capabilities/default.json"
+"permissions": [
+  "core:default",
+  "opener:default",
+  "core:window:allow-start-dragging",
+  "core:window:allow-internal-toggle-maximize",
+  "core:window:allow-minimize",
+  "core:window:allow-toggle-maximize",
+  "core:window:allow-close"
+]
+```
+
+To go back to the system titlebar, set `"decorations": true` and remove `<Titlebar />` from `app-layout.svelte`.
 
 ## Rust Backend
 

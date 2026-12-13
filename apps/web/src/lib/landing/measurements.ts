@@ -8,6 +8,6 @@ export const measurements = {
   binaryMb: "4.4",
   /** Process start to first contentful paint, warm start (first launch: 0.6 s). */
   firstPaintS: "0.4",
-  /** Private memory of the app and its WebView2 processes, 8 s after launch. */
-  idleMemoryMb: "165",
+  /** Private memory of the app and its WebView2 processes, 8 s after launch, default 1100 by 720 window. */
+  idleMemoryMb: "178",
 } as const;

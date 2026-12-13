@@ -115,5 +115,9 @@
   "notification_center_export_time": "昨天",
   "notification_center_version_title": "新版本发布",
   "notification_center_version_description": "检查最新版本以获取新功能和改进。",
-  "notification_center_version_time": "2 天前"
+  "notification_center_version_time": "2 天前",
+  "titlebar_minimize": "最小化",
+  "titlebar_maximize": "最大化",
+  "titlebar_restore": "还原",
+  "titlebar_close": "关闭"
 }

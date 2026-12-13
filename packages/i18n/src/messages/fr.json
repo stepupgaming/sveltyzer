@@ -115,5 +115,9 @@
   "notification_center_export_time": "Hier",
   "notification_center_version_title": "Nouvelle version",
   "notification_center_version_description": "Consultez la dernière version pour découvrir de nouvelles fonctionnalités et améliorations.",
-  "notification_center_version_time": "il y a 2 jours"
+  "notification_center_version_time": "il y a 2 jours",
+  "titlebar_minimize": "Réduire",
+  "titlebar_maximize": "Agrandir",
+  "titlebar_restore": "Restaurer",
+  "titlebar_close": "Fermer"
 }

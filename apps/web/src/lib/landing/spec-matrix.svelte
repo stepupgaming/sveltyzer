@@ -48,7 +48,7 @@
 <section class="border-y bg-card">
   <div class="mx-auto max-w-300 px-6 py-20 lg:py-28">
     <SectionHead
-      index="02"
+      index="03"
       label="Specification"
       lede="Each of these is wired up in the template today, not left as a TODO."
       title="What comes in the template."

@@ -115,5 +115,9 @@
   "notification_center_export_time": "Ontem",
   "notification_center_version_title": "Nova versão lançada",
   "notification_center_version_description": "Verifique a versão mais recente para novos recursos e melhorias.",
-  "notification_center_version_time": "2 dias atrás"
+  "notification_center_version_time": "2 dias atrás",
+  "titlebar_minimize": "Minimizar",
+  "titlebar_maximize": "Maximizar",
+  "titlebar_restore": "Restaurar",
+  "titlebar_close": "Fechar"
 }

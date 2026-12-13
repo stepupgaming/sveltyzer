@@ -8,7 +8,7 @@
     useThemeTransition,
   } from "@workspace/core/hooks/use-theme-transition.svelte";
   import { cn } from "@workspace/ui/lib/utils";
-  import { cubicOut } from "svelte/easing";
+  import { expoOut } from "svelte/easing";
   import { crossfade } from "svelte/transition";
 
   let { class: className }: { class?: string } = $props();
@@ -24,13 +24,13 @@
   const selected = $derived(themeState.theme ?? "system");
 
   // Slides the active pill between buttons (like motion's shared layoutId).
-  const [send, receive] = crossfade({ duration: 250, easing: cubicOut });
+  const [send, receive] = crossfade({ duration: 190, easing: expoOut });
 </script>
 
 {#if mounted.current}
   <div
     class={cn(
-      "inline-flex items-center gap-1 rounded-full border border-border bg-background p-1 backdrop-blur-sm",
+      "inline-flex items-center gap-0.5 rounded-md border border-border bg-background p-0.5",
       className
     )}
   >
@@ -40,7 +40,7 @@
       <button
         aria-label={`Switch to ${mode.value} mode`}
         class={cn(
-          "relative z-10 flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors duration-200",
+          "relative z-10 flex size-7 cursor-pointer items-center justify-center rounded-sm transition-colors",
           isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground/70"
         )}
         onclick={(e) => themeState.handleThemeChange(mode.value, e)}
@@ -48,7 +48,7 @@
       >
         {#if isActive}
           <span
-            class="absolute inset-0 rounded-full bg-background shadow-sm ring-1 ring-border"
+            class="absolute inset-0 rounded-sm bg-card shadow-xs ring-1 ring-border-strong"
             in:receive={{ key: "mode-switch-indicator" }}
             out:send={{ key: "mode-switch-indicator" }}
           ></span>

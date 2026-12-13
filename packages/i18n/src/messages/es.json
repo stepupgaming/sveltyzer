@@ -115,5 +115,9 @@
   "notification_center_export_time": "Ayer",
   "notification_center_version_title": "Nueva versión lanzada",
   "notification_center_version_description": "Consulte la última versión para conocer las nuevas funciones y mejoras.",
-  "notification_center_version_time": "hace 2 días"
+  "notification_center_version_time": "hace 2 días",
+  "titlebar_minimize": "Minimizar",
+  "titlebar_maximize": "Maximizar",
+  "titlebar_restore": "Restaurar",
+  "titlebar_close": "Cerrar"
 }

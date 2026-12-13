@@ -115,5 +115,9 @@
   "notification_center_export_time": "Dün",
   "notification_center_version_title": "Yeni Sürüm Yayınlandı",
   "notification_center_version_description": "Yeni özellikler ve iyileştirmeler için en son sürümü kontrol edin.",
-  "notification_center_version_time": "2 gün önce"
+  "notification_center_version_time": "2 gün önce",
+  "titlebar_minimize": "Simge durumuna küçült",
+  "titlebar_maximize": "Ekranı kapla",
+  "titlebar_restore": "Önceki boyuta getir",
+  "titlebar_close": "Kapat"
 }

@@ -8,7 +8,7 @@
   import { Button } from "@workspace/ui/components/button";
 
   let shape = $state<DemoShape>("torusKnot");
-  let autoRotate = $state(true);
+  let autoRotate = $state(false);
 
   // Lazy, so three.js only loads once this page is opened. The app's single
   // canvas (<SceneHost> in the layout) draws it over the viewport below.
@@ -22,10 +22,10 @@
 <div class="flex h-full min-h-0 flex-1 flex-col gap-4 p-4 pb-28 md:pb-4">
   <div class="flex flex-wrap items-end justify-between gap-3">
     <div class="space-y-1">
-      <h1 class="text-2xl font-semibold tracking-tight">3D</h1>
+      <h1 class="font-heading text-2xl font-semibold tracking-[-0.02em]">3D</h1>
       <p class="text-muted-foreground text-sm">
-        Built with Threlte. Drag to orbit, scroll to zoom, click a shape. Colors
-        follow your theme.
+        Built with Threlte. Vermilion enamel, chalk ceramic and borosilicate
+        glass. Drag to orbit, scroll to zoom, click an object.
       </p>
     </div>
     <div class="flex flex-wrap gap-2">

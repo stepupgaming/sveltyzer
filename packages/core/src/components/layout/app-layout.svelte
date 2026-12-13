@@ -5,6 +5,7 @@
   import AppHeader from "@workspace/core/components/layout/app-header.svelte";
   import AppSidebar from "@workspace/core/components/layout/app-sidebar.svelte";
   import HotkeysRegistrar from "@workspace/core/components/layout/hotkeys-registrar.svelte";
+  import Titlebar from "@workspace/core/components/layout/titlebar.svelte";
   import MobileBottomNav from "@workspace/core/components/navigation/mobile-bottom-nav.svelte";
   import { navigationData } from "@workspace/core/config/navigation";
   import {
@@ -21,8 +22,9 @@
   setAppNavigation(nav);
 </script>
 
+<Titlebar />
 <Sidebar.Provider
-  class="h-screen pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+  class="h-screen pt-[calc(env(safe-area-inset-top)+var(--titlebar-height))] pb-[env(safe-area-inset-bottom)]"
 >
   <HotkeysRegistrar {nav} />
   <AppSidebar />

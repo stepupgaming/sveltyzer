@@ -92,7 +92,7 @@
       "rounded-none bg-transparent p-2",
       "**:data-[slot=command-input-wrapper]:p-0!",
       "**:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0",
-      "**:data-[slot=input-group]:h-9! **:data-[slot=input-group]:rounded-md **:data-[slot=input-group]:border-input **:data-[slot=input-group]:bg-input/50",
+      "**:data-[slot=input-group]:h-9! **:data-[slot=input-group]:rounded-md **:data-[slot=input-group]:border-transparent **:data-[slot=input-group]:bg-input-well",
       isMobile.current && "h-full"
     )}
   >
@@ -248,7 +248,7 @@
             <div class="ml-auto flex items-center gap-1">
               {#each palette.slice(0, 5) as color, index (`${themeItem.name}-${index}`)}
                 <div
-                  class="h-3 w-3 rounded-full border border-border"
+                  class="size-3 rounded-xs border border-border"
                   data-slot="command-shortcut"
                   style:background-color={color}
                 ></div>
@@ -261,7 +261,7 @@
   </Command.Root>
 
   <div
-    class="absolute inset-x-0 bottom-0 z-20 hidden h-10 items-center justify-between rounded-b-xl border-border border-t bg-muted/50 px-4 font-medium text-muted-foreground text-xs md:flex"
+    class="absolute inset-x-0 bottom-0 z-20 hidden h-10 items-center justify-between rounded-b-lg border-border border-t bg-muted/60 px-4 font-mono text-[11px] text-muted-foreground md:flex"
   >
     <div class="flex items-center gap-2">
       <Kbd>
@@ -299,7 +299,7 @@
 {:else}
   <Dialog.Root bind:open={getOpen, setOpen}>
     <Dialog.Content
-      class="top-[15%] translate-y-0 overflow-hidden rounded-xl border-none bg-background bg-clip-padding p-0 pb-10 shadow-2xl ring-4 ring-border/80 sm:max-w-lg"
+      class="top-[15%] translate-y-0 overflow-hidden rounded-lg border-none bg-background/90 bg-clip-padding p-0 pb-10 shadow-lg ring-1 ring-border backdrop-blur-[8px] sm:max-w-lg"
       showCloseButton={false}
     >
       <Dialog.Header class="sr-only">

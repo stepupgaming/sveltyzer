@@ -35,7 +35,7 @@
     {#each colorSwatches as swatch (swatch.name + swatch.bg)}
       <div
         class={cn(
-          "group/swatch relative ml-1 h-full flex-1 rounded-lg border transition-all duration-300 ease-in-out first:ml-0",
+          "group/swatch relative ml-1 h-full flex-1 rounded-sm border transition-[flex-grow] duration-190 first:ml-0",
           "hover:grow-[1.5]"
         )}
         style:background-color={swatch.bg}
@@ -44,12 +44,12 @@
           class={cn(
             "absolute inset-0 flex items-center justify-center",
             "opacity-0 group-hover/swatch:opacity-100",
-            "transition-opacity duration-300 ease-in-out",
+            "transition-opacity",
             "pointer-events-none -rotate-90 whitespace-nowrap tracking-wider"
           )}
         >
           <span
-            class="rounded-md bg-black/50 px-2 py-0.5 font-medium text-white text-xs shadow-xs backdrop-blur-sm"
+            class="rounded-xs bg-[#1c1917] px-1.5 py-0.5 font-mono text-[10px] text-white uppercase tracking-[0.08em]"
           >
             {swatch.name}
           </span>

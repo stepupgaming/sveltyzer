@@ -54,13 +54,13 @@ Most are built on Radix UI primitives. Exceptions: `card`, `input`, `breadcrumb`
   </Tab>
   <Tab value="SVGs">
 
-Brand and platform SVG icons as React components.
+Brand and platform icons as Svelte components in `components/svgs/`.
 
 | Icon | Source |
 |---|---|
-| `biome.tsx`, `nextjs.tsx`, `react.tsx`, `rust.tsx`, `tauri.tsx`, `turborepo.tsx` | Tech stack logos |
-| `tailwindcss.tsx`, `motion.tsx`, `radixUi.tsx` | Library logos |
-| `windows.tsx`, `linux.tsx`, `apple.tsx`, `android.tsx` | Platform icons |
+| `svelte.svelte`, `sveltekit.svelte`, `vite.svelte`, `tauri.svelte`, `rust.svelte`, `turborepo.svelte`, `biome.svelte` | Tech stack logos |
+| `tailwindcss.svelte`, `shadcn-svelte.svelte`, `three.svelte`, `threlte.svelte`, `github.svelte` | Library and service logos |
+| `windows.svelte`, `linux.svelte`, `apple.svelte`, `android.svelte` | Platform icons |
 
   </Tab>
 </Tabs>

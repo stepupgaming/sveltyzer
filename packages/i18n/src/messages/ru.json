@@ -115,5 +115,9 @@
   "notification_center_export_time": "Вчера",
   "notification_center_version_title": "Новая версия",
   "notification_center_version_description": "Проверьте последнюю версию на наличие новых функций и улучшений.",
-  "notification_center_version_time": "2 дня назад"
+  "notification_center_version_time": "2 дня назад",
+  "titlebar_minimize": "Свернуть",
+  "titlebar_maximize": "Развернуть",
+  "titlebar_restore": "Восстановить",
+  "titlebar_close": "Закрыть"
 }

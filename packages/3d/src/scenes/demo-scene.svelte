@@ -2,30 +2,29 @@
   Showcase scene. Show it with <SceneViewport> (it runs inside the app's shared
   canvas); it doesn't create a canvas itself.
 
-  A hero shape in the middle (click it to switch shape) with two smaller shapes
-  beside it (click to change their color). Every color comes from the app
-  theme and follows light/dark mode and the color theme. Floating and
-  auto-rotation are turned off when the user prefers reduced motion.
+  A studio still life in three materials (design.md section 10): a hero in
+  glazed vermilion enamel (click it to switch shape), a matte chalk ceramic
+  sphere (click to change its glaze) and a clear borosilicate glass ring
+  (IOR 1.47, click to change its tint). The enamel follows the theme's primary
+  color. Nothing moves on its own unless auto-rotate is on, and hover and
+  shape changes snap instantly when the user prefers reduced motion.
 -->
 <script lang="ts">
   import { T, useThrelte } from "@threlte/core";
   import {
     ContactShadows,
-    Float,
     interactivity,
     OrbitControls,
     RoundedBoxGeometry,
   } from "@threlte/extras";
-  import { type Snippet, untrack } from "svelte";
-  import { prefersReducedMotion, Spring } from "svelte/motion";
-  import { PMREMGenerator, WebGLRenderer } from "three";
+  import { untrack } from "svelte";
+  import { expoOut } from "svelte/easing";
+  import { prefersReducedMotion, Tween } from "svelte/motion";
+  import { DoubleSide, PMREMGenerator, WebGLRenderer } from "three";
   import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
   import type {} from "../lib/interactivity-types";
   import { type DemoShape, nextDemoShape } from "../lib/shapes";
-  import {
-    type ThemeColorName,
-    useThemeColors,
-  } from "../lib/theme-colors.svelte";
+  import { useThemeColors } from "../lib/theme-colors.svelte";
 
   interface Props {
     /** Slowly orbit the camera. Ignored when reduced motion is preferred. */
@@ -38,7 +37,7 @@
 
   let {
     shape = $bindable("torusKnot"),
-    autoRotate = true,
+    autoRotate = false,
     onshapechange,
   }: Props = $props();
 
@@ -68,7 +67,7 @@
   });
 
   $effect(() => {
-    scene.environmentIntensity = theme.dark ? 0.55 : 0.9;
+    scene.environmentIntensity = theme.dark ? 0.7 : 0.75;
     invalidate();
   });
 
@@ -86,15 +85,17 @@
     };
   });
 
-  const heroScale = new Spring(1, { stiffness: 0.15, damping: 0.35 });
-  const leftScale = new Spring(1, { stiffness: 0.15, damping: 0.35 });
-  const rightScale = new Spring(1, { stiffness: 0.15, damping: 0.35 });
+  // Damped snaps, no springs: 190ms on the spec's expo-out curve.
+  const snap = { duration: 190, easing: expoOut };
+  const heroScale = new Tween(1, snap);
+  const leftScale = new Tween(1, snap);
+  const rightScale = new Tween(1, snap);
 
   $effect(() => {
-    const opts = { instant: !motion };
-    heroScale.set(hovered === "hero" ? 1.08 : 1, opts);
-    leftScale.set(hovered === "left" ? 1.15 : 1, opts);
-    rightScale.set(hovered === "right" ? 1.15 : 1, opts);
+    const opts = motion ? {} : { duration: 0 };
+    heroScale.set(hovered === "hero" ? 1.04 : 1, opts);
+    leftScale.set(hovered === "left" ? 1.06 : 1, opts);
+    rightScale.set(hovered === "right" ? 1.06 : 1, opts);
   });
 
   // Pop the hero in when its shape changes.
@@ -107,19 +108,24 @@
     if (!motion) {
       return;
     }
-    heroScale.set(0.6, { instant: true });
-    heroScale.set(hovered === "hero" ? 1.08 : 1);
+    heroScale.set(0.9, { duration: 0 });
+    heroScale.set(hovered === "hero" ? 1.04 : 1, { duration: 340 });
   });
 
-  const palette: ThemeColorName[] = [
-    "chart1",
-    "chart2",
-    "chart3",
-    "primary",
-    "accent",
-  ];
-  let leftColor = $state(1);
-  let rightColor = $state(2);
+  // Ceramic glazes: chalk, stone, kiln, then the theme's enamel.
+  const glazes = ["#ece7e0", "#a8a29e", "#292524"] as const;
+  // Glass tints: clear, smoke, a faint vermilion cast. On porcelain, clear
+  // glass needs a mineral body or it vanishes into the background.
+  const tints = $derived(
+    theme.dark
+      ? (["#ffffff", "#a8a29e", "#ffb79e"] as const)
+      : (["#b8b1a8", "#78716c", "#ff9a75"] as const)
+  );
+  let glaze = $state(0);
+  let tint = $state(0);
+  const ceramic = $derived(
+    glaze < glazes.length ? glazes[glaze] : theme.primary
+  );
 
   const enter = (target: Target) => (e: { stopPropagation: () => void }) => {
     e.stopPropagation();
@@ -139,6 +145,8 @@
     const deps = [
       shape,
       theme.primary,
+      ceramic,
+      tint,
       heroScale.current,
       leftScale.current,
       rightScale.current,
@@ -148,23 +156,6 @@
     }
   });
 </script>
-
-{#snippet floating(children: Snippet, speed: number, seed: number)}
-  {#if motion}
-    <Float
-      {speed}
-      {seed}
-      floatIntensity={1.5}
-      floatingRange={[-0.08, 0.12]}
-      rotationIntensity={0.6}
-      rotationSpeed={1}
-    >
-      {@render children()}
-    </Float>
-  {:else}
-    {@render children()}
-  {/if}
-{/snippet}
 
 <T.PerspectiveCamera makeDefault position={[0, 1.4, cameraZ]} fov={38}>
   <OrbitControls
@@ -180,20 +171,17 @@
   />
 </T.PerspectiveCamera>
 
+<!-- High-key softbox: a key from above right, a neutral fill, no colored light. -->
 <T.HemisphereLight
   color={theme.background}
   groundColor={theme.muted}
-  intensity={0.5}
-/>
-<T.DirectionalLight position={[4, 6, 3]} intensity={theme.dark ? 1.4 : 1.8} />
-<T.DirectionalLight
-  position={[-5, 2, -4]}
   intensity={0.6}
-  color={theme.primary}
 />
+<T.DirectionalLight position={[4, 7, 3]} intensity={theme.dark ? 1.6 : 1.5} />
+<T.DirectionalLight position={[-5, 3, -4]} intensity={0.5} color="#fff4ec" />
 
-<!-- Hero -->
-{#snippet hero()}
+<!-- Hero: glazed vermilion enamel -->
+<T.Group position={[0, 0.35, 0]}>
   <!-- Keyed: swapping only the geometry child leaves the mesh empty. -->
   {#key shape}
     <T.Mesh
@@ -219,70 +207,71 @@
       {/if}
       <T.MeshPhysicalMaterial
         color={theme.primary}
-        roughness={0.22}
-        metalness={0.1}
+        roughness={0.28}
+        metalness={0}
         clearcoat={1}
-        clearcoatRoughness={0.15}
+        clearcoatRoughness={0.04}
         flatShading={shape === "icosahedron"}
       />
     </T.Mesh>
   {/key}
-{/snippet}
-<T.Group position={[0, 0.35, 0]}> {@render floating(hero, 1.2, 1)} </T.Group>
+</T.Group>
 
-<!-- Left: sphere -->
-{#snippet left()}
+<!-- Left: matte chalk ceramic -->
+<T.Group position={[-2.2, -0.65, 0.5]}>
   <T.Mesh
     scale={leftScale.current}
     onpointerenter={enter("left")}
     onpointerleave={leave("left")}
     onclick={(e) => {
       e.stopPropagation();
-      leftColor = (leftColor + 1) % palette.length;
+      glaze = (glaze + 1) % (glazes.length + 1);
     }}
   >
-    <T.SphereGeometry args={[0.45, 48, 32]} />
-    <T.MeshStandardMaterial
-      color={theme[palette[leftColor] ?? "chart1"]}
-      roughness={0.35}
-      metalness={0.05}
-    />
+    <T.SphereGeometry args={[0.5, 64, 48]} />
+    <T.MeshStandardMaterial color={ceramic} roughness={0.92} metalness={0} />
   </T.Mesh>
-{/snippet}
-<T.Group position={[-2.3, -0.3, 0.4]}>
-  {@render floating(left, 1.6, 2)}
 </T.Group>
 
-<!-- Right: torus -->
-{#snippet right()}
+<!-- Right: clear borosilicate glass, real wall thickness at IOR 1.47 -->
+<T.Group position={[1.05, -0.45, 2]}>
   <T.Mesh
-    rotation={[Math.PI / 3, 0.3, 0]}
+    rotation={[-0.25, -0.35, 0]}
     scale={rightScale.current}
     onpointerenter={enter("right")}
     onpointerleave={leave("right")}
     onclick={(e) => {
       e.stopPropagation();
-      rightColor = (rightColor + 1) % palette.length;
+      tint = (tint + 1) % tints.length;
     }}
   >
-    <T.TorusGeometry args={[0.42, 0.17, 32, 96]} />
-    <T.MeshStandardMaterial
-      color={theme[palette[rightColor] ?? "chart2"]}
-      roughness={0.3}
-      metalness={0.15}
+    <T.TorusGeometry args={[0.5, 0.2, 48, 128]} />
+    <!-- Clear glass without three's transmission pass, which renders black
+         through the shared transparent canvas: a thin transparent body with a
+         clear coat, so the reflections carry the material. -->
+    <T.MeshPhysicalMaterial
+      color={tints[tint]}
+      transparent
+      opacity={theme.dark ? 0.14 : 0.3}
+      side={DoubleSide}
+      depthWrite={false}
+      ior={1.47}
+      roughness={0.02}
+      metalness={0}
+      clearcoat={1}
+      clearcoatRoughness={0}
+      specularIntensity={1}
+      envMapIntensity={2.4}
     />
   </T.Mesh>
-{/snippet}
-<T.Group position={[2.3, -0.2, -0.3]}>
-  {@render floating(right, 1.4, 3)}
 </T.Group>
 
 <ContactShadows
   bind:this={shadows}
   position.y={-1.15}
   scale={9}
-  blur={2.4}
-  far={3}
-  opacity={theme.dark ? 0.7 : 0.45}
+  blur={1.1}
+  far={2}
+  opacity={theme.dark ? 0.75 : 0.5}
   frames={motion ? Number.POSITIVE_INFINITY : 1}
 />

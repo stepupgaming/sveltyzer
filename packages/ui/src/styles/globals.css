@@ -16,6 +16,8 @@
  * Light = Porcelain workbench, dark = Crucible. Vermilion is the single signal colour.
  */
 :root {
+  /* Height of the desktop titlebar; set to 38px by <Titlebar> inside Tauri. */
+  --titlebar-height: 0px;
   /* Spec tokens (design.md §9), for custom components. */
   --svz-bg: #faf9f7;
   --svz-surface: #ffffff;
@@ -342,4 +344,10 @@
   ::view-transition-new(root) {
     animation: none;
   }
+}
+
+/* Toasts: hard-edge sheet shadow instead of svelte-sonner's blurred one (design.md section 6). */
+[data-sonner-toaster] [data-sonner-toast].cn-toast {
+  border-radius: var(--radius-md);
+  box-shadow: var(--svz-shadow-sheet);
 }

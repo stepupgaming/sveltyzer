@@ -115,5 +115,9 @@
   "notification_center_export_time": "昨日",
   "notification_center_version_title": "新バージョンリリース",
   "notification_center_version_description": "新機能と改善のための最新バージョンを確認してください。",
-  "notification_center_version_time": "2日前"
+  "notification_center_version_time": "2日前",
+  "titlebar_minimize": "最小化",
+  "titlebar_maximize": "最大化",
+  "titlebar_restore": "元に戻す",
+  "titlebar_close": "閉じる"
 }

@@ -26,7 +26,7 @@
 
 <section class="mx-auto max-w-300 px-6 py-20 lg:py-28">
   <SectionHead
-    index="03"
+    index="04"
     label="Measurements"
     lede="Measured on one Windows 11 desktop on 13 December 2026. Your numbers will move with hardware and with what your app loads."
     title="The shell stays small."

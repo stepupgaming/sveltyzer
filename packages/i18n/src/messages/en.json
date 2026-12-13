@@ -115,5 +115,9 @@
   "notification_center_export_time": "Yesterday",
   "notification_center_version_title": "New Version Released",
   "notification_center_version_description": "Check the latest version for new features and improvements.",
-  "notification_center_version_time": "2 days ago"
+  "notification_center_version_time": "2 days ago",
+  "titlebar_minimize": "Minimize",
+  "titlebar_maximize": "Maximize",
+  "titlebar_restore": "Restore",
+  "titlebar_close": "Close"
 }

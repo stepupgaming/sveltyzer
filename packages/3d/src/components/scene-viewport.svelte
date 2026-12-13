@@ -69,7 +69,7 @@
 <div
   bind:this={element}
   data-scene-viewport
-  class="bg-card relative overflow-hidden rounded-xl border shadow-sm {className}"
+  class="bg-card relative overflow-hidden rounded-lg border shadow-xs {className}"
 >
   {#if error !== undefined}
     <div
@@ -83,7 +83,7 @@
     </div>
   {:else if !ready}
     <div
-      class="text-muted-foreground absolute inset-0 grid place-items-center text-sm"
+      class="text-muted-foreground absolute inset-0 grid place-items-center font-mono text-xs uppercase tracking-[0.08em]"
     >
       {#if loading}
         {@render loading()}

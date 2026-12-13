@@ -12,7 +12,7 @@
 <section class="border-t bg-card">
   <div class="mx-auto max-w-300 px-6 py-20 lg:py-28">
     <SectionHead
-      index="04"
+      index="05"
       label="Install"
       lede="Node 20+, pnpm 10 and, for native builds, the Rust toolchain. pnpm dev starts the web app and the desktop app side by side."
       title="Start from the template."

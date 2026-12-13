@@ -45,7 +45,6 @@ A server-rendered Next.js app that hosts the landing page, web app, documentatio
       <File name="request.ts" />
     </Folder>
     <Folder name="lib">
-      <File name="animations.ts" />
       <File name="detect-platform.ts" />
       <File name="github-releases.ts" />
       <File name="source.ts" />
@@ -193,7 +192,6 @@ Connects MDX content to the docs UI. The `icon` function resolves frontmatter `i
 
 | File | What it provides |
 |---|---|
-| `animations.ts` | Shared Motion animation presets for landing page transitions |
 | `detect-platform.ts` | User-agent based OS detection for the download page |
 | `github-releases.ts` | Fetches release assets from the GitHub API for download links |
 | `source.ts` | Fumadocs content source loader (see Documentation System above) |

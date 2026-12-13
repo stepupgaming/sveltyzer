@@ -3,6 +3,7 @@
   import HeroSection from "#lib/landing/hero-section.svelte";
   import Install from "#lib/landing/install.svelte";
   import Pipeline from "#lib/landing/pipeline.svelte";
+  import Showcase from "#lib/landing/showcase.svelte";
   import SpecMatrix from "#lib/landing/spec-matrix.svelte";
   import SpecSheet from "#lib/landing/spec-sheet.svelte";
 
@@ -21,6 +22,7 @@
 <main>
   <HeroSection latestVersion={data.latestVersion} />
   <Pipeline />
+  <Showcase />
   <SpecMatrix />
   <SpecSheet />
   <Install />

@@ -40,10 +40,10 @@
   data-direction={dir}
   class={cn(
 		"bg-popover text-popover-foreground group/drawer-content z-50 flex h-auto flex-col text-sm outline-none",
-		dir === "bottom" && "max-h-[80vh] rounded-t-xl border-t",
-		dir === "top" && "max-h-[80vh] rounded-b-xl border-b",
-		dir === "left" && "w-3/4 rounded-r-xl border-r sm:max-w-sm",
-		dir === "right" && "w-3/4 rounded-l-xl border-l sm:max-w-sm",
+		dir === "bottom" && "max-h-[80vh] rounded-t-lg border-t",
+		dir === "top" && "max-h-[80vh] rounded-b-lg border-b",
+		dir === "left" && "w-3/4 rounded-r-lg border-r sm:max-w-sm",
+		dir === "right" && "w-3/4 rounded-l-lg border-l sm:max-w-sm",
 		className
 	)}
   {...restProps}
