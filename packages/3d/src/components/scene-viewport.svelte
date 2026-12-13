@@ -2,7 +2,7 @@
   Shows a 3D scene in the app's shared canvas (see <SceneHost>). Renders a
   placeholder card; the canvas is positioned over it while it's mounted.
 
-    <SceneViewport load={() => import("@workspace/3d/scenes/demo-scene.svelte")} props={{ shape }} />
+    <SceneViewport load={() => import("@workspace/3d/scenes/lab-scene.svelte")} props={{ heat }} />
 
   Pass `load` (lazy, keeps three.js out of the page chunk) or `scene` (a
   component you already imported). The scene must not create its own Canvas.

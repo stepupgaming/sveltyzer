@@ -1,18 +1,13 @@
 <script lang="ts">
   import SceneViewport from "@workspace/3d/components/scene-viewport.svelte";
-  import {
-    DEMO_SHAPE_LABELS,
-    type DemoShape,
-    nextDemoShape,
-  } from "@workspace/3d/lib/shapes";
   import { Button } from "@workspace/ui/components/button";
 
-  let shape = $state<DemoShape>("torusKnot");
+  let heat = $state(true);
   let autoRotate = $state(false);
 
   // Lazy, so three.js only loads once this page is opened. The app's single
   // canvas (<SceneHost> in the layout) draws it over the viewport below.
-  const loadDemo = () => import("@workspace/3d/scenes/demo-scene.svelte");
+  const loadDemo = () => import("@workspace/3d/scenes/lab-scene.svelte");
 </script>
 
 <svelte:head>
@@ -24,17 +19,18 @@
     <div class="space-y-1">
       <h1 class="font-heading text-2xl font-semibold tracking-[-0.02em]">3D</h1>
       <p class="text-muted-foreground text-sm">
-        Built with Threlte. Vermilion enamel, chalk ceramic and borosilicate
-        glass. Drag to orbit, scroll to zoom, click an object.
+        The Sveltyzer elixir, built with Threlte. Click the flask to turn the
+        heat on or off. Drag to orbit, scroll to zoom.
       </p>
     </div>
     <div class="flex flex-wrap gap-2">
       <Button
-        variant="outline"
+        variant={heat ? "secondary" : "outline"}
         size="sm"
-        onclick={() => (shape = nextDemoShape(shape))}
+        aria-pressed={heat}
+        onclick={() => (heat = !heat)}
       >
-        Shape: {DEMO_SHAPE_LABELS[shape]}
+        Heat: {heat ? "on" : "off"}
       </Button>
       <Button
         variant={autoRotate ? "secondary" : "outline"}
@@ -49,7 +45,7 @@
 
   <SceneViewport
     load={loadDemo}
-    props={{ shape, autoRotate, onshapechange: (next: DemoShape) => (shape = next) }}
+    props={{ heat, autoRotate, onheatchange: (next: boolean) => (heat = next) }}
     class="min-h-[24rem] flex-1 md:min-h-[32rem]"
   />
 </div>

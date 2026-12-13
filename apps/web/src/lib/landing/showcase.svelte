@@ -43,7 +43,7 @@
           </span>
         </div>
         <img
-          alt="The Sveltyzer demo app in light mode, showing the sidebar and the 3D page with a vermilion torus knot, a chalk sphere and a glass ring."
+          alt="The Sveltyzer demo app in light mode, showing the sidebar and the 3D page: a glass flask of glowing vermilion elixir boiling on a hot plate."
           class="block h-auto w-full dark:hidden"
           decoding="async"
           height={SHOT_HEIGHT}
@@ -52,7 +52,7 @@
           width={SHOT_WIDTH}
         >
         <img
-          alt="The Sveltyzer demo app in dark mode, showing the sidebar and the 3D page with a vermilion torus knot, a chalk sphere and a glass ring."
+          alt="The Sveltyzer demo app in dark mode, showing the sidebar and the 3D page: a glass flask of glowing vermilion elixir boiling on a hot plate."
           class="hidden h-auto w-full dark:block"
           decoding="async"
           height={SHOT_HEIGHT}
