@@ -140,8 +140,7 @@
 </svelte:element>
 
 <style>
-  /* Hide children until the group starts animating, so there is no flash of
-             final content between server render and hydration. */
+  /* Hidden until the group animates: no flash of final content before hydration. */
   [data-animated-group="pending"] > :global(*) {
     opacity: 0;
   }

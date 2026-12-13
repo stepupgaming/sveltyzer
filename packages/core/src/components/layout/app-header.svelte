@@ -24,10 +24,16 @@
       .join(" ");
   }
 
-  // Translate a path segment when it is a navigation message, else prettify it.
+  // Translate a path segment when it is a navigation message (directly, or via
+  // the top-level nav item it is the URL of, e.g. `3d` → `threeD`), else prettify it.
   const segmentLabel = (segment: string) => {
-    const label = t(segment);
-    return label === segment ? formatSegment(segment) : label;
+    const navItem = navigationData.navMain.find(
+      (item) => item.url === `/${segment}`
+    );
+    const label = t(navItem?.translationKey ?? segment);
+    return label === (navItem?.translationKey ?? segment)
+      ? formatSegment(segment)
+      : label;
   };
 
   const getBreadcrumbHref = (href: string) => {
