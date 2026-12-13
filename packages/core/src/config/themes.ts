@@ -50,21 +50,9 @@ export const themes: {
 }[] = [
   {
     name: "default",
-    label: "Default",
-    lightPalette: [
-      "oklch(0.205 0 0)",
-      "oklch(0.97 0 0)",
-      "oklch(0.97 0 0)",
-      "oklch(0.922 0 0)",
-      "oklch(1 0 0)",
-    ],
-    darkPalette: [
-      "oklch(0.922 0 0)",
-      "oklch(0.371 0 0)",
-      "oklch(0.269 0 0)",
-      "oklch(0.275 0 0)",
-      "oklch(0.145 0 0)",
-    ],
+    label: "Sveltyzer",
+    lightPalette: ["#ff3e00", "#faf9f7", "#f2f0ec", "#e3dfd8", "#1c1917"],
+    darkPalette: ["#ff4d14", "#110f0e", "#1c1917", "#2d2926", "#f5f3ef"],
   },
   {
     name: "amber-minimal",

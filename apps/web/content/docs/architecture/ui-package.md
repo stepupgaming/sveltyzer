@@ -17,7 +17,7 @@ The design system layer. shadcn/ui components, Tailwind themes, global styles, a
     <Folder name="components" defaultOpen>
       <File name="button.tsx, card.tsx, command.tsx, dialog.tsx, drawer.tsx, tabs.tsx, ... (25+ primitives)" />
       <Folder name="landing">
-        <File name="animated-container.tsx, animated-group.tsx, border-beam.tsx, logo-cloud.tsx, text-hover-effect.tsx, ..." />
+        <File name="logo.svelte" />
       </Folder>
       <Folder name="svgs">
         <File name="Brand and platform SVG icons (biome, nextjs, react, tauri, windows, ...)" />
@@ -49,19 +49,7 @@ Most are built on Radix UI primitives. Exceptions: `card`, `input`, `breadcrumb`
   </Tab>
   <Tab value="Landing">
 
-Landing page components. All animations use the Motion library.
-
-| Component | What it does |
-|---|---|
-| `animated-container.tsx` | Scroll-triggered entrance animation wrapper |
-| `animated-group.tsx` | Staggered entrance animations |
-| `border-beam.tsx` | Animated border beam effect |
-| `infinite-slider.tsx` | Auto-scrolling horizontal slider |
-| `logo-cloud.tsx` | Tech logos display |
-| `logo.tsx` | App logo |
-| `progressive-blur.tsx` | Gradient blur overlay |
-| `text-effect.tsx` | Animated text reveal |
-| `text-hover-effect.tsx` | Interactive text hover effect |
+`logo.svelte` is the app logo, used by the landing header, footer and hero readout. The landing sections themselves live in `apps/web/src/lib/landing/`, since only the web app shows them. They use plain CSS transitions on the design tokens, with no animation library.
 
   </Tab>
   <Tab value="SVGs">

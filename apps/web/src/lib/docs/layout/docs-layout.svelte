@@ -41,7 +41,7 @@
   <button
     type="button"
     onclick={() => (searchOpen = true)}
-    class="flex h-8 items-center gap-2 rounded-lg border bg-muted/50 px-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground {className}"
+    class="flex h-8 items-center gap-2 rounded-md border bg-input-well px-2.5 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground {className}"
   >
     <Search class="size-4" />
     <span class="flex-1 text-start">Search docs…</span>
@@ -51,7 +51,7 @@
 
 <div class="min-h-svh bg-background text-foreground">
   <header
-    class="sticky top-0 z-40 h-14 border-b bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/60"
+    class="sticky top-0 z-40 h-14 border-b bg-background/85 backdrop-blur-[8px]"
   >
     <div
       class="mx-auto flex h-full max-w-[96rem] items-center gap-3 px-4 md:px-6"

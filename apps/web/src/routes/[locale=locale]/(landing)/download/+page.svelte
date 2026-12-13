@@ -2,20 +2,13 @@
   import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import { siteConfig } from "@workspace/core/config/site";
   import { Button } from "@workspace/ui/components/button";
-  import AnimatedGroup from "@workspace/ui/components/landing/animated-group.svelte";
-  import Logo from "@workspace/ui/components/landing/logo.svelte";
-  import TextEffect from "@workspace/ui/components/landing/text-effect.svelte";
   import Github from "@workspace/ui/components/svgs/github.svelte";
   import { onMount } from "svelte";
-  import {
-    delayedTransitionVariants,
-    transitionVariants,
-  } from "#lib/landing/animations.ts";
   import {
     detectPlatform,
     type Platform,
   } from "#lib/landing/detect-platform.ts";
-  import GridBackground from "#lib/landing/grid-background.svelte";
+  import { measurements } from "#lib/landing/measurements.ts";
   import PlatformCards from "#lib/landing/platform-cards.svelte";
   import { platformConfig } from "#lib/landing/platform-mappings.ts";
 
@@ -32,13 +25,6 @@
       null
   );
 
-  function scrollToPlatforms(event: MouseEvent) {
-    event.preventDefault();
-    document
-      .getElementById("platforms")
-      ?.scrollIntoView({ behavior: "smooth" });
-  }
-
   const title = `Download ${siteConfig.name}`;
   const description = `Get the latest ${siteConfig.name} build for Windows, macOS, Linux and Android.`;
 </script>
@@ -50,78 +36,70 @@
   <meta property="og:description" content={description}>
 </svelte:head>
 
-<main class="overflow-hidden">
-  <GridBackground class="text-stone-200 dark:text-white/10" />
-  <section class="pt-24 md:pt-36">
-    <div class="mx-auto max-w-6xl px-6 text-center">
-      <AnimatedGroup variants={transitionVariants}>
-        <Logo class="mx-auto size-20" />
-      </AnimatedGroup>
-
-      <TextEffect
-        as="h1"
-        class="mx-auto mt-8 max-w-4xl text-balance text-5xl max-md:font-semibold md:text-7xl lg:mt-16 xl:text-[5.25rem]"
-        preset="fade-in-blur"
-        speedSegment={0.3}
-        text={title}
-      />
-      <TextEffect
-        as="p"
-        class="mx-auto mt-8 max-w-3xl text-balance text-lg"
-        delay={0.5}
-        per="line"
-        preset="fade-in-blur"
-        speedSegment={0.3}
-        text="Get the latest version for your platform. One codebase for Web, Desktop, and Mobile."
-      />
-
-      <AnimatedGroup variants={transitionVariants}>
-        <p class="mt-4 text-muted-foreground text-sm">
-          {#if data.release}
-            Latest release: v{data.release.version}
-          {:else}
-            No release builds yet. Follow the repo on GitHub to get the first
-            one.
-          {/if}
+<main>
+  <section class="border-b">
+    <div
+      class="mx-auto grid max-w-300 gap-12 px-6 pt-28 pb-20 lg:grid-cols-12 lg:gap-6 lg:pt-36"
+    >
+      <div class="lg:col-span-7">
+        <span class="svz-index">Download / Demo app</span>
+        <h1
+          class="mt-5 text-balance font-semibold text-[2.75rem] leading-[1.02] tracking-[-0.035em] md:text-6xl"
+        >
+          The demo app, built for your platform.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-muted-foreground leading-relaxed">
+          This is the template exactly as it ships, compiled by the release
+          workflow. Install it to see the shell, themes and pages running
+          natively.
         </p>
-      </AnimatedGroup>
-
-      <AnimatedGroup
-        class="mt-12 flex flex-col items-center justify-center gap-2 md:flex-row"
-        variants={delayedTransitionVariants}
-      >
-        <Button
-          class="cursor-pointer text-base"
-          href={primaryUrl ?? siteConfig.links.releases}
-          rel={primaryUrl ? undefined : "noopener noreferrer"}
-          target={primaryUrl ? undefined : "_blank"}
-          size="lg"
-        >
-          {#if primaryUrl}
-            <config.icon class="size-5" />
-          {:else}
-            <Github class="size-5" />
-          {/if}
-          <span class="text-nowrap"
-            >{primaryUrl ? config.label : "View releases on GitHub"}</span
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <Button
+            href={primaryUrl ?? siteConfig.links.releases}
+            rel={primaryUrl ? undefined : "noopener noreferrer"}
+            size="lg"
+            target={primaryUrl ? undefined : "_blank"}
           >
-        </Button>
-        <Button
-          class="cursor-pointer text-base"
-          onclick={scrollToPlatforms}
-          size="lg"
-          variant="outline"
-        >
-          <ArrowDown />
-          <span class="text-nowrap">Other Platforms</span>
-        </Button>
-      </AnimatedGroup>
-    </div>
-
-    <AnimatedGroup variants={delayedTransitionVariants}>
-      <div id="platforms">
-        <PlatformCards assets={data.release?.assets ?? {}} />
+            {#if primaryUrl}
+              <config.icon />
+              {config.label}
+            {:else}
+              <Github />
+              View releases on GitHub
+            {/if}
+          </Button>
+          <Button href="#platforms" size="lg" variant="outline">
+            <ArrowDown />
+            All platforms
+          </Button>
+        </div>
       </div>
-    </AnimatedGroup>
+
+      <dl
+        class="self-end rounded-lg border bg-card shadow-xs lg:col-span-4 lg:col-start-9"
+      >
+        <div class="flex items-baseline justify-between border-b px-5 py-4">
+          <dt class="svz-index">Latest release</dt>
+          <dd class="font-mono text-sm tabular-nums">
+            {data.release ? `v${data.release.version}` : "None yet"}
+          </dd>
+        </div>
+        <div class="flex items-baseline justify-between border-b px-5 py-4">
+          <dt class="svz-index">Windows binary</dt>
+          <dd class="font-mono text-sm tabular-nums">
+            {measurements.binaryMb}
+            MB
+          </dd>
+        </div>
+        <div class="flex items-baseline justify-between px-5 py-4">
+          <dt class="svz-index">License</dt>
+          <dd class="font-mono text-sm">MIT</dd>
+        </div>
+      </dl>
+    </div>
   </section>
+
+  <div class="scroll-mt-16" id="platforms">
+    <PlatformCards assets={data.release?.assets ?? {}} />
+  </div>
 </main>

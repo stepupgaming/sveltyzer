@@ -11,117 +11,132 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Sveltyzer default theme: Catalytic Apparatus Modernism (design.md).
+ * Light = Porcelain workbench, dark = Crucible. Vermilion is the single signal colour.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.823);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.823);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.21 0.006 285.885);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.21 0.006 285.885);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
-  --chart-1: oklch(0.871 0.006 286.286);
-  --chart-2: oklch(0.552 0.016 285.938);
-  --chart-3: oklch(0.442 0.017 285.786);
-  --chart-4: oklch(0.37 0.013 285.805);
-  --chart-5: oklch(0.274 0.006 286.033);
+  /* Spec tokens (design.md §9), for custom components. */
+  --svz-bg: #faf9f7;
+  --svz-surface: #ffffff;
+  --svz-surface-inset: #f2f0ec;
+  --svz-text: #1c1917;
+  --svz-text-muted: #57534e;
+  --svz-text-subtle: #9e988e;
+  --svz-border: #e3dfd8;
+  --svz-border-strong: #c9c3b8;
+  --svz-accent: #ff3e00;
+  --svz-accent-hover: #d42e00;
+  --svz-accent-wash: #fff1ec;
+  --svz-accent-ink: #ffffff;
+  --svz-accent-text: #c83000;
+  --svz-success: #0f766e;
+  --svz-warning: #b45309;
+  --svz-info: #1d4ed8;
+  --svz-code-bg: #1c1917;
+  --svz-code-fg: #f5f3ef;
+  --svz-code-border: #2d2926;
+  --svz-shadow-lip: 0 1px 0 rgb(28 25 23 / 0.08);
+  --svz-shadow-fold: 2px 2px 0 rgb(28 25 23 / 0.06);
+  --svz-shadow-sheet: 0 12px 32px -12px rgb(28 25 23 / 0.14);
+  --svz-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --svz-dur-fast: 110ms;
+  --svz-dur-base: 190ms;
+  --svz-dur-slow: 340ms;
+
+  /* shadcn variables, mapped to the spec. */
+  --background: var(--svz-bg);
+  --foreground: var(--svz-text);
+  --card: var(--svz-surface);
+  --card-foreground: var(--svz-text);
+  --popover: var(--svz-surface);
+  --popover-foreground: var(--svz-text);
+  --primary: var(--svz-accent);
+  /* Derived from --primary so every theme in the picker gets them. */
+  --primary-hover: color-mix(in oklch, var(--primary) 84%, black);
+  --primary-foreground: var(--svz-accent-ink);
+  --secondary: var(--svz-surface-inset);
+  --secondary-foreground: var(--svz-text);
+  --muted: var(--svz-surface-inset);
+  --muted-foreground: var(--svz-text-muted);
+  --accent: #ece9e3;
+  --accent-foreground: var(--svz-text);
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: var(--svz-border);
+  --input: var(--svz-border);
+  --input-well: var(--muted);
+  --ring: var(--svz-accent);
+  --link: color-mix(in oklch, var(--primary) 80%, black);
+  --chart-1: var(--svz-accent);
+  --chart-2: #57534e;
+  --chart-3: #9e988e;
+  --chart-4: #c9c3b8;
+  --chart-5: var(--svz-success);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.21 0.006 285.885);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.705 0.015 286.067);
+  --sidebar: var(--svz-surface-inset);
+  --sidebar-foreground: var(--svz-text);
+  --sidebar-primary: var(--svz-accent);
+  --sidebar-primary-foreground: var(--svz-accent-ink);
+  --sidebar-accent: #e6e2db;
+  --sidebar-accent-foreground: var(--svz-text);
+  --sidebar-border: var(--svz-border);
+  --sidebar-ring: var(--svz-accent);
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-heading:
+    "Instrument Sans Variable", "Instrument Sans", "Inter Variable",
+    ui-sans-serif, system-ui, sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  /* Hard-edge elevation: a 1px lip, a 0-blur fold, and one tight sheet shadow for overlays. */
+  --shadow-2xs: var(--svz-shadow-lip);
+  --shadow-xs: var(--svz-shadow-lip);
+  --shadow-sm: var(--svz-shadow-lip);
+  --shadow: var(--svz-shadow-lip), var(--svz-shadow-fold);
+  --shadow-md: var(--svz-shadow-lip), var(--svz-shadow-fold);
+  --shadow-lg: var(--svz-shadow-sheet);
+  --shadow-xl: var(--svz-shadow-sheet);
+  --shadow-2xl: var(--svz-shadow-sheet);
+  --letter-spacing: 0em;
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
 
 .dark {
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.92 0.004 286.32);
-  --primary-foreground: oklch(0.21 0.006 285.885);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.871 0.006 286.286);
-  --chart-2: oklch(0.552 0.016 285.938);
-  --chart-3: oklch(0.442 0.017 285.786);
-  --chart-4: oklch(0.37 0.013 285.805);
-  --chart-5: oklch(0.274 0.006 286.033);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-  --shadow-md:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-  --shadow-lg:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-  --shadow-xl:
-    0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --svz-bg: #110f0e;
+  --svz-surface: #1c1917;
+  --svz-surface-inset: #161412;
+  --svz-text: #f5f3ef;
+  --svz-text-muted: #a8a29e;
+  --svz-text-subtle: #78716c;
+  --svz-border: #2d2926;
+  --svz-border-strong: #443e3a;
+  --svz-accent: #ff4d14;
+  --svz-accent-hover: #ff6a3d;
+  --svz-accent-wash: rgb(255 62 0 / 0.14);
+  --svz-accent-text: #ff784d;
+  --svz-success: #2dd4bf;
+  --svz-warning: #f59e0b;
+  --svz-info: #60a5fa;
+  --svz-code-bg: #161412;
+  --svz-shadow-lip: 0 1px 0 rgb(0 0 0 / 0.45);
+  --svz-shadow-fold: 2px 2px 0 rgb(0 0 0 / 0.35);
+  --svz-shadow-sheet: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+
+  --primary-hover: color-mix(in oklch, var(--primary) 84%, white);
+  --link: color-mix(in oklch, var(--primary) 70%, white);
+  --accent: #2d2926;
+  --destructive: #f87171;
+  --destructive-foreground: #110f0e;
+  --chart-2: #a8a29e;
+  --chart-3: #78716c;
+  --chart-4: #443e3a;
+  --sidebar: #1c1917;
+  --sidebar-accent: #2d2926;
 }
 
 @theme inline {
@@ -162,6 +177,21 @@
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
   --font-heading: var(--font-heading);
+  --color-primary-hover: var(--primary-hover);
+  --color-input-well: var(--input-well);
+  --color-link: var(--link);
+  --color-success: var(--svz-success);
+  --color-warning: var(--svz-warning);
+  --color-info: var(--svz-info);
+  --color-accent-wash: var(--svz-accent-wash);
+  --color-border-strong: var(--svz-border-strong);
+  --color-code: var(--svz-code-bg);
+  --color-code-foreground: var(--svz-code-fg);
+
+  /* Compiled snap motion: every Tailwind transition defaults to the spec curve. */
+  --ease-svz: var(--svz-ease);
+  --default-transition-duration: var(--svz-dur-fast);
+  --default-transition-timing-function: var(--svz-ease);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -192,8 +222,33 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.025em;
+  }
+  /* Telemetry never jitters: tabular figures for code, keys and tables. */
+  code,
+  kbd,
+  pre,
+  samp,
+  table,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    color: var(--svz-text);
+    background: var(--svz-accent-wash);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -209,26 +264,42 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none; /* Chrome, Safari and Opera */
   }
+  /* Graduated section marker: "01 / STATIC ADAPTER". */
+  .svz-index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 }
 
-[data-slot="sidebar-menu-button"][data-active="true"] {
-  color: var(--primary-foreground) !important;
-  background-color: var(--primary) !important;
-}
-
-[data-slot="sidebar-menu-button"][data-active="true"]:hover {
-  color: var(--primary) !important;
-  background-color: var(--accent) !important;
-}
-
+/* Active nav item: a straight 2px vermilion rail on a quiet tonal step, not a filled block. */
+[data-slot="sidebar-menu-button"][data-active="true"],
 [data-slot="sidebar-menu-sub-button"][data-active="true"] {
-  color: var(--primary-foreground) !important;
-  background-color: var(--primary) !important;
+  position: relative;
+  font-weight: 500;
+  color: var(--sidebar-foreground) !important;
+  background-color: var(--sidebar-accent) !important;
 }
 
-[data-slot="sidebar-menu-sub-button"][data-active="true"]:hover {
-  color: var(--primary) !important;
-  background-color: var(--accent) !important;
+[data-slot="sidebar-menu-button"][data-active="true"]::before,
+[data-slot="sidebar-menu-sub-button"][data-active="true"]::before {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 2px;
+  content: "";
+  background: var(--sidebar-primary);
+}
+
+/* Sub-items: the rail lies on the submenu's own 1px track. */
+[data-slot="sidebar-menu-sub-button"][data-active="true"]::before {
+  top: 2px;
+  bottom: 2px;
+  left: -11px;
 }
 
 ::view-transition-old(root),
@@ -248,14 +319,27 @@
 @keyframes reveal {
   from {
     clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
-    opacity: 0.7;
   }
   to {
     clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-    opacity: 1;
   }
 }
 
 ::view-transition-new(root) {
-  animation: reveal 0.4s ease-in-out forwards;
+  animation: reveal var(--svz-dur-slow) var(--svz-ease) forwards;
+}
+
+/* Reduced motion: translations collapse to instant swaps. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

@@ -14,7 +14,7 @@
 
 <UiTabs.Root
   bind:value
-  class="docs-tabs not-prose my-6 gap-0 overflow-hidden rounded-xl border bg-card"
+  class="docs-tabs not-prose my-6 gap-0 overflow-hidden rounded-md border bg-card"
 >
   <div class="overflow-x-auto border-b bg-muted/40 px-2 py-1.5">
     <UiTabs.List variant="line" class="h-8 w-max">

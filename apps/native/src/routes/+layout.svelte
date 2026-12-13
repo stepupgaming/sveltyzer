@@ -1,6 +1,7 @@
 <script lang="ts">
-  import "@fontsource-variable/geist";
-  import "@fontsource-variable/geist-mono";
+  import "@fontsource-variable/inter";
+  import "@fontsource-variable/instrument-sans";
+  import "@fontsource-variable/jetbrains-mono";
   import "@workspace/ui/globals.css";
   import { siteConfig } from "@workspace/core/config/site";
   import { ModeWatcher } from "mode-watcher";
@@ -13,5 +14,5 @@
   <meta name="description" content={siteConfig.description}>
 </svelte:head>
 
-<ModeWatcher />
+<ModeWatcher defaultMode="light" />
 {@render children()}

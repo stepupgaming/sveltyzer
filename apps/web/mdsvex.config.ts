@@ -9,13 +9,13 @@ import { createHighlighter } from "shiki";
  * - `?metadata` and `?text` imports give the frontmatter and the plain text
  *   (by heading section) of a document, used for the docs nav, TOC and search.
  *
- * Code fences are highlighted with Shiki in light and dark at once; the docs
- * CSS (`src/lib/docs/docs.css`) switches to the dark colours under `.dark`.
+ * Code fences are highlighted with one dark Shiki theme: design.md puts code
+ * on crucible slate in light and dark mode alike. Each block gets a header
+ * strip with its filename (`title="..."` in the fence meta) or language.
  * ```mermaid fences become a placeholder the docs page renders on the client.
  */
 
-const LIGHT_THEME = "github-light";
-const DARK_THEME = "github-dark";
+const CODE_THEME = "vesper";
 const TITLE_META = /title="([^"]*)"/;
 
 const LANGS = [
@@ -37,7 +37,7 @@ const LANGS = [
 ] as const;
 
 const shiki = await createHighlighter({
-  themes: [LIGHT_THEME, DARK_THEME],
+  themes: [CODE_THEME],
   langs: [...LANGS],
 });
 
@@ -50,6 +50,16 @@ const ALIASES: Record<string, string> = {
   yml: "yaml",
   ps1: "powershell",
   md: "markdown",
+};
+
+/** Header label for untitled blocks; shell blocks read as a terminal. */
+const LANG_LABELS: Record<string, string> = {
+  bash: "Terminal",
+  sh: "Terminal",
+  shell: "Terminal",
+  zsh: "Terminal",
+  powershell: "PowerShell",
+  ps1: "PowerShell",
 };
 
 function escapeHtml(value: string): string {
@@ -87,15 +97,14 @@ function highlight(
   const html = shiki
     .codeToHtml(code, {
       lang: resolveLang(lang),
-      themes: { light: LIGHT_THEME, dark: DARK_THEME },
+      theme: CODE_THEME,
     })
     // Svelte flags tabindex on <pre> (a11y_no_noninteractive_tabindex).
     .replace(' tabindex="0"', "");
   const title = TITLE_META.exec(meta)?.[1];
-  const caption = title
-    ? `<figcaption class="docs-code-title">${escapeHtml(title)}</figcaption>`
-    : "";
-  return `<figure class="docs-code not-prose" data-lang="${escapeHtml(lang)}">${caption}${html}${COPY_BUTTON}</figure>`;
+  const label = title ?? LANG_LABELS[lang] ?? (lang || "text");
+  const caption = `<figcaption class="docs-code-title"><span${title ? ' class="docs-code-file"' : ""}>${escapeHtml(label)}</span>${COPY_BUTTON}</figcaption>`;
+  return `<figure class="docs-code not-prose" data-lang="${escapeHtml(lang)}">${caption}${html}</figure>`;
 }
 
 export const mdsvexConfig: MdsvexOptions = {

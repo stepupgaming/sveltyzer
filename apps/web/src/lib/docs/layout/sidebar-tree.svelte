@@ -46,9 +46,7 @@
 <ul class={cn("flex flex-col gap-0.5", depth > 0 && "ms-3 border-s ps-2")}>
   {#each nodes as node, i (i)}
     {#if node.type === "separator"}
-      <li
-        class={cn("px-2 pb-1.5 text-xs font-medium text-muted-foreground", i > 0 && "mt-5")}
-      >
+      <li class={cn("svz-index px-2 pb-1.5", i > 0 && "mt-5")}>
         {node.title}
       </li>
     {:else if node.type === "page"}
@@ -60,8 +58,9 @@
           aria-current={active ? "page" : undefined}
           onclick={() => onnavigate?.()}
           class={cn(
-            "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-accent-foreground",
-            active && "bg-primary/10 font-medium text-primary hover:bg-primary/10 hover:text-primary"
+            "relative flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent/60 hover:text-accent-foreground",
+            active &&
+              "bg-accent font-medium text-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:bg-primary hover:bg-accent hover:text-foreground"
           )}
         >
           {#if Icon && depth === 0}

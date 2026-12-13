@@ -29,6 +29,8 @@
   <Sidebar.Inset>
     <AppHeader />
     {@render children()}
+    <!-- Keeps the last content clear of the docked mobile tab bar. -->
+    <div aria-hidden="true" class="h-14 shrink-0 md:hidden"></div>
     <Toaster />
     <MobileBottomNav items={navigationData.navMobile} />
   </Sidebar.Inset>

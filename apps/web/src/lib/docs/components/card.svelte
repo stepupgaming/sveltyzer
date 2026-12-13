@@ -25,8 +25,8 @@
   );
   const classes = $derived(
     cn(
-      "flex flex-col gap-1.5 rounded-xl border bg-card p-4 text-card-foreground text-sm shadow-xs transition-colors",
-      href && "hover:bg-accent/60"
+      "flex flex-col gap-1.5 rounded-md border bg-card p-4 text-card-foreground text-sm shadow-xs transition-colors",
+      href && "hover:border-border-strong"
     )
   );
 </script>

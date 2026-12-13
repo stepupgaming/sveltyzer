@@ -5,7 +5,7 @@ export type SidebarVariant = "sidebar" | "floating" | "inset";
 class SidebarStore {
   readonly #persisted = new PersistedState<{ variant: SidebarVariant }>(
     "sidebar-storage",
-    { variant: "inset" }
+    { variant: "sidebar" }
   );
 
   get variant(): SidebarVariant {

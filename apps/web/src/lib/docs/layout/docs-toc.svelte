@@ -37,9 +37,9 @@
 </script>
 
 {#if items.length > 0}
-  <nav aria-label="On this page" class="text-sm">
-    <p class="mb-3 flex items-center gap-2 font-medium">
-      <TextAlignStart class="size-4" />
+  <nav aria-label="On this page" class="font-mono text-xs">
+    <p class="svz-index mb-3 flex items-center gap-2">
+      <TextAlignStart class="size-3.5" />
       On this page
     </p>
     <ul class="flex flex-col border-s">
@@ -48,9 +48,9 @@
           <a
             href={`#${item.id}`}
             class={cn(
-              "-ms-px block border-s border-transparent py-1 text-muted-foreground transition-colors hover:text-foreground",
+              "-ms-px block border-s-2 border-transparent py-1 text-muted-foreground leading-snug transition-colors hover:text-foreground",
               item.depth === 3 ? "ps-6" : "ps-3",
-              activeId === item.id && "border-primary font-medium text-primary hover:text-primary"
+              activeId === item.id && "border-primary text-foreground"
             )}
             >{item.title}</a
           >

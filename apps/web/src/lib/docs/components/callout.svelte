@@ -37,32 +37,32 @@
   const Icon = $derived(ICONS[kind] ?? CircleAlert);
 </script>
 
+<!-- Flat strips with a 2px left rail: quartz for context, vermilion wash for critical build notes. -->
 <div
   role="note"
   data-type={kind}
   class={cn(
-    "not-prose my-6 flex gap-3 rounded-xl border bg-card p-4 text-sm text-card-foreground shadow-xs",
-    "border-s-4",
-    kind === "info" && "border-s-blue-500",
-    kind === "warn" && "border-s-amber-500",
-    kind === "error" && "border-s-red-500",
-    kind === "success" && "border-s-emerald-500"
+    "not-prose my-6 flex gap-3 rounded-r-md border-s-2 py-3.5 pr-4 pl-4 text-sm",
+    kind === "info" && "border-s-border-strong bg-muted",
+    kind === "warn" && "border-s-primary bg-accent-wash",
+    kind === "error" && "border-s-destructive bg-destructive/8",
+    kind === "success" && "border-s-success bg-success/8"
   )}
 >
   <Icon
     class={cn(
       "mt-0.5 size-4 shrink-0",
-      kind === "info" && "text-blue-500",
-      kind === "warn" && "text-amber-500",
-      kind === "error" && "text-red-500",
-      kind === "success" && "text-emerald-500"
+      kind === "info" && "text-muted-foreground",
+      kind === "warn" && "text-link",
+      kind === "error" && "text-destructive",
+      kind === "success" && "text-success"
     )}
   />
   <div
-    class="docs-callout-body min-w-0 flex-1 space-y-2 leading-relaxed text-muted-foreground"
+    class="docs-callout-body min-w-0 flex-1 space-y-2 text-foreground/80 leading-relaxed"
   >
     {#if title}
-      <p class="font-medium text-foreground">{title}</p>
+      <p class="font-semibold text-foreground">{title}</p>
     {/if}
     {@render children?.()}
   </div>

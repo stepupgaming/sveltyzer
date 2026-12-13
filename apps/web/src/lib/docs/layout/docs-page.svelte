@@ -68,10 +68,10 @@
 </svelte:head>
 
 <div class="flex w-full gap-10 px-4 py-8 md:px-8 lg:py-10">
-  <article class="mx-auto flex w-full max-w-3xl min-w-0 flex-col">
+  <article class="mx-auto flex w-full max-w-[68ch] min-w-0 flex-col">
     {#if toc.length > 0}
       <details
-        class="mb-6 rounded-lg border bg-card px-4 py-2.5 text-sm xl:hidden"
+        class="mb-6 rounded-md border bg-card px-4 py-2.5 text-sm shadow-xs xl:hidden"
       >
         <summary class="cursor-pointer font-medium">On this page</summary>
         <div class="mt-3">
@@ -80,7 +80,9 @@
       </details>
     {/if}
 
-    <h1 class="text-3xl font-semibold tracking-tight">{page.title}</h1>
+    <h1 class="font-semibold text-[2.25rem] leading-tight tracking-[-0.03em]">
+      {page.title}
+    </h1>
     {#if page.description}
       <p class="mt-2 text-lg text-muted-foreground">{page.description}</p>
     {/if}
@@ -113,7 +115,7 @@
           {#if previous}
             <a
               href={nav.href(docHref(previous.slug))}
-              class="flex flex-col gap-1 rounded-xl border p-4 text-sm transition-colors hover:bg-accent/60"
+              class="flex flex-col gap-1 rounded-md border bg-card p-4 text-sm shadow-xs transition-colors hover:border-border-strong"
             >
               <span class="flex items-center gap-1 text-muted-foreground"
                 ><ChevronLeft class="size-4" />Previous</span
@@ -126,7 +128,7 @@
           {#if next}
             <a
               href={nav.href(docHref(next.slug))}
-              class="flex flex-col items-end gap-1 rounded-xl border p-4 text-end text-sm transition-colors hover:bg-accent/60"
+              class="flex flex-col items-end gap-1 rounded-md border bg-card p-4 text-end text-sm shadow-xs transition-colors hover:border-border-strong"
             >
               <span class="flex items-center gap-1 text-muted-foreground"
                 >Next<ChevronRight class="size-4" /></span

@@ -38,7 +38,10 @@
             {#snippet child({ props })}
               <a {...props} href={nav.href("/")} onclick={handleLinkClick}>
                 <Logo class="!size-5" />
-                <span class="font-semibold text-base">{siteConfig.name}</span>
+                <span
+                  class="font-heading font-semibold text-[15px] tracking-tight"
+                  >{siteConfig.name}</span
+                >
               </a>
             {/snippet}
           </Sidebar.MenuButton>

@@ -5,7 +5,7 @@
 </script>
 
 <div
-  class="not-prose my-6 rounded-xl border bg-card p-2 font-mono text-sm"
+  class="not-prose my-6 rounded-md border bg-card p-2 font-mono text-sm"
   role="tree"
 >
   {@render children?.()}
