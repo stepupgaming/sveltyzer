@@ -1,0 +1,32 @@
+{
+  "name": "@workspace/3d",
+  "version": "2.1.6",
+  "type": "module",
+  "private": true,
+  "description": "Optional Threlte (Three.js for Svelte) scenes. Apps that never import it ship no 3D code.",
+  "scripts": {
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "clean": "rimraf .turbo"
+  },
+  "dependencies": {
+    "@threlte/core": "^8.7.0",
+    "@threlte/extras": "^9.23.2",
+    "three": "^0.187.0"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "@workspace/typescript-config": "workspace:*",
+    "@workspace/ui": "workspace:*",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3"
+  },
+  "exports": {
+    "./components/*": "./src/components/*",
+    "./scenes/*": "./src/scenes/*",
+    "./lib/*": "./src/lib/*.ts"
+  }
+}

@@ -4,42 +4,36 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "shadcn": "pnpm dlx shadcn@latest",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "shadcn": "pnpm dlx shadcn-svelte@latest",
     "clean": "rimraf .turbo"
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "cmdk": "^1.1.1",
-    "lucide-react": "^1.86.0",
-    "motion": "^13.5.1",
-    "next-themes": "^0.4.6",
-    "radix-ui": "^1.8.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-use-measure": "^2.1.7",
-    "shadcn": "^4.23.1",
-    "sonner": "^2.0.8",
-    "tailwind-merge": "^3.7.3",
+    "@internationalized/date": "^3.12.4",
+    "@lucide/svelte": "^1.91.0",
+    "bits-ui": "^2.24.1",
+    "cn": "^0.5.2",
+    "mode-watcher": "^1.1.0",
+    "svelte-sonner": "^1.2.3",
+    "tailwind-variants": "^3.3.1",
     "tw-animate-css": "^1.4.0",
-    "vaul": "^1.1.2"
+    "vaul-svelte": "1.0.0-next.7"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@turbo/gen": "^2.11.13",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@workspace/i18n": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2"
+    "typescript": "^6.0.3"
   },
   "exports": {
     "./globals.css": "./src/styles/globals.css",
-    "./postcss.config": "./postcss.config.mjs",
-    "./components/*": "./src/components/*.tsx",
+    "./components/landing/*": "./src/components/landing/*",
+    "./components/svgs/*": "./src/components/svgs/*",
+    "./components/*": "./src/components/*/index.ts",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts"
   }

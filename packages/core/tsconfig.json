@@ -1,11 +1,4 @@
 {
-  "extends": "@workspace/typescript-config/react-library.json",
-  "compilerOptions": {
-    "paths": {
-      "@workspace/core/*": ["./src/*"]
-    },
-    "strictNullChecks": true
-  },
-  "include": ["."],
-  "exclude": ["node_modules", "dist"]
+  "extends": "@workspace/typescript-config/svelte-library.json",
+  "include": ["src/**/*.ts", "src/**/*.svelte"]
 }

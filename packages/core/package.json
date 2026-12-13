@@ -4,35 +4,33 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error",
     "clean": "rimraf .turbo"
   },
   "dependencies": {
+    "@lucide/svelte": "^1.91.0",
     "@tauri-apps/api": "^2.13.0",
     "@workspace/i18n": "workspace:*",
     "@workspace/ui": "workspace:*",
-    "lucide-react": "^1.86.0",
-    "motion": "^13.5.1",
-    "next-themes": "^0.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-hotkeys-hook": "^5.4.0",
-    "react-use-measure": "^2.1.7",
-    "sonner": "^2.0.8",
-    "zustand": "^5.1.0"
+    "bits-ui": "^2.24.1",
+    "mode-watcher": "^1.1.0",
+    "runed": "^0.38.0",
+    "svelte-sonner": "^1.2.3"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "@workspace/typescript-config": "workspace:*",
-    "typescript": "~7.0.2"
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3"
   },
   "exports": {
-    "./components/*": "./src/components/*.tsx",
-    "./providers/*": "./src/providers/*.tsx",
-    "./pages/*": "./src/pages/*.tsx",
-    "./pages/subpages/*": "./src/pages/subpages/*.tsx",
+    "./components/*": "./src/components/*",
+    "./providers/*": "./src/providers/*",
+    "./pages/*": "./src/pages/*",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
     "./stores/*": "./src/stores/*.ts",

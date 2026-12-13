@@ -1,11 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "./shadcn-svelte.css";
 @import "./themes.css";
 
-@source "../../../../apps/**/*.{ts,tsx}";
-@source "../../../core/src/**/*.{ts,tsx}";
-@source "../**/*.{ts,tsx}";
+@source "../../../../apps/*/src/**/*.{svelte,ts,md,svx}";
+@source "../../../core/src/**/*.{svelte,ts}";
+@source "../../../3d/src/**/*.{svelte,ts}";
+@source "../**/*.{svelte,ts}";
 
 @custom-variant dark (&:is(.dark *));
 

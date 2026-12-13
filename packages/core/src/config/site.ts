@@ -1,13 +1,13 @@
-const siteUrl = "https://catalyzer.dev";
-const repoUrl = "https://github.com/odest/catalyzer";
-const apiUrl = "https://api.github.com/repos/odest/catalyzer";
+const siteUrl = "https://sveltyzer.dev";
+const repoUrl = "https://github.com/stepupgaming/sveltyzer";
+const apiUrl = "https://api.github.com/repos/stepupgaming/sveltyzer";
 
 export const siteConfig = {
-  name: "Catalyzer",
-  owner: "odest",
+  name: "Sveltyzer",
+  owner: "stepupgaming",
   headline: "Build Cross-Platform Apps Faster Than Ever",
   description:
-    "A production-grade starter template for building cross-platform apps. Write your code once and ship to Web, Desktop, and Mobile from a single codebase. Powered by Next.js and Tauri.",
+    "A production-grade starter template for building cross-platform apps. Write your code once and ship to Web, Desktop, and Mobile from a single codebase. Powered by SvelteKit and Tauri.",
   links: {
     website: siteUrl,
     github: repoUrl,

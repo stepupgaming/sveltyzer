@@ -1,12 +1,4 @@
 {
-  "extends": "@workspace/typescript-config/base.json",
-  "compilerOptions": {
-    "rootDir": "src",
-    "composite": true,
-    "incremental": true,
-    "jsx": "react-jsx",
-    "strictNullChecks": true
-  },
-  "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "extends": "@workspace/typescript-config/svelte-library.json",
+  "include": ["src/**/*.ts", "src/**/*.svelte"]
 }

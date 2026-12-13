@@ -38,3 +38,6 @@ npm-debug.log*
 .DS_Store
 *.pem
 *.tsbuildinfo
+
+# SvelteKit
+.svelte-kit

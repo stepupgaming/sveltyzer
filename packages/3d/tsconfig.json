@@ -1,0 +1,4 @@
+{
+  "extends": "@workspace/typescript-config/svelte-library.json",
+  "include": ["src/**/*.ts", "src/**/*.svelte"]
+}
