@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-  catalyzer_lib::run()
+  sveltyzer_lib::run()
 }
