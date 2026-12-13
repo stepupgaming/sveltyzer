@@ -9,7 +9,7 @@
   import { useMounted } from "@workspace/core/hooks/use-mounted.svelte";
   import { useThemeTransition } from "@workspace/core/hooks/use-theme-transition.svelte";
   import { themeStore } from "@workspace/core/stores/theme-store.svelte";
-  import { useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Card from "@workspace/ui/components/card";
   import * as Empty from "@workspace/ui/components/empty";
   import * as InputGroup from "@workspace/ui/components/input-group";
@@ -18,7 +18,7 @@
 
   const themeState = useThemeTransition();
   const mounted = useMounted();
-  const t = useTranslations("ThemesList");
+  const t = scoped("themes_list");
 
   let searchTerm = $state("");
 
@@ -95,8 +95,8 @@
         class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between"
       >
         <div>
-          <Card.Title>{t("title")}</Card.Title>
-          <Card.Description>{t("description")}</Card.Description>
+          <Card.Title>{m.themes_list_title()}</Card.Title>
+          <Card.Description>{m.themes_list_description()}</Card.Description>
         </div>
 
         <div class="flex flex-col gap-4 sm:flex-row md:items-center">
@@ -106,7 +106,7 @@
                 bind:value={searchTerm}
                 class="w-full min-w-[140px] max-w-full text-ellipsis break-all"
                 id="inline-start-input"
-                placeholder={t("searchPlaceholder")}
+                placeholder={m.themes_list_search_placeholder()}
               />
               <InputGroup.Addon align="inline-start">
                 <Search class="text-muted-foreground" />
@@ -137,7 +137,7 @@
                   <currentSort.icon class="mr-2 h-4 w-4" />
                   {t(currentSort.labelKey)}
                 {:else}
-                  {t("sortBy")}
+                  {m.themes_list_sort_by()}
                 {/if}
               </span>
             </Select.Trigger>
@@ -161,8 +161,10 @@
             <Empty.Media variant="icon">
               <Search />
             </Empty.Media>
-            <Empty.Title>{t("noThemesTitle")}</Empty.Title>
-            <Empty.Description>{t("noThemesDescription")}</Empty.Description>
+            <Empty.Title>{m.themes_list_no_themes_title()}</Empty.Title>
+            <Empty.Description
+              >{m.themes_list_no_themes_description()}</Empty.Description
+            >
           </Empty.Header>
         </Empty.Root>
       {:else}

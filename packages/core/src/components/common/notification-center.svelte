@@ -2,13 +2,12 @@
   import Bell from "@lucide/svelte/icons/bell";
   import NotificationList from "@workspace/core/components/common/notification-list.svelte";
   import { notifications } from "@workspace/core/config/notifications";
-  import { useTranslations } from "@workspace/i18n";
+  import { m } from "@workspace/i18n";
   import { Button } from "@workspace/ui/components/button";
   import * as Popover from "@workspace/ui/components/popover";
   import { ScrollArea } from "@workspace/ui/components/scroll-area";
   import * as Tabs from "@workspace/ui/components/tabs";
 
-  const t = useTranslations("NotificationCenter");
   const unreadNotifications = notifications.filter((item) => item.unread);
   const hasUnread = unreadNotifications.length > 0;
 
@@ -38,17 +37,19 @@
 
   <Popover.Content align="end" class="hidden w-96 gap-0 p-0 md:flex">
     <div class="flex items-center justify-between border-b p-4">
-      <span class="font-semibold text-sm">{t("title")}</span>
+      <span class="font-semibold text-sm">{m.notification_center_title()}</span>
       <Button class="h-auto p-0 text-xs" variant="link">
-        {t("markAllRead")}
+        {m.notification_center_mark_all_read()}
       </Button>
     </div>
 
     <Tabs.Root bind:value={tab} class="gap-0">
       <div class="p-3">
         <Tabs.List class="w-full">
-          <Tabs.Trigger value="all">{t("all")}</Tabs.Trigger>
-          <Tabs.Trigger value="unread">{t("unread")}</Tabs.Trigger>
+          <Tabs.Trigger value="all">{m.notification_center_all()}</Tabs.Trigger>
+          <Tabs.Trigger value="unread"
+            >{m.notification_center_unread()}</Tabs.Trigger
+          >
         </Tabs.List>
       </div>
 
@@ -67,7 +68,7 @@
 
     <div class="border-t px-3 py-2">
       <Button class="w-full justify-center text-xs" size="sm" variant="ghost">
-        {t("seeAll")}
+        {m.notification_center_see_all()}
       </Button>
     </div>
   </Popover.Content>

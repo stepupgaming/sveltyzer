@@ -3,12 +3,11 @@
   import Moon from "@lucide/svelte/icons/moon";
   import Sun from "@lucide/svelte/icons/sun";
   import { useThemeTransition } from "@workspace/core/hooks/use-theme-transition.svelte";
-  import { useTranslations } from "@workspace/i18n";
+  import { m } from "@workspace/i18n";
   import { Button } from "@workspace/ui/components/button";
   import * as DropdownMenu from "@workspace/ui/components/dropdown-menu";
 
   const themeState = useThemeTransition();
-  const t = useTranslations("ModeCard");
 </script>
 
 <DropdownMenu.Root>
@@ -33,7 +32,7 @@
           value="light"
         >
           <Sun class="mr-2 size-4" />
-          {t("light")}
+          {m.mode_card_light()}
         </DropdownMenu.RadioItem>
 
         <DropdownMenu.RadioItem
@@ -42,7 +41,7 @@
           value="dark"
         >
           <Moon class="mr-2 size-4" />
-          {t("dark")}
+          {m.mode_card_dark()}
         </DropdownMenu.RadioItem>
 
         <DropdownMenu.RadioItem
@@ -51,7 +50,7 @@
           value="system"
         >
           <Laptop class="mr-2 size-4" />
-          {t("system")}
+          {m.mode_card_system()}
         </DropdownMenu.RadioItem>
       </DropdownMenu.RadioGroup>
     </DropdownMenu.Group>

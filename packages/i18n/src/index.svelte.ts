@@ -1,81 +1,74 @@
-import { getContext, setContext } from "svelte";
-import { type MessageKey, messages, type Namespace } from "./messages";
-import { defaultLocale, type Locale } from "./routing";
+import { m } from "./paraglide/messages.js";
+import {
+  isServer,
+  overwriteGetLocale,
+  getLocale as paraglideGetLocale,
+} from "./paraglide/runtime.js";
+import type { Locale } from "./routing";
 
-export type { MessageKey, Messages, Namespace } from "./messages";
 // biome-ignore lint/performance/noBarrelFile: wrapper package
-export { messages } from "./messages";
+export { m } from "./paraglide/messages.js";
 export * from "./routing";
 
-export type TranslationValues = Record<string, string | number>;
+/** Any message id, e.g. `"navigation_home"`. */
+export type MessageId = keyof typeof m;
+export type MessageInputs = Record<string, string | number>;
 
-const I18N_KEY = Symbol("i18n");
+// Paraglide's own resolution: AsyncLocalStorage on the server (see
+// `@workspace/i18n/server`), then the URL, then the base locale.
+const fallbackGetLocale = paraglideGetLocale;
+let routeLocale: (() => Locale) | undefined;
 
-interface I18nContext {
-  readonly locale: Locale;
+// On the client the locale comes from the route param. Reading it through the
+// getter keeps every `m.*()` call in markup reactive to client-side navigation.
+export function getLocale(): Locale {
+  return (isServer ? undefined : routeLocale?.()) ?? fallbackGetLocale();
 }
-
-/** Fills `{name}` placeholders. */
-export function format(template: string, values?: TranslationValues): string {
-  if (!values) {
-    return template;
-  }
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match
-  );
-}
-
-/** Looks up a message without a component context (for load functions, server code). */
-export function translate<N extends Namespace>(
-  locale: Locale,
-  namespace: N,
-  key: MessageKey<N>,
-  values?: TranslationValues
-): string {
-  const table = (messages[locale] ?? messages[defaultLocale])[namespace] as
-    | Record<string, string>
-    | undefined;
-  const fallback = messages[defaultLocale][namespace] as Record<string, string>;
-  const template = table?.[key] ?? fallback[key] ?? `${namespace}.${key}`;
-  return format(template, values);
-}
+overwriteGetLocale(getLocale);
 
 /**
- * Call once in the root layout. `getLocale` is read lazily, so passing
- * `() => params.locale` keeps every `t()` call reactive to route changes.
+ * Call once in the `[locale]` layout: `setI18n(() => data.locale)`.
+ * Messages read the getter lazily, so a locale switch re-renders them in place.
  */
-export function setI18n(getLocale: () => Locale): I18nContext {
-  const ctx: I18nContext = {
-    get locale() {
-      return getLocale();
-    },
-  };
-  setContext(I18N_KEY, ctx);
-  return ctx;
-}
-
-function getI18n(): I18nContext {
-  return (
-    getContext<I18nContext | undefined>(I18N_KEY) ?? { locale: defaultLocale }
-  );
+export function setI18n(locale: () => Locale): void {
+  routeLocale = locale;
 }
 
 /** Current locale. Read `.current` inside markup or `$derived` to stay reactive. */
 export function useLocale(): { readonly current: Locale } {
-  const ctx = getI18n();
   return {
     get current() {
-      return ctx.locale;
+      return getLocale();
     },
   };
 }
 
+/** True when `id` names a compiled message. */
+export function isMessageId(id: string): id is MessageId {
+  return Object.hasOwn(m, id);
+}
+
 /**
- * Same shape as next-intl: `const t = useTranslations("HomePage"); t("title")`.
- * Calls made in markup re-run when the locale changes.
+ * Looks up a message by a key only known at runtime (nav config, store data).
+ * Prefer `m.some_key()` when the key is static: it is type-checked and tree-shaken.
  */
-export function useTranslations<N extends Namespace>(namespace: N) {
-  const ctx = getI18n();
-  return (key: MessageKey<N>, values?: TranslationValues): string =>
-    translate(ctx.locale, namespace, key, values);
+export function msg(id: string, inputs?: MessageInputs): string {
+  if (!isMessageId(id)) {
+    return id;
+  }
+  const fn = m[id] as (inputs?: MessageInputs) => string;
+  return fn(inputs);
+}
+
+const CAMEL_BOUNDARY = /(?<=[a-z0-9])([A-Z])/g;
+
+/**
+ * Message lookup for one prefix with keys from config: `scoped("navigation")("threeD")`
+ * resolves `navigation_three_d`. Unknown keys come back unchanged.
+ */
+export function scoped(prefix: string) {
+  return (key: string, inputs?: MessageInputs): string => {
+    const id = `${prefix}_${key.replace(CAMEL_BOUNDARY, "_$1").toLowerCase()}`;
+    return isMessageId(id) ? msg(id, inputs) : key;
+  };
 }

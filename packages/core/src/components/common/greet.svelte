@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invoke, isTauri } from "@tauri-apps/api/core";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import { Button } from "@workspace/ui/components/button";
   import { Input } from "@workspace/ui/components/input";
   import { IsMobile } from "@workspace/ui/hooks/is-mobile.svelte";
@@ -13,7 +13,7 @@
   }
 
   let name = $state("");
-  const t = useTranslations("Greet");
+  const t = scoped("greet");
   const isMobile = new IsMobile();
 
   const toastPosition = $derived(
@@ -42,21 +42,21 @@
 
   const handleGreet = () => {
     if (!name || name.trim() === "") {
-      toast.warning(t("missingName"), {
-        description: t("missingNameDesc"),
+      toast.warning(m.greet_missing_name(), {
+        description: m.greet_missing_name_desc(),
         position: toastPosition,
       });
       return;
     }
 
     toast.promise(fetchGreeting(name), {
-      loading: isTauri() ? t("loadingTauri") : t("loadingWeb"),
+      loading: isTauri() ? m.greet_loading_tauri() : m.greet_loading_web(),
       success: (data: GreetResponse) =>
-        t(data.message_key as MessageKey<"Greet">, {
+        t(data.message_key, {
           name: data.name,
           source: data.source,
         }),
-      error: t("error"),
+      error: m.greet_error(),
       position: toastPosition,
     });
 
@@ -72,7 +72,11 @@
       handleGreet();
     }}
   >
-    <Input bind:value={name} id="greet-input" placeholder={t("placeholder")} />
-    <Button type="submit">{t("button")}</Button>
+    <Input
+      bind:value={name}
+      id="greet-input"
+      placeholder={m.greet_placeholder()}
+    />
+    <Button type="submit">{m.greet_button()}</Button>
   </form>
 </div>

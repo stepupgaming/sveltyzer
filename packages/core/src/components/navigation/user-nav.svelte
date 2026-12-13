@@ -4,14 +4,14 @@
     navigationData,
     type UserNavItem,
   } from "@workspace/core/config/navigation";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { scoped } from "@workspace/i18n";
   import * as Avatar from "@workspace/ui/components/avatar";
   import * as DropdownMenu from "@workspace/ui/components/dropdown-menu";
   import * as Sidebar from "@workspace/ui/components/sidebar";
 
   let { user }: { user: UserNavItem } = $props();
 
-  const t = useTranslations("Navigation");
+  const t = scoped("navigation");
 </script>
 
 <Sidebar.Menu>
@@ -65,7 +65,7 @@
               {#each group.items as item (item.translationKey)}
                 <DropdownMenu.Item>
                   <item.icon strokeWidth={2} />
-                  {t(item.translationKey as MessageKey<"Navigation">)}
+                  {t(item.translationKey)}
                 </DropdownMenu.Item>
               {/each}
             </DropdownMenu.Group>

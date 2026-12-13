@@ -1,11 +1,10 @@
 <script lang="ts">
   import { useLanguageSwitcher } from "@workspace/core/hooks/use-language-switcher.svelte";
-  import { localeConfig, locales, useTranslations } from "@workspace/i18n";
+  import { localeConfig, locales, m } from "@workspace/i18n";
   import * as Card from "@workspace/ui/components/card";
   import * as Select from "@workspace/ui/components/select";
 
   const switcher = useLanguageSwitcher();
-  const t = useTranslations("LanguageCard");
 </script>
 
 <Card.Root>
@@ -13,10 +12,10 @@
     <div class="flex items-center justify-between">
       <div class="space-y-2">
         <div class="flex items-center gap-2 font-semibold">
-          {t("title")}
+          {m.language_card_title()}
         </div>
         <div class="text-muted-foreground text-sm">
-          {t("description")}
+          {m.language_card_description()}
         </div>
       </div>
       <Select.Root

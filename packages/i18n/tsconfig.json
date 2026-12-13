@@ -1,4 +1,8 @@
 {
   "extends": "@workspace/typescript-config/svelte-library.json",
+  "compilerOptions": {
+    // `src/server.ts` uses node:async_hooks for per-request SSR locales.
+    "types": ["svelte", "node"]
+  },
   "include": ["src/**/*.ts", "src/**/*.svelte"]
 }

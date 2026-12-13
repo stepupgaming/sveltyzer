@@ -27,7 +27,7 @@
   import { hotkeysDialogStore } from "@workspace/core/stores/hotkeys-store.svelte";
   import { sidebarStore } from "@workspace/core/stores/sidebar-store.svelte";
   import { themeStore } from "@workspace/core/stores/theme-store.svelte";
-  import { localeConfig, locales, useTranslations } from "@workspace/i18n";
+  import { localeConfig, locales, m, scoped } from "@workspace/i18n";
   import * as Command from "@workspace/ui/components/command";
   import * as Dialog from "@workspace/ui/components/dialog";
   import * as Drawer from "@workspace/ui/components/drawer";
@@ -36,7 +36,7 @@
   import { IsMobile } from "@workspace/ui/hooks/is-mobile.svelte";
   import { cn } from "@workspace/ui/lib/utils";
 
-  const t = useTranslations("CommandPalette");
+  const t = scoped("command_palette");
   const nav = getAppNavigation();
   useDrawerHistory(() => commandPaletteStore.isOpen, commandPaletteStore.close);
   const isMobile = new IsMobile();
@@ -78,7 +78,7 @@
           <span
             class="mx-1.5 font-mono text-[10px] text-muted-foreground opacity-70"
           >
-            {t("then")}
+            {m.command_palette_then()}
           </span>
         {/if}
       {/each}
@@ -96,7 +96,7 @@
       isMobile.current && "h-full"
     )}
   >
-    <Command.Input placeholder={t("search")} />
+    <Command.Input placeholder={m.command_palette_search()} />
     <Command.List
       class={cn(
         "no-scrollbar scroll-pt-2 scroll-pb-1.5",
@@ -104,10 +104,10 @@
       )}
     >
       <Command.Empty class="py-12 text-center text-muted-foreground text-sm">
-        {t("noResults")}
+        {m.command_palette_no_results()}
       </Command.Empty>
 
-      <Command.Group class={groupClasses} heading={t("general")}>
+      <Command.Group class={groupClasses} heading={m.command_palette_general()}>
         <CommandMenuItem
           onSelect={() =>
             runCommand(() =>
@@ -120,14 +120,14 @@
           {:else}
             <Sun />
           {/if}
-          <span>{t("toggleMode")}</span>
+          <span>{m.command_palette_toggle_mode()}</span>
           {@render keysDisplay("toggle-mode")}
         </CommandMenuItem>
 
         {#if !isMobile.current}
           <CommandMenuItem onSelect={() => runCommand(() => sidebar.toggle())}>
             <PanelLeft />
-            <span>{t("toggleSidebar")}</span>
+            <span>{m.command_palette_toggle_sidebar()}</span>
             {@render keysDisplay("toggle-sidebar")}
           </CommandMenuItem>
 
@@ -135,7 +135,7 @@
             onSelect={() => runCommand(() => hotkeysDialogStore.toggle())}
           >
             <Keyboard />
-            <span>{t("showHotkeys")}</span>
+            <span>{m.command_palette_show_hotkeys()}</span>
             {@render keysDisplay("show-hotkeys")}
           </CommandMenuItem>
         {/if}
@@ -143,54 +143,60 @@
 
       <Command.Separator class="my-2" />
 
-      <Command.Group class={groupClasses} heading={t("navigation")}>
+      <Command.Group
+        class={groupClasses}
+        heading={m.command_palette_navigation()}
+      >
         <CommandMenuItem
           onSelect={() => runCommand(() => nav.navigate("/home"))}
         >
           <Home />
-          <span>{t("goHome")}</span>
+          <span>{m.command_palette_go_home()}</span>
           {@render keysDisplay("go-home")}
         </CommandMenuItem>
         <CommandMenuItem
           onSelect={() => runCommand(() => nav.navigate("/dashboard/overview"))}
         >
           <LayoutDashboard />
-          <span>{t("goDashboard")}</span>
+          <span>{m.command_palette_go_dashboard()}</span>
           {@render keysDisplay("go-dashboard")}
         </CommandMenuItem>
         <CommandMenuItem
           onSelect={() => runCommand(() => nav.navigate("/dashboard/overview"))}
         >
           <View />
-          <span>{t("goOverview")}</span>
+          <span>{m.command_palette_go_overview()}</span>
           {@render keysDisplay("go-overview")}
         </CommandMenuItem>
         <CommandMenuItem
           onSelect={() => runCommand(() => nav.navigate("/dashboard/analytics"))}
         >
           <LineChart />
-          <span>{t("goAnalytics")}</span>
+          <span>{m.command_palette_go_analytics()}</span>
           {@render keysDisplay("go-analytics")}
         </CommandMenuItem>
         <CommandMenuItem
           onSelect={() => runCommand(() => nav.navigate("/dashboard/reports"))}
         >
           <FileText />
-          <span>{t("goReports")}</span>
+          <span>{m.command_palette_go_reports()}</span>
           {@render keysDisplay("go-reports")}
         </CommandMenuItem>
         <CommandMenuItem
           onSelect={() => runCommand(() => nav.navigate("/settings"))}
         >
           <Settings />
-          <span>{t("goSettings")}</span>
+          <span>{m.command_palette_go_settings()}</span>
           {@render keysDisplay("go-settings")}
         </CommandMenuItem>
       </Command.Group>
 
       <Command.Separator class="my-2" />
 
-      <Command.Group class={groupClasses} heading={t("language")}>
+      <Command.Group
+        class={groupClasses}
+        heading={m.command_palette_language()}
+      >
         {#each locales as loc (loc)}
           {@const config = localeConfig[loc]}
           <CommandMenuItem
@@ -207,7 +213,10 @@
 
       {#if !isMobile.current}
         <Command.Separator class="my-2" />
-        <Command.Group class={groupClasses} heading={t("sidebarVariants")}>
+        <Command.Group
+          class={groupClasses}
+          heading={m.command_palette_sidebar_variants()}
+        >
           {#each sidebarVariants as sidebarVariant (sidebarVariant)}
             <CommandMenuItem
               data-checked={sidebarStore.variant === sidebarVariant}
@@ -223,7 +232,7 @@
 
       <Command.Separator class="my-2" />
 
-      <Command.Group class={groupClasses} heading={t("themes")}>
+      <Command.Group class={groupClasses} heading={m.command_palette_themes()}>
         {#each themes as themeItem (themeItem.name)}
           {@const palette = isDark ? themeItem.darkPalette : themeItem.lightPalette}
           <CommandMenuItem
@@ -261,15 +270,15 @@
       <Kbd>
         <MoveDown />
       </Kbd>
-      <span>{t("navigate")}</span>
+      <span>{m.command_palette_navigate()}</span>
       <Kbd>
         <CornerDownLeftIcon />
       </Kbd>
-      <span>{t("openOrSelect")}</span>
+      <span>{m.command_palette_open_or_select()}</span>
     </div>
     <div class="flex items-center gap-2">
       <Kbd>Esc</Kbd>
-      <span>{t("close")}</span>
+      <span>{m.command_palette_close()}</span>
     </div>
   </div>
 {/snippet}
@@ -281,8 +290,8 @@
       onOpenAutoFocus={(e: Event) => e.preventDefault()}
     >
       <Drawer.Header class="sr-only">
-        <Drawer.Title>{t("commandPalette")}</Drawer.Title>
-        <Drawer.Description>{t("search")}</Drawer.Description>
+        <Drawer.Title>{m.command_palette_command_palette()}</Drawer.Title>
+        <Drawer.Description>{m.command_palette_search()}</Drawer.Description>
       </Drawer.Header>
       {@render paletteContent()}
     </Drawer.Content>
@@ -294,8 +303,8 @@
       showCloseButton={false}
     >
       <Dialog.Header class="sr-only">
-        <Dialog.Title>{t("commandPalette")}</Dialog.Title>
-        <Dialog.Description>{t("search")}</Dialog.Description>
+        <Dialog.Title>{m.command_palette_command_palette()}</Dialog.Title>
+        <Dialog.Description>{m.command_palette_search()}</Dialog.Description>
       </Dialog.Header>
       {@render paletteContent()}
     </Dialog.Content>

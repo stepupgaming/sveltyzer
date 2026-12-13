@@ -6,16 +6,25 @@
   "exports": {
     ".": "./src/index.svelte.ts",
     "./routing": "./src/routing.ts",
-    "./messages/*": "./src/messages/*.json"
+    "./server": "./src/server.ts",
+    "./messages": "./src/paraglide/messages.js",
+    "./runtime": "./src/paraglide/runtime.js"
   },
   "scripts": {
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json --threshold error",
-    "clean": "rimraf .turbo"
+    "build": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy url baseLocale --silent",
+    "compile": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy url baseLocale --silent",
+    "dev": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy url baseLocale --watch",
+    "prepare": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy url baseLocale --silent",
+    "typecheck": "pnpm compile && svelte-check --tsconfig ./tsconfig.json --threshold error",
+    "clean": "rimraf .turbo src/paraglide"
   },
   "peerDependencies": {
     "svelte": "^5.0.0"
   },
   "devDependencies": {
+    "@inlang/paraglide-js": "^3.5.1",
+    "@inlang/plugin-message-format": "^4.6.4",
+    "@types/node": "^26.6.11",
     "@workspace/typescript-config": "workspace:*",
     "svelte": "^5.61.0",
     "svelte-check": "^4.8.0",

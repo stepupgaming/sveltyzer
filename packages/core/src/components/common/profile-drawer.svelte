@@ -5,7 +5,7 @@
   } from "@workspace/core/config/navigation";
   import { useDrawerHistory } from "@workspace/core/hooks/use-drawer-history.svelte";
   import { profileDrawerStore } from "@workspace/core/stores/profile-drawer-store.svelte";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Avatar from "@workspace/ui/components/avatar";
   import { Button } from "@workspace/ui/components/button";
   import * as Drawer from "@workspace/ui/components/drawer";
@@ -14,7 +14,7 @@
   let { user }: { user: UserNavItem } = $props();
 
   useDrawerHistory(() => profileDrawerStore.isOpen, profileDrawerStore.setOpen);
-  const t = useTranslations("Navigation");
+  const t = scoped("navigation");
 </script>
 
 <Drawer.Root
@@ -22,7 +22,7 @@
 >
   <Drawer.Content class="p-2">
     <Drawer.Header class="sr-only">
-      <Drawer.Title>{t("account")}</Drawer.Title>
+      <Drawer.Title>{m.navigation_account()}</Drawer.Title>
       <Drawer.Description>{user.name}</Drawer.Description>
     </Drawer.Header>
     <div class="flex items-center gap-2 px-2 py-1.5 text-left">
@@ -48,7 +48,7 @@
               variant="ghost"
             >
               <item.icon strokeWidth={2} />
-              {t(item.translationKey as MessageKey<"Navigation">)}
+              {t(item.translationKey)}
             </Button>
           {/each}
           {#if index < navigationData.navProfile.length - 1}

@@ -3,7 +3,7 @@
   import type { MainNavItem } from "@workspace/core/config/navigation";
   import { getAppNavigation } from "@workspace/core/lib/app-navigation";
   import { resolveHref } from "@workspace/core/lib/link-utils";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Collapsible from "@workspace/ui/components/collapsible";
   import * as Sidebar from "@workspace/ui/components/sidebar";
 
@@ -11,8 +11,8 @@
 
   const nav = getAppNavigation();
   const sidebar = Sidebar.useSidebar();
-  const t = useTranslations("Navigation");
-  const tr = (key: string) => t(key as MessageKey<"Navigation">);
+  const t = scoped("navigation");
+  const tr = (key: string) => t(key);
 
   const isActive = (url: string) => {
     const pathname = nav.pathname;
@@ -27,7 +27,7 @@
 </script>
 
 <Sidebar.Group>
-  <Sidebar.GroupLabel>{t("platform")}</Sidebar.GroupLabel>
+  <Sidebar.GroupLabel>{m.navigation_platform()}</Sidebar.GroupLabel>
   <Sidebar.Menu>
     {#each items as item (item.title)}
       {@const active = isActive(item.url)}

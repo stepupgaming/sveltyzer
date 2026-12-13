@@ -7,7 +7,7 @@
   import { getAppNavigation } from "@workspace/core/lib/app-navigation";
   import { formatHotkeyDisplay } from "@workspace/core/lib/utils";
   import { commandPaletteStore } from "@workspace/core/stores/command-palette-store.svelte";
-  import { type MessageKey, messages, useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Breadcrumb from "@workspace/ui/components/breadcrumb";
   import { Button } from "@workspace/ui/components/button";
   import { Kbd } from "@workspace/ui/components/kbd";
@@ -15,7 +15,7 @@
   import { SidebarTrigger } from "@workspace/ui/components/sidebar";
 
   const nav = getAppNavigation();
-  const t = useTranslations("Navigation");
+  const t = scoped("navigation");
 
   function formatSegment(segment: string): string {
     return segment
@@ -24,11 +24,11 @@
       .join(" ");
   }
 
-  // Translate a path segment when it is a Navigation key, else prettify it.
-  const segmentLabel = (segment: string) =>
-    Object.hasOwn(messages.en.Navigation, segment)
-      ? t(segment as MessageKey<"Navigation">)
-      : formatSegment(segment);
+  // Translate a path segment when it is a navigation message, else prettify it.
+  const segmentLabel = (segment: string) => {
+    const label = t(segment);
+    return label === segment ? formatSegment(segment) : label;
+  };
 
   const getBreadcrumbHref = (href: string) => {
     const navItem = navigationData.navMain.find((item) => item.url === href);
@@ -55,9 +55,9 @@
       <Breadcrumb.List>
         <Breadcrumb.Item class="hidden md:block">
           {#if isHome}
-            <Breadcrumb.Page>{t("home")}</Breadcrumb.Page>
+            <Breadcrumb.Page>{m.navigation_home()}</Breadcrumb.Page>
           {:else}
-            <a href={nav.href("/home")}>{t("home")}</a>
+            <a href={nav.href("/home")}>{m.navigation_home()}</a>
           {/if}
         </Breadcrumb.Item>
 
@@ -90,7 +90,9 @@
       >
         <span class="flex items-center gap-2">
           <Search class="size-4 text-muted-foreground" />
-          <span class="font-normal text-muted-foreground">{t("search")}</span>
+          <span class="font-normal text-muted-foreground"
+            >{m.navigation_search()}</span
+          >
         </span>
         <span class="flex items-center gap-1">
           <Kbd>{formatHotkeyDisplay("mod")}</Kbd>

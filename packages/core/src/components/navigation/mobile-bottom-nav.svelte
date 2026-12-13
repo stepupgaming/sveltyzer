@@ -21,7 +21,7 @@
   import { resolveHref } from "@workspace/core/lib/link-utils";
   import { commandPaletteStore } from "@workspace/core/stores/command-palette-store.svelte";
   import { profileDrawerStore } from "@workspace/core/stores/profile-drawer-store.svelte";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { scoped } from "@workspace/i18n";
   import BorderBeam from "@workspace/ui/components/landing/border-beam.svelte";
   import { cn } from "@workspace/ui/lib/utils";
   import { cubicOut } from "svelte/easing";
@@ -30,7 +30,7 @@
   let { items, class: className }: MobileBottomNavProps = $props();
 
   const nav = getAppNavigation();
-  const t = useTranslations("Navigation");
+  const t = scoped("navigation");
 
   // Spring with no bounce, 0.6s, 0.1s delay in the React version.
   const timing = { delay: 100, duration: 600, easing: cubicOut };
@@ -131,7 +131,7 @@
             class="relative z-10 block min-w-0 truncate font-semibold text-sm"
             transition:labelReveal
           >
-            {t(item.translationKey as MessageKey<"Navigation">)}
+            {t(item.translationKey)}
           </span>
         {/if}
       </div>

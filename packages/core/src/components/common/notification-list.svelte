@@ -1,14 +1,14 @@
 <script lang="ts">
   import Bell from "@lucide/svelte/icons/bell";
   import type { NotificationItem } from "@workspace/core/config/notifications";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Avatar from "@workspace/ui/components/avatar";
   import * as Empty from "@workspace/ui/components/empty";
 
   let { items }: { items: NotificationItem[] } = $props();
 
-  const t = useTranslations("NotificationCenter");
-  const tr = (key: string) => t(key as MessageKey<"NotificationCenter">);
+  const t = scoped("notification_center");
+  const tr = (key: string) => t(key);
 </script>
 
 {#if !items.length}
@@ -17,8 +17,10 @@
       <Empty.Media variant="icon">
         <Bell />
       </Empty.Media>
-      <Empty.Title>{t("emptyTitle")}</Empty.Title>
-      <Empty.Description>{t("emptyDescription")}</Empty.Description>
+      <Empty.Title>{m.notification_center_empty_title()}</Empty.Title>
+      <Empty.Description
+        >{m.notification_center_empty_description()}</Empty.Description
+      >
     </Empty.Header>
   </Empty.Root>
 {:else}

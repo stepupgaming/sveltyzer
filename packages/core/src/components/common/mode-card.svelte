@@ -8,7 +8,7 @@
     type ThemeOption,
     useThemeTransition,
   } from "@workspace/core/hooks/use-theme-transition.svelte";
-  import { useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Card from "@workspace/ui/components/card";
   import { Label } from "@workspace/ui/components/label";
   import * as RadioGroup from "@workspace/ui/components/radio-group";
@@ -18,7 +18,7 @@
   const themeState = useThemeTransition();
   const sidebar = useSidebar();
   const mounted = useMounted();
-  const t = useTranslations("ModeCard");
+  const t = scoped("mode_card");
 
   const options = [
     { value: "light", icon: Sun },
@@ -48,8 +48,8 @@
       class="flex flex-row items-center justify-between gap-4 space-y-0"
     >
       <div class="space-y-1.5">
-        <Card.Title>{t("title")}</Card.Title>
-        <Card.Description>{t("description")}</Card.Description>
+        <Card.Title>{m.mode_card_title()}</Card.Title>
+        <Card.Description>{m.mode_card_description()}</Card.Description>
       </div>
 
       <div class="shrink-0 md:hidden">
@@ -113,7 +113,7 @@
           <div class="flex items-center gap-2">
             <RadioGroup.Item id="theme-light" value="light" />
             <Label class="cursor-pointer font-medium" for="theme-light">
-              {t("light")}
+              {m.mode_card_light()}
             </Label>
           </div>
         </div>
@@ -148,7 +148,7 @@
           <div class="flex items-center gap-2">
             <RadioGroup.Item id="theme-dark" value="dark" />
             <Label class="cursor-pointer font-medium" for="theme-dark">
-              {t("dark")}
+              {m.mode_card_dark()}
             </Label>
           </div>
         </div>
@@ -208,7 +208,7 @@
           <div class="flex items-center gap-2">
             <RadioGroup.Item id="theme-system" value="system" />
             <Label class="cursor-pointer font-medium" for="theme-system">
-              {t("system")}
+              {m.mode_card_system()}
             </Label>
           </div>
         </div>

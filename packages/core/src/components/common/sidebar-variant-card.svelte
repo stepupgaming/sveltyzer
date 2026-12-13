@@ -8,7 +8,7 @@
     type SidebarVariant,
     sidebarStore,
   } from "@workspace/core/stores/sidebar-store.svelte";
-  import { useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as Card from "@workspace/ui/components/card";
   import { Label } from "@workspace/ui/components/label";
   import * as RadioGroup from "@workspace/ui/components/radio-group";
@@ -17,7 +17,7 @@
 
   const mounted = useMounted();
   const sidebar = useSidebar();
-  const t = useTranslations("SidebarVariantCard");
+  const t = scoped("sidebar_variant_card");
 
   const options = [
     { value: "sidebar", icon: PanelLeft },
@@ -48,8 +48,10 @@
       class="flex flex-row items-center justify-between gap-4 space-y-0"
     >
       <div class="space-y-1.5">
-        <Card.Title>{t("title")}</Card.Title>
-        <Card.Description>{t("description")}</Card.Description>
+        <Card.Title>{m.sidebar_variant_card_title()}</Card.Title>
+        <Card.Description
+          >{m.sidebar_variant_card_description()}</Card.Description
+        >
       </div>
 
       <div class="shrink-0 md:hidden">
@@ -128,7 +130,7 @@
           <div class="flex items-center gap-2">
             <RadioGroup.Item id="variant-sidebar" value="sidebar" />
             <Label class="cursor-pointer font-medium" for="variant-sidebar">
-              {t("sidebar")}
+              {m.sidebar_variant_card_sidebar()}
             </Label>
           </div>
         </div>
@@ -180,7 +182,7 @@
           <div class="flex items-center gap-2">
             <RadioGroup.Item id="variant-floating" value="floating" />
             <Label class="cursor-pointer font-medium" for="variant-floating">
-              {t("floating")}
+              {m.sidebar_variant_card_floating()}
             </Label>
           </div>
         </div>
@@ -234,7 +236,7 @@
           <div class="flex items-center gap-2">
             <RadioGroup.Item id="variant-inset" value="inset" />
             <Label class="cursor-pointer font-medium" for="variant-inset">
-              {t("inset")}
+              {m.sidebar_variant_card_inset()}
             </Label>
           </div>
         </div>

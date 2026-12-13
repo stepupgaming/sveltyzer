@@ -6,7 +6,7 @@
   import type { ProjectNavItem } from "@workspace/core/config/navigation";
   import { getAppNavigation } from "@workspace/core/lib/app-navigation";
   import { resolveHref } from "@workspace/core/lib/link-utils";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { m, scoped } from "@workspace/i18n";
   import * as DropdownMenu from "@workspace/ui/components/dropdown-menu";
   import * as Sidebar from "@workspace/ui/components/sidebar";
 
@@ -14,8 +14,8 @@
 
   const nav = getAppNavigation();
   const sidebar = Sidebar.useSidebar();
-  const t = useTranslations("Navigation");
-  const tr = (key: string) => t(key as MessageKey<"Navigation">);
+  const t = scoped("navigation");
+  const tr = (key: string) => t(key);
 
   const handleLinkClick = () => {
     if (sidebar.isMobile) {
@@ -25,7 +25,7 @@
 </script>
 
 <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-  <Sidebar.GroupLabel>{t("projects")}</Sidebar.GroupLabel>
+  <Sidebar.GroupLabel>{m.navigation_projects()}</Sidebar.GroupLabel>
   <Sidebar.Menu>
     {#each projects as item (item.name)}
       {@const active = nav.pathname === item.url || (item.url !== "/" && nav.pathname.startsWith(item.url))}
@@ -57,16 +57,16 @@
           >
             <DropdownMenu.Item>
               <Folder class="text-muted-foreground" />
-              <span>{t("viewProject")}</span>
+              <span>{m.navigation_view_project()}</span>
             </DropdownMenu.Item>
             <DropdownMenu.Item>
               <Share class="text-muted-foreground" />
-              <span>{t("shareProject")}</span>
+              <span>{m.navigation_share_project()}</span>
             </DropdownMenu.Item>
             <DropdownMenu.Separator />
             <DropdownMenu.Item>
               <Trash2 class="text-muted-foreground" />
-              <span>{t("deleteProject")}</span>
+              <span>{m.navigation_delete_project()}</span>
             </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu.Root>
@@ -75,7 +75,7 @@
     <Sidebar.MenuItem>
       <Sidebar.MenuButton>
         <MoreHorizontal />
-        <span>{t("more")}</span>
+        <span>{m.navigation_more()}</span>
       </Sidebar.MenuButton>
     </Sidebar.MenuItem>
   </Sidebar.Menu>

@@ -141,7 +141,7 @@
 
 <style>
   /* Hide children until the group starts animating, so there is no flash of
-           final content between server render and hydration. */
+             final content between server render and hydration. */
   [data-animated-group="pending"] > :global(*) {
     opacity: 0;
   }

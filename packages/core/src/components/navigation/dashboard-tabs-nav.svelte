@@ -1,7 +1,7 @@
 <script lang="ts">
   import { navigationData } from "@workspace/core/config/navigation";
   import { getAppNavigation } from "@workspace/core/lib/app-navigation";
-  import { type MessageKey, useTranslations } from "@workspace/i18n";
+  import { scoped } from "@workspace/i18n";
   import * as Tabs from "@workspace/ui/components/tabs";
 
   const DASHBOARD_ITEMS =
@@ -9,7 +9,7 @@
     [];
 
   const nav = getAppNavigation();
-  const t = useTranslations("Navigation");
+  const t = scoped("navigation");
 
   const activeTab = $derived(
     nav.pathname.endsWith("/") ? nav.pathname.slice(0, -1) : nav.pathname
@@ -28,7 +28,7 @@
     <Tabs.List variant="line">
       {#each DASHBOARD_ITEMS as item (item.url)}
         <Tabs.Trigger class="after:bg-primary" value={item.url}>
-          {t(item.translationKey as MessageKey<"Navigation">)}
+          {t(item.translationKey)}
         </Tabs.Trigger>
       {/each}
     </Tabs.List>

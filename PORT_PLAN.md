@@ -39,15 +39,17 @@ The Tauri Rust side (`apps/native/src-tauri`) stays as it is. Only names change 
 ## Packages
 
 - **`packages/ui`:** shadcn-svelte components (`src/components/<name>/index.ts`), the `cn()` helper, the `is-mobile` hook, `globals.css` with catalyzer's 40+ OKLCh themes (`themes.css`, unchanged), landing effects and SVG logos.
-- **`packages/i18n`:** 10 locales from the same JSON messages, plus locale routing helpers (`localizePath`, `stripLocale`, `negotiateLocale`).
+- **`packages/i18n`:** 10 locales compiled by Paraglide (`m.*()`), plus locale routing helpers (`localizePath`, `stripLocale`, `negotiateLocale`).
 - **`packages/core`:** the shared app shell (sidebar, header, mobile nav, command palette, hotkeys, profile drawer, notifications), settings (language, mode, sidebar variant, themes), pages, stores and config. It talks to the host app's router only through `AppNavigation` (`lib/app-navigation.ts`), so it has no `$app/*` imports.
 - **`packages/3d`:** Threlte scenes (see below). Apps that never import it ship no three.js.
 - **`packages/cli`:** the `create-sveltyzer` scaffolder, with an "include 3D?" prompt. It gets ported last.
 
 ## i18n
 
-- **Now:** a small runes runtime (`useTranslations(ns)` → `t(key, values)`, context-based, so it's SSR-safe). It reads the original nested JSON, which let the port proceed without rewriting every call site at once.
-- **Next:** move to **Paraglide JS**. Compile `packages/i18n/src/messages/*.json` with the inlang message-format plugin into tree-shakable `m.*` functions, use Paraglide's runtime for locale (URL strategy `/[locale]/...` for web, plus localStorage for the Tauri SPA), then replace `t("key")` calls with `m.Namespace_key()` and delete the custom runtime. Do this after core lands, so a moving target isn't rewritten twice.
+- ✅ **Paraglide JS 3.5** (`@inlang/paraglide-js` + `@inlang/plugin-message-format`, plugin loaded from `node_modules`, no CDN). `packages/i18n/project.inlang` compiles `src/messages/{locale}.json` into `src/paraglide/` (gitignored), on `pnpm install` (prepare), `build`, `typecheck` and `dev` (watch).
+- Message ids are flat snake_case: `Navigation.threeD` became `navigation_three_d`. Static text uses `m.navigation_home()`; keys that live in config (nav items, mode/variant values, sort labels, notification data, the greet key from Rust) go through `scoped("navigation")(item.translationKey)`.
+- Locale source: routing keeps the `/[locale=locale]/...` folders. On the client `setI18n(() => data.locale)` feeds Paraglide's `getLocale`, so `m.*()` in markup re-renders on a client-side locale switch (no reload). On the web server `hooks.server.ts` wraps `resolve` in `withLocale()` (`@workspace/i18n/server`, AsyncLocalStorage), so concurrent SSR requests stay separate. Native is client-only, so it needs nothing more.
+- Adding a string: add the key to all 10 JSON files, then use `m.<id>()`; `pnpm dev` recompiles on save.
 
 ## 3D architecture (`packages/3d`)
 
@@ -69,7 +71,7 @@ The Tauri Rust side (`apps/native/src-tauri`) stays as it is. Only names change 
 4. ✅ `packages/core`, landing + logos, docs (mdsvex runs fine under Vite 8 as a plugin), `packages/3d` (single canvas)
 5. ✅ Integrate: `pnpm build`, `pnpm typecheck`, `pnpm check` all pass; web and native run in the browser. ⏳ `pnpm tauri dev` on desktop
    - Still to do: new app screenshots (`apps/web/static/app-screen-*.png` still show Catalyzer), translate the /3d page copy
-6. Paraglide migration
+6. ✅ Paraglide migration
 7. Service worker (offline page) with SvelteKit's built-in support
 8. README / AGENTS.md / docs rewrite for the Svelte stack
 9. CLI (`create-sveltyzer`) with the 3D option
