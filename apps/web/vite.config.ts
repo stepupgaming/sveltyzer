@@ -31,5 +31,9 @@ export default defineConfig({
       "@workspace/3d > three/examples/jsm/environments/RoomEnvironment.js",
     ],
   },
-  server: { port: 3001 },
+  server: {
+    port: 3001,
+    // Serve shared assets (e.g. packages/ui/src/assets) in dev.
+    fs: { allow: ["../../packages"] },
+  },
 });

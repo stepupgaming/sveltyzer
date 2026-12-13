@@ -1,4 +1,5 @@
 {
   "extends": "@workspace/typescript-config/svelte-library.json",
-  "include": ["src/**/*.ts", "src/**/*.svelte"]
+  // ui's image module types, for its components that core renders (Logo).
+  "include": ["src/**/*.ts", "src/**/*.svelte", "../ui/src/assets.d.ts"]
 }

@@ -11,9 +11,9 @@
   import { toggleMode } from "mode-watcher";
   import type { Snippet } from "svelte";
   import "../docs.css";
+  import Logo from "@workspace/ui/components/landing/logo.svelte";
   import { tree } from "../source";
   import DocsSearch from "./docs-search.svelte";
-  import Logo from "./logo.svelte";
   import SidebarTree from "./sidebar-tree.svelte";
 
   let { children }: { children: Snippet } = $props();

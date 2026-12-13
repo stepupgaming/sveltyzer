@@ -40,5 +40,7 @@ export default defineConfig({
     host,
     hmr: host ? { protocol: "ws", host, port: 3001 } : undefined,
     watch: { ignored: ["**/src-tauri/**"] },
+    // Serve shared assets (e.g. packages/ui/src/assets) in dev.
+    fs: { allow: ["../../packages"] },
   },
 });
