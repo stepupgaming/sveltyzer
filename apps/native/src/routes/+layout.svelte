@@ -10,7 +10,7 @@
 
 <svelte:head>
   <title>{siteConfig.name}</title>
-  <meta name="description" content={siteConfig.description} />
+  <meta name="description" content={siteConfig.description}>
 </svelte:head>
 
 <ModeWatcher />

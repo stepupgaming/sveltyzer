@@ -1,0 +1,6 @@
+---
+title: Adding UI Components
+description: How to add, use, and customize shadcn/ui components in the monorepo.
+icon: Puzzle
+---
+

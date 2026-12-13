@@ -3,6 +3,10 @@
   "version": "2.1.6",
   "type": "module",
   "private": true,
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev --port 3001",
     "build": "vite build",

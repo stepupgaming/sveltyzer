@@ -86,7 +86,7 @@ importers:
         version: 5.61.0
       svelte-check:
         specifier: ^4.8.0
-        version: 4.8.0(picomatch@4.0.7)(svelte@5.61.0)(typescript@6.0.3)
+        version: 4.8.0(picomatch@4.0.4)(svelte@5.61.0)(typescript@6.0.3)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -309,6 +309,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@harshmandan/svaul':
+        specifier: ^2.0.0
+        version: 2.0.0(svelte@5.61.0)
       '@internationalized/date':
         specifier: ^3.12.4
         version: 3.12.4
@@ -333,9 +336,6 @@ importers:
       tw-animate-css:
         specifier: ^1.4.0
         version: 1.4.0
-      vaul-svelte:
-        specifier: 1.0.0-next.7
-        version: 1.0.0-next.7(svelte@5.61.0)
     devDependencies:
       '@workspace/typescript-config':
         specifier: workspace:*
@@ -767,6 +767,11 @@ packages:
 
   '@fontsource-variable/geist@5.3.1':
     resolution: {integrity: sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w==}
+
+  '@harshmandan/svaul@2.0.0':
+    resolution: {integrity: sha512-tNMm//83Y6s/ybU2CCPwYKkneahg/LpADbNQJiRENTBgDEdUti2EzeEDZfF90ToPBdLfeNw9/kN+qm6r0ePzHA==}
+    peerDependencies:
+      svelte: ^5.29.0
 
   '@henrygd/queue@1.2.0':
     resolution: {integrity: sha512-jW/BLSTpcvExDhqJGxtIPgGr2O0IFF8XUNDwEbfCfhrXT8a4xztQ9Lv6U/vbYzYC0xVWn+3zv6YnLUh3bEFUKA==}
@@ -3337,12 +3342,6 @@ packages:
     resolution: {integrity: sha512-6ZxzVpzDXDa3bJWaHilVayA+BH/1zmxCJoVgvmqJnid/gPoKHxUrS/aC/T6LGQtNHT+XHG9fXPJB4d+IrU30Ew==}
     hasBin: true
 
-  vaul-svelte@1.0.0-next.7:
-    resolution: {integrity: sha512-7zN7Bi3dFQixvvbUJY9uGDe7Ws/dGZeBQR2pXdXmzQiakjrxBvWo0QrmsX3HK+VH+SZOltz378cmgmCS9f9rSg==}
-    engines: {node: '>=18', pnpm: '>=8.7.0'}
-    peerDependencies:
-      svelte: ^5.0.0
-
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
@@ -3744,6 +3743,10 @@ snapshots:
   '@fontsource-variable/geist-mono@5.3.1': {}
 
   '@fontsource-variable/geist@5.3.1': {}
+
+  '@harshmandan/svaul@2.0.0(svelte@5.61.0)':
+    dependencies:
+      svelte: 5.61.0
 
   '@henrygd/queue@1.2.0': {}
 
@@ -5957,6 +5960,19 @@ snapshots:
       tinyglobby: 0.2.17
       ts-interface-checker: 0.1.13
 
+  svelte-check@4.8.0(picomatch@4.0.4)(svelte@5.61.0)(typescript@6.0.3):
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@sveltejs/load-config': 0.2.4
+      chokidar: 4.0.3
+      fdir: 6.5.0(picomatch@4.0.4)
+      picocolors: 1.1.1
+      sade: 1.8.1
+      svelte: 5.61.0
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - picomatch
+
   svelte-check@4.8.0(picomatch@4.0.7)(svelte@5.61.0)(typescript@6.0.3):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -6276,12 +6292,6 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   uuid@14.0.1: {}
-
-  vaul-svelte@1.0.0-next.7(svelte@5.61.0):
-    dependencies:
-      runed: 0.23.4(svelte@5.61.0)
-      svelte: 5.61.0
-      svelte-toolbelt: 0.7.1(svelte@5.61.0)
 
   verkit@0.5.0: {}
 

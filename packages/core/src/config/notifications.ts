@@ -1,15 +1,13 @@
-import {
-  Download,
-  FileText,
-  type LucideIcon,
-  MessageCircle,
-  Tag,
-} from "lucide-react";
+import Download from "@lucide/svelte/icons/download";
+import FileText from "@lucide/svelte/icons/file-text";
+import MessageCircle from "@lucide/svelte/icons/message-circle";
+import Tag from "@lucide/svelte/icons/tag";
+import type { NavIcon } from "@workspace/core/config/navigation";
 
 export interface NotificationItem {
   avatar?: string;
   description: string;
-  icon?: LucideIcon;
+  icon?: NavIcon;
   id: string;
   time: string;
   title: string;

@@ -1,23 +1,22 @@
+import BadgeCheck from "@lucide/svelte/icons/badge-check";
+import Bell from "@lucide/svelte/icons/bell";
+import Box from "@lucide/svelte/icons/box";
+import PieChart from "@lucide/svelte/icons/chart-pie";
+import CreditCard from "@lucide/svelte/icons/credit-card";
+import Home from "@lucide/svelte/icons/house";
+import LayoutDashboard from "@lucide/svelte/icons/layout-dashboard";
+import LogOut from "@lucide/svelte/icons/log-out";
+import Search from "@lucide/svelte/icons/search";
+import Send from "@lucide/svelte/icons/send";
+import Settings from "@lucide/svelte/icons/settings";
+import Sparkles from "@lucide/svelte/icons/sparkles";
+import User from "@lucide/svelte/icons/user";
 import { siteConfig } from "@workspace/core/config/site";
-import { Github } from "@workspace/ui/components/svgs/github";
-import {
-  BadgeCheck,
-  Bell,
-  CreditCard,
-  Home,
-  LayoutDashboard,
-  LogOut,
-  type LucideIcon,
-  PieChart,
-  Search,
-  Send,
-  Settings,
-  Sparkles,
-  User,
-} from "lucide-react";
-import type { ComponentType, SVGProps } from "react";
+import Github from "@workspace/ui/components/svgs/github.svelte";
+import type { Component } from "svelte";
 
-export type NavIcon = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
+/** Lucide icons and the SVG logo components: both accept `class` (and Lucide `strokeWidth`). */
+export type NavIcon = Component<{ class?: string; strokeWidth?: number }>;
 
 export interface UserNavItem {
   avatar: string;
@@ -124,6 +123,15 @@ export const navigationData: NavigationData = {
           translationKey: "reports",
         },
       ],
+    },
+    {
+      // Optional 3D demo (packages/3d). Remove this entry and the /3d route to drop it.
+      title: "3D",
+      url: "/3d",
+      icon: Box,
+      isActive: false,
+      items: [],
+      translationKey: "threeD",
     },
   ],
   navMobile: [

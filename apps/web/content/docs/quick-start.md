@@ -1,0 +1,147 @@
+---
+title: Quick Start
+description: Get your cross-platform monorepo up and running in minutes.
+icon: Zap
+---
+
+<script lang="ts">
+  import { Callout, Cards, Card, Steps, Step, Tabs, Tab } from "/src/lib/docs/components/index.ts";
+</script>
+
+## Prerequisites
+
+You need these installed on your machine:
+
+- *[Node.js](https://nodejs.org/)* v22 or higher
+- *[pnpm](https://pnpm.io/)* v10 or higher
+- *[Rust](https://www.rust-lang.org/tools/install)* (latest stable) for native builds
+
+<Callout title="Platform Dependencies" type="warn">
+  Native apps require platform-specific tools: Xcode (macOS/iOS), Android Studio + NDK (Android), or C++ Build Tools (Windows). Follow the [Tauri Prerequisites](https://tauri.app/start/prerequisites/) for your OS.
+</Callout>
+
+## 1. Scaffolding
+
+The official CLI initializes the workspace, renaming identifiers, and setting up the monorepo structure.
+
+<Callout title="CLI not ported yet" type="info">
+  The published CLI (`create-catalyzer`) still scaffolds the Next.js version, Catalyzer. The Svelte version, `create-sveltyzer`, is ported last. Until then, clone the `svelte-port` branch directly:
+
+  ```bash
+  git clone -b svelte-port https://github.com/stepupgaming/sveltyzer.git <your-project-name>
+  ```
+</Callout>
+
+<Tabs items={["npm", "pnpm", "bun", "yarn"]}>
+  <Tab value="npm">
+    ```bash
+    npm create catalyzer@latest
+    ```
+  </Tab>
+  <Tab value="pnpm">
+    ```bash
+    pnpm create catalyzer@latest
+    ```
+  </Tab>
+  <Tab value="bun">
+    ```bash
+    bunx create-catalyzer@latest
+    ```
+  </Tab>
+  <Tab value="yarn">
+    ```bash
+    yarn create catalyzer@latest
+    ```
+  </Tab>
+</Tabs>
+
+### CLI Options
+
+The CLI is interactive by default, but you can pass flags to skip prompts:
+
+| Flag | Description | Default |
+|---|---|---|
+| `-n, --name <name>` | Project name | (prompted) |
+| `-i, --identifier <id>` | App identifier (reverse-domain) | `com.<name>.app` |
+| `-g, --github-user <user>` | GitHub username or org | `your-github-username` |
+| `-v, --app-version <ver>`  | Initial version | `0.1.0` |
+| `--no-install` | Skip dependency installation | (false) |
+| `--no-git` | Skip git initialization | (false) |
+| `-b, --branch <branch>` | Template branch to clone | `master` |
+
+Example:
+```bash
+npm create catalyzer@latest --name <your-project-name> --github-user <your-github-username> --no-install
+```
+
+## 2. Local Development
+
+<Steps>
+  <Step>
+    ### Navigate
+    ```bash
+    cd <your-project-name>
+    ```
+  </Step>
+  <Step>
+    ### Install dependencies
+    _If you skipped this during scaffolding_
+    ```bash
+    pnpm install
+    ```
+  </Step>
+  <Step>
+    ### Start all apps
+    ```bash
+    pnpm dev
+    ```
+    The web dev server (Vite) prints its local URL, and the native desktop app starts in parallel.
+  </Step>
+</Steps>
+
+### Selective Development
+
+If you only want to work on one platform:
+
+| Platform | Command |
+|---|---|
+| *Web* | `pnpm web dev` |
+| *Desktop* | `pnpm tauri dev` |
+| *Android* | `pnpm tauri android dev` |
+| *iOS* | `pnpm tauri ios dev` |
+
+## 3. CI/CD & Repository Settings
+
+Sveltyzer uses *Release Please* for automated versioning and changelog generation. If you host your code on GitHub, you must grant specific permissions for the release bot and enforce a linear git history.
+
+### Step A: Workflow Permissions
+1. Go to your repository *Settings* > *Actions* > *General*.
+2. Scroll down to *Workflow permissions*.
+3. Select *Read and write permissions*.
+4. Check *Allow GitHub Actions to create and approve pull requests*.
+
+### Step B: Enforce Squash Merging
+Without a linear git history, the release bot will fail to parse your commits and break the automated release cycle.
+1. Go to your repository *Settings* > *General*.
+2. Scroll down to the *Pull Requests* section.
+3. Uncheck *Allow merge commits* and *Allow rebase merging*.
+4. Check only *Allow squash merging*.
+5. Under the "Default commit message" dropdown for squash merging, strictly select *Pull request title*.
+
+Without these settings, the automated release PRs will either lack permission to run or fail due to a tangled commit history.
+
+## What's Next
+
+### Update Metadata
+The CLI applies basic renaming, but you should manually update the site URLs, headline, and description in:
+`packages/core/src/config/site.ts`
+
+### Deployment Guides
+For production builds and distribution, see the platform-specific deployment guides:
+
+<Cards>
+  <Card title="Web" href="/docs/deployment/web" description="Deploy the SvelteKit app to Vercel or self-host." />
+  <Card title="Desktop" href="/docs/deployment/desktop" description="Local and CI builds for Windows, macOS, and Linux." />
+  <Card title="Android" href="/docs/deployment/android" description="Keystore signing, CI secrets, and APK generation." />
+  <Card title="iOS" href="/docs/deployment/ios" description="Prerequisites and local building for Apple devices." />
+</Cards>

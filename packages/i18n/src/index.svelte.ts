@@ -1,10 +1,5 @@
 import { getContext, setContext } from "svelte";
-import {
-  type MessageKey,
-  type Messages,
-  messages,
-  type Namespace,
-} from "./messages";
+import { type MessageKey, messages, type Namespace } from "./messages";
 import { defaultLocale, type Locale } from "./routing";
 
 export type { MessageKey, Messages, Namespace } from "./messages";

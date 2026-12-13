@@ -1,3 +1,4 @@
+@layer svaul;
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./shadcn-svelte.css";

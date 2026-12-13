@@ -13,7 +13,7 @@ export interface AppNavigation {
   /** Current locale. */
   readonly locale: Locale;
   /** Goes to a bare path in the current locale. */
-  navigate(path: string, options?: { replaceState?: boolean }): void;
+  navigate(path: string, options?: { replace?: boolean }): void;
   /** Current path without the locale prefix, no trailing slash (`/` for the root). */
   readonly pathname: string;
   /** Reloads the current page in another locale. */
@@ -29,7 +29,9 @@ export function setAppNavigation(nav: AppNavigation): AppNavigation {
 export function getAppNavigation(): AppNavigation {
   const nav = getContext<AppNavigation | undefined>(KEY);
   if (!nav) {
-    throw new Error("getAppNavigation() needs <AppLayout> (or setAppNavigation) higher up the tree");
+    throw new Error(
+      "getAppNavigation() needs <AppLayout> (or setAppNavigation) higher up the tree"
+    );
   }
   return nav;
 }

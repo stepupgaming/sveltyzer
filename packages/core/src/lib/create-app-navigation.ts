@@ -7,16 +7,20 @@ import {
 import type { AppNavigation } from "./app-navigation";
 
 interface Options {
-  /** SvelteKit's `goto`. */
-  goto: (url: string, opts?: { replaceState?: boolean; noScroll?: boolean }) => unknown;
-  /** Returns the full current pathname, e.g. `page.url.pathname`. */
-  getPathname: () => string;
   /** Returns the current locale, e.g. from route params. */
   getLocale: () => string | undefined;
+  /** Returns the full current pathname, e.g. `page.url.pathname`. */
+  getPathname: () => string;
+  /** SvelteKit's `goto`. */
+  goto: (url: string, opts?: { replace?: boolean; reset?: boolean }) => unknown;
 }
 
 /** Builds an `AppNavigation` for a SvelteKit app with `/[locale]/...` routes. */
-export function createAppNavigation({ goto, getPathname, getLocale }: Options): AppNavigation {
+export function createAppNavigation({
+  goto,
+  getPathname,
+  getLocale,
+}: Options): AppNavigation {
   const locale = (): Locale => {
     const value = getLocale();
     return isLocale(value) ? value : "en";
@@ -31,10 +35,10 @@ export function createAppNavigation({ goto, getPathname, getLocale }: Options): 
     },
     href: (path) => localizePath(path, locale()),
     navigate: (path, options) => {
-      goto(localizePath(path, locale()), options);
+      goto(localizePath(path, locale()), { replace: options?.replace });
     },
     switchLocale: (next) => {
-      goto(localizePath(getPathname(), next), { replaceState: true, noScroll: true });
+      goto(localizePath(getPathname(), next), { replace: true, reset: false });
     },
   };
 }

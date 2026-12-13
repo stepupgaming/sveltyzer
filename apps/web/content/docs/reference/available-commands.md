@@ -1,0 +1,6 @@
+---
+title: Available Commands
+description: Complete list of all CLI commands for development, building, linting, and deployment.
+icon: Terminal
+---
+

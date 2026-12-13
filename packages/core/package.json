@@ -29,12 +29,10 @@
   },
   "exports": {
     "./components/*": "./src/components/*",
-    "./providers/*": "./src/providers/*",
     "./pages/*": "./src/pages/*",
     "./lib/*": "./src/lib/*.ts",
     "./hooks/*": "./src/hooks/*.ts",
     "./stores/*": "./src/stores/*.ts",
-    "./config/*": "./src/config/*.ts",
-    "./scripts/*": "./src/scripts/*.ts"
+    "./config/*": "./src/config/*.ts"
   }
 }

@@ -1,0 +1,6 @@
+---
+title: Configuration Files
+description: Reference for all configuration files, turbo.json, tauri.conf.json, next.config, and shared configs.
+icon: FileCode
+---
+

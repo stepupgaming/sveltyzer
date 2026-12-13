@@ -1,17 +1,20 @@
 <script lang="ts">
-	import { Drawer as DrawerPrimitive } from "vaul-svelte";
-	import { cn } from "../../lib/utils.js";
+  import type { HTMLAttributes } from "svelte/elements";
+  import { cn, type WithElementRef } from "../../lib/utils.js";
 
-	let {
-		ref = $bindable(null),
-		class: className,
-		...restProps
-	}: DrawerPrimitive.TitleProps = $props();
+  let {
+    ref = $bindable(null),
+    class: className,
+    children,
+    ...restProps
+  }: WithElementRef<HTMLAttributes<HTMLHeadingElement>> = $props();
 </script>
 
-<DrawerPrimitive.Title
-	bind:ref
-	data-slot="drawer-title"
-	class={cn("text-foreground font-medium", className)}
-	{...restProps}
-/>
+<h2
+  bind:this={ref}
+  data-slot="drawer-title"
+  class={cn("text-foreground font-medium", className)}
+  {...restProps}
+>
+  {@render children?.()}
+</h2>

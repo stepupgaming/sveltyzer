@@ -9,6 +9,7 @@
     "clean": "rimraf .turbo"
   },
   "dependencies": {
+    "@harshmandan/svaul": "^2.0.0",
     "@internationalized/date": "^3.12.4",
     "@lucide/svelte": "^1.91.0",
     "bits-ui": "^2.24.1",
@@ -16,8 +17,7 @@
     "mode-watcher": "^1.1.0",
     "svelte-sonner": "^1.2.3",
     "tailwind-variants": "^3.3.1",
-    "tw-animate-css": "^1.4.0",
-    "vaul-svelte": "1.0.0-next.7"
+    "tw-animate-css": "^1.4.0"
   },
   "peerDependencies": {
     "svelte": "^5.0.0"
