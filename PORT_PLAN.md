@@ -69,7 +69,7 @@ The Tauri Rust side (`apps/native/src-tauri`) stays as it is. Only names change 
 2. ✅ `packages/ui` on shadcn-svelte; drawer on svaul
 3. ✅ i18n runtime, app skeletons, `AppNavigation` contract, `src/params.ts`, `#lib` imports
 4. ✅ `packages/core`, landing + logos, docs (mdsvex runs fine under Vite 8 as a plugin), `packages/3d` (single canvas)
-5. ✅ Integrate: `pnpm build`, `pnpm typecheck`, `pnpm check` all pass; web and native run in the browser. ⏳ `pnpm tauri dev` on desktop
+5. ✅ Integrate: `pnpm build`, `pnpm typecheck`, `pnpm check` all pass; web and native run in the browser; the Windows release build (`pnpm --filter native tauri build --no-bundle`, 4.4 MB exe) runs with no console errors: navigation, 3D, the Rust `greet` command and a live language switch all work
    - Still to do: new app screenshots (`apps/web/static/app-screen-*.png` still show Catalyzer), translate the /3d page copy
 6. ✅ Paraglide migration
 7. Service worker (offline page) with SvelteKit's built-in support
