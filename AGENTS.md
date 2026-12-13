@@ -1,12 +1,8 @@
-# Catalyzer
+# Sveltyzer
 
-Catalyzer is a production-grade starter template for building cross-platform apps from a single codebase. One set of pages and components ships to web (SSR + PWA), desktop (Windows, macOS, Linux), and mobile (Android, iOS). End users scaffold a new project with `npm create catalyzer@latest`, which clones the template, renames identifiers, and optionally initializes git and installs dependencies.
+Sveltyzer is a starter template for cross-platform apps, built with SvelteKit, Svelte 5 and Tauri 2 in a pnpm monorepo. It is a port of Catalyzer (Next.js). New projects are created with `npm create sveltyzer@latest`, which downloads this repo and renames it (`packages/cli`, published as `create-sveltyzer`). The site and docs are live at https://sveltyzer.pages.dev. The web app (`apps/web`) runs with server-side rendering and a Markdown docs site (mdsvex). The native app (`apps/native`) builds the same SvelteKit code as a static SPA, which Tauri 2 loads into the system webview on Windows, macOS, Linux, Android and iOS. Both apps import their pages, stores and layout from `packages/core`, and their design system from `packages/ui`. A change to a component in `packages/ui` shows up everywhere.
 
-The web app (`apps/web`) runs as a standard Next.js 16 application with server-side rendering, a Fumadocs-powered documentation site, and Serwist-based PWA support. The native app (`apps/native`) takes the same Next.js codebase but builds it as a static HTML export, which Tauri 2 loads into a Rust-backed system webview. Both apps import their pages, hooks, stores, and layout components from `packages/core`, and their design system primitives from `packages/ui`. A change to a button in `packages/ui` shows up everywhere.
-
-The project includes 40+ OKLCh color themes with light/dark variants, type-safe i18n for 10 languages via next-intl, a command palette (Cmd+K), keyboard shortcuts, and a sidebar dashboard layout. State management uses Zustand with localStorage persistence. Styling uses Tailwind CSS v4 with shadcn/ui components built on Radix UI.
-
-The CLI package (`packages/cli`, published as `create-catalyzer` on npm) is independently versioned. CI/CD runs through GitHub Actions with Release Please for Conventional Commits-based versioning and automated changelogs.
+The project includes 40+ OKLCh colour themes with light and dark variants, i18n for 10 languages (Paraglide JS), a command palette (Cmd+K), keyboard shortcuts and a sidebar dashboard layout. State lives in Svelte runes stores (`*.svelte.ts`) persisted to localStorage. Styling uses Tailwind CSS v4 with shadcn-svelte components built on bits-ui. `packages/3d` holds optional Threlte (three.js) scenes.
 
 ## Setup and commands
 
@@ -14,144 +10,99 @@ The CLI package (`packages/cli`, published as `create-catalyzer` on npm) is inde
 # Install: always use pnpm, never npm/yarn
 pnpm install
 
-# Development (starts web + native in parallel)
+# Development (web on :3001, native frontend on :3000)
 pnpm dev
 
 # Individual targets
-pnpm web dev               # Web only (http://localhost:3000)
-pnpm tauri dev             # Desktop only
+pnpm web dev               # Web only (http://localhost:3001)
+pnpm tauri dev             # Desktop window (stop `pnpm dev` first: both use port 3000)
 pnpm tauri android dev     # Android
 pnpm tauri ios dev         # iOS
 
-# Quality gates (CI runs all four on every PR)
+# Quality gates (CI runs these on every PR)
 pnpm check                 # Biome/Ultracite check
-pnpm typecheck             # tsc --noEmit across all workspaces
+pnpm typecheck             # svelte-check / tsc across all workspaces
 pnpm build                 # Full production build
 
 # Utilities
 pnpm fix                   # Auto-format and fix lint issues
 pnpm clean                 # Remove build artifacts
-pnpm shadcn add <name>     # Add shadcn/ui component to packages/ui
+pnpm shadcn add <name>     # Add a shadcn-svelte component to packages/ui
 pnpm deps:check            # Check for outdated deps
 pnpm deps:update           # Interactive update
 ```
 
-All tasks are Turborepo-aware. Run from the repo root; never `cd` into a package to run scripts.
+All tasks are Turborepo-aware. Run them from the repo root.
 
 ## Monorepo architecture
 
 ```
 apps/
-  web/                Next.js (SSR), web app, landing page, docs (Fumadocs), PWA (Serwist)
-  native/             Next.js (static export) + Tauri 2, desktop and mobile
+  web/                SvelteKit (SSR): web app, landing page, docs
+  native/             SvelteKit (static SPA) + Tauri 2: desktop and mobile
 
 packages/
-  core/               Shared business logic: pages, components, hooks, stores, providers, config
-  ui/                 Design system: shadcn/ui primitives, 40+ themes, global styles (Tailwind v4)
-  i18n/               10-language type-safe translations (next-intl), SSR and static support
-  cli/                Scaffolding CLI: `npm create catalyzer@latest` (published to npm)
-  typescript-config/  Shared tsconfig presets (base, nextjs, react-library)
+  core/               Shared pages, components, stores, hooks, config
+  ui/                 Design system: shadcn-svelte components, themes, global styles (Tailwind v4)
+  i18n/               Paraglide JS messages for 10 languages, compiled to src/paraglide
+  3d/                 Optional Threlte scenes (loaded only where used)
+  cli/                create-sveltyzer scaffolding CLI (published to npm, versioned on its own)
+  typescript-config/  Shared tsconfig presets
 ```
 
-### Dependency flow
-
-```
-apps/web & apps/native
-  └─ @workspace/core
-       ├─ @workspace/ui
-       └─ @workspace/i18n
-```
-
-Both apps import pages, layouts, and state from `packages/core`. Do not put platform-specific UI logic in `packages/core`; use the `@tauri-apps/api` guard pattern already in place.
+Both apps import from `@workspace/core`, which uses `@workspace/ui` and `@workspace/i18n`. Keep platform-specific code out of `packages/core`; guard Tauri calls with the `@tauri-apps/api` checks already in place.
 
 ## Coding standards
 
-### TypeScript
-
-- Strict mode is on globally (`strict: true`, `noUncheckedIndexedAccess: true`).
-- Target: `ES2022`. Module: `NodeNext`.
-- All new code must be TypeScript. No `.js` files in `packages/` or `apps/` source directories.
-
-### Formatting and Linting (Biome/Ultracite)
-
-- This project uses **Ultracite** as a zero-config preset over Biome.
-- Formatting is strictly enforced (double quotes, 2-space indent).
-- Linting catches issues but favors warnings or auto-fixing over failing builds locally.
-- Tailwind class sorting is handled natively by Biome (`npx @biomejs/biome check`).
-- Stylesheet reference: `packages/ui/src/styles/globals.css`.
-- Run `pnpm fix` to automatically resolve formatting and lint issues.
-
-### Commit messages
-
-Follow [Conventional Commits](https://www.conventionalcommits.org/). Release Please parses these to auto-generate changelogs.
-
-| Prefix      | Purpose                             |
-| ----------- | ----------------------------------- |
-| `feat:`     | New feature                         |
-| `fix:`      | Bug fix                             |
-| `docs:`     | Documentation only                  |
-| `style:`    | Formatting, no logic                |
-| `refactor:` | Refactor, no behavior change        |
-| `perf:`     | Performance improvement             |
-| `test:`     | Adding/fixing tests                 |
-| `deps:`     | Dependency updates                  |
-| `ci:`       | CI config changes                   |
-| `chore:`    | Maintenance (hidden from changelog) |
+- TypeScript everywhere, strict mode on. No `.js` source files in `apps/` or `packages/`.
+- Formatting and linting: Ultracite (Biome). Run `pnpm fix` before committing.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:` and so on). Release Please reads them to version the project and write the changelog.
 
 ## Architecture boundaries
 
 ### Do
 
-- Add new UI primitives to `packages/ui/src/components/`. Use shadcn/ui patterns.
-- Add shared pages to `packages/core/src/pages/`, hooks to `hooks/`, stores to `stores/`.
-- Add new translations to all 10 JSON files in `packages/i18n/src/messages/` (de, en, es, fr, it, ja, pt, ru, tr, zh).
-- Use `@workspace/ui`, `@workspace/core`, `@workspace/i18n` workspace imports, never relative paths across package boundaries.
-- Export new modules via the `exports` field in the respective `package.json`.
+- Add UI components to `packages/ui/src/components/` with `pnpm shadcn add <name>`. `packages/ui` has no `components.json` yet, so run `pnpm shadcn init` there once first.
+- Add shared pages to `packages/core/src/pages/`, stores to `stores/`, hooks to `hooks/`.
+- Add every new translation to all 10 JSON files in `packages/i18n` (de, en, es, fr, it, ja, pt, ru, tr, zh).
+- Import across packages with `@workspace/*`, never relative paths.
+- Export new modules through the `exports` field of the package's `package.json`.
 
 ### Do not
 
-- Do not modify `packages/typescript-config/` without explicit approval.
+- Do not modify `packages/typescript-config/`, `release-please-config.json`, `.release-please-manifest.json` or `.github/workflows/` without explicit approval.
+- Do not use npm or yarn. This repo uses pnpm (v10+, via corepack).
 - Do not add app-specific dependencies to shared packages (`core`, `ui`, `i18n`).
-- Do not modify `release-please-config.json`, `.release-please-manifest.json`, or GitHub workflow files without explicit approval.
-- Do not use `npm` or `yarn`. This repo uses pnpm exclusively (v10+, corepack-managed).
-- Do not add `"use server"` directives in `packages/core`. It must stay runtime-agnostic for static export.
-- Do not edit auto-generated directories: `.next/`, `.source/`, `.turbo/`, `dist/`, `gen/`, `node_modules/`.
+- Do not add server-only code (`+page.server.ts`, `+server.ts`) to `packages/core`: it must also run in the static native build.
+- Do not edit generated directories: `.svelte-kit/`, `.cloudflare/`, `.turbo/`, `build/`, `dist/`, `node_modules/`, `packages/i18n/src/paraglide/`. Edit `apps/native/src-tauri/gen/` only by hand when renaming the app.
 
 ## Config locations
 
-| What                  | Where                                              |
-| --------------------- | -------------------------------------------------- |
-| Site metadata         | `packages/core/src/config/site.ts`                 |
-| Theme definitions     | `packages/core/src/config/themes.ts`               |
-| Navigation config     | `packages/core/src/config/navigation.ts`           |
-| Global CSS + themes   | `packages/ui/src/styles/globals.css`, `themes.css` |
-| Tauri config          | `apps/native/src-tauri/tauri.conf.json`            |
-| Web Next.js config    | `apps/web/next.config.ts`                          |
-| Native Next.js config | `apps/native/next.config.ts`                       |
-| PWA service worker    | `apps/web/app/sw.ts`                               |
-| Docs content (MDX)    | `apps/web/content/docs/`                           |
+| What                | Where                                              |
+| ------------------- | -------------------------------------------------- |
+| Site metadata       | `packages/core/src/config/site.ts`                 |
+| Theme definitions   | `packages/core/src/config/themes.ts`               |
+| Navigation          | `packages/core/src/config/navigation.ts`           |
+| Global CSS + themes | `packages/ui/src/styles/globals.css`, `themes.css` |
+| Tauri config        | `apps/native/src-tauri/tauri.conf.json`            |
+| Web SvelteKit/Vite  | `apps/web/vite.config.ts`                          |
+| Web hosting         | `apps/web/cloudflare.config.ts`, `deploy` script   |
+| Native SvelteKit    | `apps/native/vite.config.ts`                       |
+| Docs content        | `apps/web/content/docs/`                           |
 
 ## Gotchas
 
-- `apps/native` sets `output: "export"` in Next.js config. API routes, server components, and `revalidate` will not work there.
-- This project uses Tailwind CSS v4 with `@tailwindcss/postcss`. Configuration lives in `globals.css`, not `tailwind.config.ts`.
-- `packages/i18n` serves both SSR (web) and static (native). The routing config differs per app. Check `apps/native/src/i18n/request.ts` for the static variant.
-- Always add shadcn/ui components via `pnpm shadcn add <name>` from root. They land in `packages/ui/src/components/`.
-- `dev` and `clean` tasks have `cache: false` in Turborepo. Everything else is cacheable.
-- The repo requires squash merging with PR title as commit message. This keeps a linear history for Release Please.
+- `apps/native` is a static SPA (`ssr = false`). Server routes and server load functions do not run there.
+- SvelteKit's config lives in `vite.config.ts`; there is no `svelte.config.js`.
+- Tailwind v4 is configured in `globals.css`, not a `tailwind.config` file.
+- The web app builds with `@sveltejs/adapter-cloudflare`. `pnpm deploy:web` builds it and uploads it to Cloudflare Pages.
+- Squash-merge pull requests with the PR title as the commit message, so Release Please sees a linear history.
 
 ## Testing
 
-- The CLI package (`packages/cli`) uses Vitest. Run with `pnpm --filter create-catalyzer test`.
-- No test framework is configured for other packages yet. When adding tests, use Vitest and co-locate test files next to source (`*.test.ts`).
+The CLI uses Vitest: `pnpm --filter create-sveltyzer test`. Other packages have no tests yet. When you add tests, use Vitest and put `*.test.ts` files next to the code they test.
 
-## Prerequisites
-
-- Node.js >= 20
-- pnpm >= 10 (via corepack: `corepack enable`)
-- Rust (latest stable), required only for native/desktop/mobile builds
-- Platform-specific tools for native builds: see [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
-
+The CLI downloads the template from GitHub (`github:stepupgaming/sveltyzer#master`), so changes to the template only reach new projects once they are pushed to `master`. Test a branch with `node packages/cli/dist/index.js --name test-app --no-install --no-git -b <branch>`.
 
 # Ultracite Code Standards
 
@@ -195,21 +146,6 @@ Write code that is **accessible, performant, type-safe, and maintainable**. Focu
 - Handle errors appropriately in async code with try-catch blocks
 - Don't use async functions as Promise executors
 
-### React & JSX
-
-- Use function components over class components
-- Call hooks at the top level only, never conditionally
-- Specify all dependencies in hook dependency arrays correctly
-- Use the `key` prop for elements in iterables (prefer unique IDs over array indices)
-- Nest children between opening and closing tags instead of passing as props
-- Don't define components inside other components
-- Use semantic HTML and ARIA attributes for accessibility:
-  - Provide meaningful alt text for images
-  - Use proper heading hierarchy
-  - Add labels for form inputs
-  - Include keyboard event handlers alongside mouse events
-  - Use semantic elements (`<button>`, `<nav>`, etc.) instead of divs with roles
-
 ### Error Handling & Debugging
 
 - Remove `console.log`, `debugger`, and `alert` statements from production code
@@ -238,20 +174,12 @@ Write code that is **accessible, performant, type-safe, and maintainable**. Focu
 - Use top-level regex literals instead of creating them in loops
 - Prefer specific imports over namespace imports
 - Avoid barrel files (index files that re-export everything)
-- Use proper image components (e.g., Next.js `<Image>`) over `<img>` tags
 
-### Framework-Specific Guidance
+### Svelte
 
-**Next.js:**
-- Use Next.js `<Image>` component for images
-- Use `next/head` or App Router metadata API for head elements
-- Use Server Components for async data fetching instead of async Client Components
-
-**React 19+:**
-- Use ref as a prop instead of `React.forwardRef`
-
-**Solid/Svelte/Vue/Qwik:**
+- Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`), not legacy `export let` or stores for new code
 - Use `class` and `for` attributes (not `className` or `htmlFor`)
+- Give every `{#each}` block a key
 
 ---
 

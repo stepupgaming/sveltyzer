@@ -18,10 +18,10 @@ Local desktop builds require platform-specific C++ build tools or SDKs. Follow t
 
 | Command | What it does |
 |---|---|
-| `pnpm tauri dev` | Starts the Next.js dev server and opens the Tauri window with hot reload. |
-| `pnpm tauri build` | Produces a release build for your current OS. |
+| `pnpm tauri dev` | Starts the SvelteKit dev server on port 3000 and opens the Tauri window with hot reload. |
+| `pnpm tauri build` | Runs `vite build` in `apps/native`, then produces a release build for your current OS. |
 
-Output goes to `apps/native/src-tauri/target/release/bundle/`.
+Run both from the repo root. The root `tauri` script forwards to the Tauri CLI in `apps/native` (`pnpm --filter native tauri`). Output goes to `apps/native/src-tauri/target/release/bundle/`.
 
 <Callout type="info">
 Local builds only produce binaries for your current operating system. To build for Windows, macOS, and Linux simultaneously, use the CI workflow.
@@ -43,8 +43,8 @@ The matrix is not hardcoded. `build-apps.yml` passes boolean flags (`build_windo
 
 1. Checks out the code at the specified release tag
 2. Installs system dependencies (Linux needs `libwebkit2gtk-4.1-dev`, `patchelf`, etc.)
-3. Sets up pnpm, Node.js 20, and Rust stable with the target architecture
-4. Installs frontend dependencies and caches Rust + pnpm
+3. Sets up pnpm, Node.js 22, and Rust stable with the target architecture
+4. Installs frontend dependencies and caches the Rust build and the pnpm store
 5. Runs `tauri-action` which builds the app and uploads assets to the GitHub Release
 
 ```yaml title="tauri-action step"
@@ -54,7 +54,11 @@ The matrix is not hardcoded. `build-apps.yml` passes boolean flags (`build_windo
   with:
     tagName: ${{ inputs.tag_name }}
     releaseName: ${{ inputs.tag_name }}
+    releaseBody: "Desktop release for ${{ inputs.tag_name }}"
     assetNamePattern: "[name]_${{ inputs.tag_name }}_${{ matrix.os_name }}_[arch][ext]"
+    releaseDraft: false
+    prerelease: false
+    args: ${{ matrix.args }}
     projectPath: "apps/native"
     includeRelease: true
     includeUpdaterJson: true

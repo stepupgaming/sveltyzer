@@ -4,8 +4,8 @@
 
 ### Prerequisites
 
-- **[Node.js](https://nodejs.org/)** v20 or higher
-- **[pnpm](https://pnpm.io/installation)** v8 or higher
+- **[Node.js](https://nodejs.org/)** v22 or higher
+- **[pnpm](https://pnpm.io/installation)** v10 or higher
 - **[Rust](https://www.rust-lang.org/tools/install)** (latest stable, needed for native builds)
 
 > [!NOTE]
@@ -19,7 +19,7 @@ pnpm install
 pnpm dev
 ```
 
-This starts both the web app (http://localhost:3000) and the native desktop app in parallel.
+This starts both the web app (Vite prints its local URL) and the native desktop app in parallel.
 
 ### Commands
 
@@ -41,13 +41,14 @@ pnpm clean                # Clean all build outputs
 
 ```
 apps/
-  web/                → Next.js SSR — web app, landing page, docs, PWA
-  native/             → Next.js (Static) + Tauri 2 — desktop & mobile
+  web/                → SvelteKit (SSR): web app, landing page, docs
+  native/             → SvelteKit (static) + Tauri 2: desktop and mobile
 
 packages/
   core/               → Business logic: pages, stores, hooks, providers, config
   ui/                 → Design system: shadcn/ui primitives, themes, styles
-  i18n/               → Type-safe translations (SSR & static)
+  i18n/               → Type-safe translations with Paraglide (SSR & static)
+  3d/                 → Optional Threlte 3D scenes
   typescript-config/  → Shared TypeScript configs
 ```
 
@@ -59,5 +60,5 @@ Before deploying or sharing your project, update the site metadata (URLs, headli
 ---
 
 <div align="center">
-  <sub>Built with <b><a href="https://github.com/odest/catalyzer">Catalyzer</a></b> - Accelerate your cross-platform app development</sub>
+  <sub>Built with <b><a href="https://github.com/stepupgaming/sveltyzer">Sveltyzer</a></b> - Accelerate your cross-platform app development</sub>
 </div>

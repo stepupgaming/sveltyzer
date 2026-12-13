@@ -7,7 +7,7 @@
 export const CONTENT_ROOT = "/content/docs/";
 
 export const EDIT_BASE =
-  "https://github.com/stepupgaming/sveltyzer/blob/svelte-port/apps/web/content/docs/";
+  "https://github.com/stepupgaming/sveltyzer/blob/master/apps/web/content/docs/";
 
 interface Frontmatter {
   description?: string;

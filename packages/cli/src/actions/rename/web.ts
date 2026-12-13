@@ -22,13 +22,13 @@ export async function updateSiteConfig(
   let content = await fs.readFile(sitePath, "utf-8");
 
   // Explicitly replace template identity within this single file
-  content = content.replaceAll("Catalyzer", opts.projectNamePascal);
+  content = content.replaceAll("Sveltyzer", opts.projectNamePascal);
   content = content.replaceAll(
-    "odest/catalyzer",
+    "stepupgaming/sveltyzer",
     `${opts.githubUser}/${opts.projectName}`
   );
-  content = content.replaceAll("odest", opts.githubUser);
-  content = content.replaceAll("catalyzer", opts.projectName);
+  content = content.replaceAll("stepupgaming", opts.githubUser);
+  content = content.replaceAll("sveltyzer", opts.projectName);
 
   await fs.writeFile(sitePath, content, "utf-8");
 }

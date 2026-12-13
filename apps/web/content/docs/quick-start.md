@@ -24,33 +24,25 @@ You need these installed on your machine:
 
 The official CLI initializes the workspace, renaming identifiers, and setting up the monorepo structure.
 
-<Callout title="CLI not ported yet" type="info">
-  The published CLI (`create-catalyzer`) still scaffolds the Next.js version, Catalyzer. The Svelte version, `create-sveltyzer`, is ported last. Until then, clone the `svelte-port` branch directly:
-
-  ```bash
-  git clone -b svelte-port https://github.com/stepupgaming/sveltyzer.git <your-project-name>
-  ```
-</Callout>
-
 <Tabs items={["npm", "pnpm", "bun", "yarn"]}>
   <Tab value="npm">
     ```bash
-    npm create catalyzer@latest
+    npm create sveltyzer@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm create catalyzer@latest
+    pnpm create sveltyzer@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bunx create-catalyzer@latest
+    bunx create-sveltyzer@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn create catalyzer@latest
+    yarn create sveltyzer@latest
     ```
   </Tab>
 </Tabs>
@@ -71,7 +63,7 @@ The CLI is interactive by default, but you can pass flags to skip prompts:
 
 Example:
 ```bash
-npm create catalyzer@latest --name <your-project-name> --github-user <your-github-username> --no-install
+npm create sveltyzer@latest -- --name <your-project-name> --github-user <your-github-username> --no-install
 ```
 
 ## 2. Local Development
@@ -95,7 +87,7 @@ npm create catalyzer@latest --name <your-project-name> --github-user <your-githu
     ```bash
     pnpm dev
     ```
-    The web dev server (Vite) prints its local URL, and the native desktop app starts in parallel.
+    This starts the web app on http://localhost:3001 and the native frontend on port 3000. To open the desktop window, stop it and run `pnpm tauri dev` instead (it starts its own server on port 3000).
   </Step>
 </Steps>
 

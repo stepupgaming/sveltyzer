@@ -11,9 +11,10 @@
     "dev": "vite dev --port 3001",
     "build": "vite build",
     "preview": "vite preview",
+    "deploy": "vite build && node scripts/pages-output.ts && wrangler pages deploy .cloudflare/pages --project-name sveltyzer --branch master",
     "prepare": "svelte-kit sync || echo ''",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --threshold error",
-    "clean": "rimraf .svelte-kit .turbo build .vercel"
+    "clean": "rimraf .svelte-kit .turbo .cloudflare build .wrangler"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
@@ -28,13 +29,14 @@
     "mode-watcher": "^1.1.0"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^10.0.0",
+    "@sveltejs/adapter-cloudflare": "^10.0.0",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@workspace/typescript-config": "workspace:*",
+    "cf": "^1.1.0",
     "mdsvex": "^1.2.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
@@ -43,6 +45,7 @@
     "svelte-check": "^4.8.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1"
   }
 }

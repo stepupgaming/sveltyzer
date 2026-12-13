@@ -8,7 +8,7 @@ icon: Smartphone
   import { Callout } from "/src/lib/docs/components/index.ts";
 </script>
 
-The scaffolded project includes a structurally complete and pre-configured iOS project in `apps/native/src-tauri/gen/apple/`. The Xcode project, launch screens, and app icons are already wired up to your Next.js frontend.
+The scaffolded project includes an iOS project in `apps/native/src-tauri/gen/apple/`. It holds the Xcode project (generated from `project.yml`), the launch screen and the app icons. Its build phase runs `pnpm tauri ios xcode-script`, which compiles the Rust library. The library embeds the SvelteKit build from `apps/native/dist`.
 
 <Callout type="warn">
 *Hardware Limitation Notice*
@@ -30,5 +30,11 @@ If your macOS environment is fully set up with Xcode and your developer account 
 
 | Command | What it does |
 |---|---|
-| `pnpm tauri ios dev` | Starts the Next.js dev server and opens the iOS simulator with hot reload. |
+| `pnpm tauri ios dev` | Starts the SvelteKit dev server and opens the app in the iOS simulator with hot reload. |
 | `pnpm tauri ios build` | Compiles a production build (requires provisioning profile). |
+
+Run both from the repo root. The root `tauri` script forwards to the Tauri CLI in `apps/native`.
+
+<Callout type="info">
+If the Xcode project in `gen/apple/` does not match your app name or identifier, regenerate it with `pnpm tauri ios init`.
+</Callout>

@@ -4,7 +4,7 @@ description: Technologies, versions, and the reasoning behind each choice.
 icon: Layers
 ---
 
-Versions below come from the workspace `package.json` files on the `svelte-port` branch.
+Versions below come from the workspace `package.json` files on the `master` branch.
 
 ## Web
 
@@ -15,7 +15,7 @@ Versions below come from the workspace `package.json` files on the `svelte-port`
 | [Vite](https://vite.dev) | 8.4 | Dev server and bundler (Rolldown) |
 | [TypeScript](https://www.typescriptlang.org) | 6.0 | Strict type safety across every package |
 
-SvelteKit handles both sides of this stack. The web app uses `@sveltejs/adapter-auto` with SSR. The native app uses `@sveltejs/adapter-static` with `ssr = false` and an `index.html` fallback, producing a static SPA that Tauri loads into a webview. SvelteKit 3 keeps its config inside `vite.config.ts`; there is no `svelte.config.js`.
+SvelteKit handles both sides of this stack. The web app uses `@sveltejs/adapter-cloudflare` with SSR and deploys as a Cloudflare Worker. The native app uses `@sveltejs/adapter-static` with `ssr = false` and an `index.html` fallback, producing a static SPA that Tauri loads into a webview. SvelteKit 3 keeps its config inside `vite.config.ts`; there is no `svelte.config.js`.
 
 ## Native
 
@@ -53,9 +53,9 @@ The command palette (⌘K) uses the bits-ui `Command` component. Landing page an
 
 | Technology | Version | Role |
 |---|---|---|
-| `@workspace/i18n` | — | Built-in runes-based runtime: 10 locales, JSON messages, locale routing helpers (`localizePath`, `stripLocale`, `negotiateLocale`) |
+| [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) | 3.5 | Compiles the JSON messages in `@workspace/i18n` into typed functions; 10 locales, plus locale routing helpers |
 
-Both apps share the same locale config and messages. Web routes live under `/[locale]/...`. A move to [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) compiled from the same JSON files is planned.
+Both apps share the same locale config and messages. Web routes live under `/[locale]/...`.
 
 ## 3D (optional)
 
@@ -65,10 +65,6 @@ Both apps share the same locale config and messages. Web routes live under `/[lo
 | [three.js](https://threejs.org) | 0.187 | WebGL rendering |
 
 Apps that never import `@workspace/3d` ship no three.js. When they do, it loads as a separate chunk the first time a viewport appears.
-
-## PWA
-
-The web app uses SvelteKit's built-in `src/service-worker.ts` for precaching and offline support (no extra PWA plugin).
 
 ## Documentation
 
@@ -98,4 +94,4 @@ The web app uses SvelteKit's built-in `src/service-worker.ts` for precaching and
 | [giget](https://github.com/unjs/giget) | 3.3 | Downloads the latest source from GitHub |
 | [tsup](https://github.com/egoist/tsup) | 8 | Bundles the CLI to a single file |
 
-The scaffolding CLI is independently versioned and published to npm. It is still the Catalyzer CLI (`create-catalyzer`); the Svelte version, `create-sveltyzer` with an "include 3D?" prompt, is ported last.
+The scaffolding CLI is independently versioned and published to npm. It is published as [`create-sveltyzer`](https://www.npmjs.com/package/create-sveltyzer).

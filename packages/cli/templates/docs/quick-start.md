@@ -4,31 +4,33 @@ description: Getting started with your new project.
 icon: Rocket
 ---
 
-import { Step, Steps } from 'fumadocs-ui/components/steps'
+<script lang="ts">
+  import { Step, Steps } from "/src/lib/docs/components/index.ts";
+</script>
 
 ## Getting Started
 
 <Steps>
   <Step>
-    ### Install Dependencies
+    ### Install dependencies
     ```bash
     pnpm install
     ```
   </Step>
   <Step>
-    ### Start Development
+    ### Start development
     ```bash
     pnpm dev
     ```
-    The web development server starts at `http://localhost:3000` and the native desktop app in parallel.
+    The web dev server (Vite) prints its local URL, and the native desktop app starts in parallel.
   </Step>
 </Steps>
 
 ## Platform Commands
 
-| Target | Development Server | Production Build |
+| Target | Development | Production build |
 |---|---|---|
-| Web + PWA | `pnpm web dev` | `pnpm web build` |
+| Web | `pnpm web dev` | `pnpm web build` |
 | Windows / macOS / Linux | `pnpm tauri dev` | `pnpm tauri build` |
 | Android | `pnpm tauri android dev` | `pnpm tauri android build` |
 | iOS | `pnpm tauri ios dev` | `pnpm tauri ios build` |

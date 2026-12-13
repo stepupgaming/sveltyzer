@@ -91,7 +91,7 @@ async function updateCargoLock(
   try {
     let cargoLock = await fs.readFile(cargoLockPath, "utf-8");
     const regex = new RegExp(
-      `(name = "${opts.projectName}"\\s+version = )([^\\s]+)`,
+      `(name = "${opts.projectNameSnake}"\\s+version = )([^\\s]+)`,
       "g"
     );
     cargoLock = cargoLock.replace(regex, `$1"${opts.version}"`);

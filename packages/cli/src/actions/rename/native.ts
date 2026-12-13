@@ -16,7 +16,7 @@ const AUTHORS_REGEX = /authors\s*=\s*\["you"\]/;
 function buildNativeReplacementMap(opts: ScaffoldOptions): [string, string][] {
   return [
     [SEARCH_TERMS.identifier, opts.identifier],
-    ["catalyzer_lib", `${opts.projectNameSnake}_lib`],
+    ["sveltyzer_lib", `${opts.projectNameSnake}_lib`],
     [SEARCH_TERMS.namePascal, opts.projectNamePascal],
     [SEARCH_TERMS.name, opts.projectNameSnake], // src-tauri uses snake_case or kebab-case for binaries
   ];
@@ -169,7 +169,11 @@ export async function renameAppleDirsAndFiles(
       );
     }
     if (newBasename.includes(SEARCH_TERMS.name)) {
-      newBasename = newBasename.replaceAll(SEARCH_TERMS.name, opts.projectName);
+      // File contents get the snake_case name (see buildNativeReplacementMap), so paths must match.
+      newBasename = newBasename.replaceAll(
+        SEARCH_TERMS.name,
+        opts.projectNameSnake
+      );
     }
 
     if (newBasename !== basename) {

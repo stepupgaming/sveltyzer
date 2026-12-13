@@ -18,17 +18,17 @@ import process from "node:process";
 import { DEFAULT_VERSION } from "./consts.js";
 
 const banner = `
- ██████╗ █████╗ ████████╗ █████╗ ██╗  ██╗   ██╗███████╗███████╗██████╗ 
-██╔════╝██╔══██╗╚══██╔══╝██╔══██╗██║  ╚██╗ ██╔╝╚══███╔╝██╔════╝██╔══██╗
-██║     ███████║   ██║   ███████║██║   ╚████╔╝   ███╔╝ █████╗  ██████╔╝
-██║     ██╔══██║   ██║   ██╔══██║██║    ╚██╔╝   ███╔╝  ██╔══╝  ██╔══██╗
-╚██████╗██║  ██║   ██║   ██║  ██║███████╗██║   ███████╗███████╗██║  ██║
- ╚═════╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝   ╚══════╝╚══════╝╚═╝  ╚═╝
+███████╗██╗   ██╗███████╗██╗  ████████╗██╗   ██╗███████╗███████╗██████╗
+██╔════╝██║   ██║██╔════╝██║  ╚══██╔══╝╚██╗ ██╔╝╚══███╔╝██╔════╝██╔══██╗
+███████╗██║   ██║█████╗  ██║     ██║    ╚████╔╝   ███╔╝ █████╗  ██████╔╝
+╚════██║╚██╗ ██╔╝██╔══╝  ██║     ██║     ╚██╔╝   ███╔╝  ██╔══╝  ██╔══██╗
+███████║ ╚████╔╝ ███████╗███████╗██║      ██║   ███████╗███████╗██║  ██║
+╚══════╝  ╚═══╝  ╚══════╝╚══════╝╚═╝      ╚═╝   ╚══════╝╚══════╝╚═╝  ╚═╝
 `;
 
 const program = new Command()
-  .name("catalyzer")
-  .description("Scaffold a new Catalyzer project")
+  .name("create-sveltyzer")
+  .description("Scaffold a new Sveltyzer project")
   .version(__CLI_VERSION__)
   .option("-n, --name <name>", "Project name")
   .option("-d, --directory <dir>", "Output directory")
@@ -39,8 +39,8 @@ const program = new Command()
   .option("--no-git", "Skip git initialization")
   .option("-b, --branch <branch>", "Template branch to clone", "master")
   .action(async (flags) => {
-    console.log(pc.cyan(banner));
-    intro(pc.bold(pc.green("Catalyzer Scaffold Tool")));
+    console.log(pc.red(banner));
+    intro(pc.bold(pc.green("Sveltyzer")));
 
     if (flags.name) {
       // Non-interactive mode
@@ -80,7 +80,7 @@ const program = new Command()
     } else {
       // Interactive mode
       const opts = await runPrompts(flags.directory);
-      await scaffold(opts);
+      await scaffold({ ...opts, branch: flags.branch });
     }
   });
 

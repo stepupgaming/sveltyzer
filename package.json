@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "turbo build",
+    "deploy:web": "pnpm --filter web run deploy",
     "dev": "turbo dev",
     "check": "ultracite check",
     "fix": "ultracite fix",

@@ -1,17 +1,18 @@
 {
-  "name": "create-catalyzer",
-  "version": "0.1.6",
-  "description": "Scaffolding CLI for Catalyzer",
+  "name": "create-sveltyzer",
+  "version": "0.1.0",
+  "description": "Scaffold a Sveltyzer app: SvelteKit + Tauri 2, one codebase for web, desktop and mobile",
   "license": "MIT",
-  "author": "odest",
+  "author": "stepupgaming",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "keywords": [
-    "catalyzer",
+    "sveltyzer",
+    "svelte",
+    "sveltekit",
     "tauri",
-    "nextjs",
     "turborepo",
     "scaffold",
     "create",
@@ -21,20 +22,20 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/odest/catalyzer.git",
+    "url": "git+https://github.com/stepupgaming/sveltyzer.git",
     "directory": "packages/cli"
   },
   "bugs": {
-    "url": "https://github.com/odest/catalyzer/issues"
+    "url": "https://github.com/stepupgaming/sveltyzer/issues"
   },
-  "homepage": "https://catalyzer.dev",
+  "homepage": "https://sveltyzer.pages.dev",
   "type": "module",
   "files": [
     "dist",
     "templates"
   ],
   "bin": {
-    "catalyzer": "./dist/index.js"
+    "create-sveltyzer": "./dist/index.js"
   },
   "engines": {
     "node": ">=20"

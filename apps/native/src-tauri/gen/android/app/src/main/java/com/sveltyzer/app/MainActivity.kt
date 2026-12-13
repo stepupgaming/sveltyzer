@@ -1,4 +1,4 @@
-package com.catalyzer.app
+package com.sveltyzer.app
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge

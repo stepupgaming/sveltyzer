@@ -1,6 +1,6 @@
 ---
 title: Web Deployment
-description: Deploy the Next.js web app to Vercel or self-host with Node.js.
+description: Deploy the SvelteKit web app to Cloudflare, or switch adapters to host it elsewhere.
 icon: Globe
 ---
 
@@ -8,73 +8,71 @@ icon: Globe
   import { Callout, Steps, Step } from "/src/lib/docs/components/index.ts";
 </script>
 
-The scaffolded project includes a fully configured Next.js web application in `apps/web`. It features Server-Side Rendering (SSR), API routes, middleware, and Progressive Web App (PWA) support. Because it relies on these dynamic features, it requires a Node.js runtime and cannot be statically hosted.
+The web app in `apps/web` is a SvelteKit app with server-side rendering and two server endpoints (`/api/greet` and the prerendered `/docs-search`). It builds with `@sveltejs/adapter-cloudflare` and is served from Cloudflare's free `<project>.pages.dev` address. This site is deployed this way at [sveltyzer.pages.dev](https://sveltyzer.pages.dev).
 
-## Deploy to Vercel
-
-The recommended option. Next.js + Vercel is a natural fit, and the monorepo setup works out of the box with the right configuration.
+## Deploy to Cloudflare
 
 <Steps>
   <Step>
-    ### Connect your repository
+    ### Sign in once
 
-    Import your GitHub repository at [vercel.com/new](https://vercel.com/new).
+    ```bash
+    pnpm --filter web exec wrangler login
+    ```
+
+    This opens Cloudflare in your browser. A free account is enough.
   </Step>
   <Step>
-    ### Configure the project
+    ### Create the project
 
-    | Setting | Value |
-    |---|---|
-    | *Project Name* | `your-project-name` |
-    | *Application Preset* | Next.js |
-    | *Root Directory* | `apps/web` |
-    | *Build and Output Settings* | _Leave all as default (Overrides OFF)_ |
-    | *Environment Variables* | _None required_ |
+    ```bash
+    pnpm --filter web exec wrangler pages project create <your-project> --production-branch master
+    ```
 
-    <Callout type="info">
-    The *Root Directory* must be set to `apps/web`. Vercel automatically detects the Next.js, pnpm, and Turborepo workspace setup, so you do not need to manually override the build, output, or install commands.
-    </Callout>
+    The name becomes your address: `<your-project>.pages.dev`. It must be free on Cloudflare.
+  </Step>
+  <Step>
+    ### Set the name in the deploy script
+
+    In `apps/web/package.json`, the `deploy` script ends with `--project-name sveltyzer`. Change it to your project name. Also set `siteUrl` in `packages/core/src/config/site.ts` to the new address, so links and social cards point to it.
   </Step>
   <Step>
     ### Deploy
 
-    Vercel automatically builds and deploys on every push to `master`. Preview deployments are created for pull requests.
+    ```bash
+    pnpm deploy:web
+    ```
+
+    This runs `vite build`, repackages the adapter output for Cloudflare Pages with `apps/web/scripts/pages-output.ts`, and uploads it. Run it again whenever you want to publish changes.
   </Step>
 </Steps>
 
-## Self-Hosted (Node.js)
+<Callout type="info">
+The adapter writes its build to `apps/web/.cloudflare/output`. The script copies the static files and prerendered pages into `apps/web/.cloudflare/pages` and puts the server code in a `_worker.js` folder there, which Cloudflare Pages runs for every request that is not a static file.
+</Callout>
 
-For any server or VPS where you have Node.js:
+## Deploy on every push
 
-<Steps>
-  <Step>
-    ### Build
+To deploy from GitHub instead of your machine, connect the repository in the Cloudflare dashboard (Workers & Pages, then your project, then Settings and Builds), or call `pnpm deploy:web` from a GitHub Actions workflow with a `CLOUDFLARE_API_TOKEN` secret.
 
-    ```bash
-    pnpm install
-    pnpm turbo build --filter=web
-    ```
-  </Step>
-  <Step>
-    ### Start
+## Other hosts
 
-    ```bash
-    cd apps/web
-    pnpm start
-    ```
+SvelteKit supports other hosts through adapters. To move off Cloudflare, install another adapter in `apps/web` and change the `adapter` import in `apps/web/vite.config.ts`:
 
-    Starts on port 3000 by default. Set the `PORT` environment variable to change it.
-  </Step>
-</Steps>
+| Host | Adapter |
+|---|---|
+| Any Node.js server or Docker | `@sveltejs/adapter-node` |
+| Vercel | `@sveltejs/adapter-vercel` |
+| Netlify | `@sveltejs/adapter-netlify` |
 
-## Other Platforms
+Then delete `apps/web/cloudflare.config.ts` and the `deploy` script. See the [SvelteKit adapter docs](https://svelte.dev/docs/kit/adapters) for each host's settings.
 
-This is a standard Next.js app. Any platform that supports Node.js and Next.js should work. Refer to the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for platform-specific guides (Netlify, AWS, Docker, etc.).
-
-## Build Commands
+## Build commands
 
 | Command | What it does |
 |---|---|
-| `pnpm web dev` | Starts the dev server with hot reload |
-| `pnpm web build` | Builds *only* the web app |
-| `pnpm turbo build --filter=web` | Builds web app *and* its dependencies (`packages/*`) |
+| `pnpm web dev` | Starts the dev server on port 3001 |
+| `pnpm web build` | Builds the web app only |
+| `pnpm turbo build --filter=web` | Builds the web app and the packages it depends on |
+| `pnpm web preview` | Serves the production build locally |
+| `pnpm deploy:web` | Builds and uploads the site to Cloudflare Pages |

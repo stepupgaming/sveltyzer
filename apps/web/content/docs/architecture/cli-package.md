@@ -1,6 +1,6 @@
 ---
 title: CLI Package
-description: Scaffolding CLI. Downloads, renames, and configures Catalyzer projects.
+description: Scaffolding CLI. Downloads, renames, and configures Sveltyzer projects.
 icon: Terminal
 ---
 
@@ -8,49 +8,56 @@ icon: Terminal
   import { Callout, Tabs, Tab, Files, Folder, File } from "/src/lib/docs/components/index.ts";
 </script>
 
-Published to npm as [`create-catalyzer`](https://www.npmjs.com/package/create-catalyzer). Downloads the latest source, renames all identifiers to match your project, configures Android and iOS packaging, inits git, and optionally installs dependencies.
+Published to npm as [`create-sveltyzer`](https://www.npmjs.com/package/create-sveltyzer). It downloads the latest source, renames the project identity in a fixed set of files, sets the Android and iOS identifiers, and can init git and install dependencies.
 
 ## Usage
 
 <Tabs items={["npm", "pnpm", "yarn", "bun"]}>
   <Tab value="npm">
     ```bash
-    npm create catalyzer@latest
+    npm create sveltyzer@latest
     ```
   </Tab>
   <Tab value="pnpm">
     ```bash
-    pnpm create catalyzer@latest
+    pnpm create sveltyzer@latest
     ```
   </Tab>
   <Tab value="yarn">
     ```bash
-    yarn create catalyzer@latest
+    yarn create sveltyzer@latest
     ```
   </Tab>
   <Tab value="bun">
     ```bash
-    bunx create-catalyzer@latest
+    bunx create-sveltyzer@latest
     ```
   </Tab>
 </Tabs>
 
-The CLI runs in interactive mode by default. You can also pass flags for CI or scripted setups:
+The CLI asks its questions interactively by default. To skip the prompts, pass `--name`. With npm, put the flags after `--` so npm passes them on to the CLI:
 
 ```bash
-npm create catalyzer@latest --name <your-project-name> --github-user <your-github-username> --no-install --no-git
+npm create sveltyzer@latest -- --name my-app --github-user <your-github-username> --no-install --no-git
 ```
 
 | Flag | Description |
 |---|---|
-| `-n, --name <name>` | Project name |
+| `-n, --name <name>` | Project name. Turns on non-interactive mode |
 | `-d, --directory <dir>` | Output directory (defaults to `./<name>`) |
-| `-i, --identifier <id>` | App identifier, reverse-domain (defaults to `com.<name>.app`) |
-| `-g, --github-user <user>` | GitHub username or org |
+| `-i, --identifier <id>` | App identifier, reverse-domain (defaults to `com.<name_snake>.app`) |
+| `-g, --github-user <user>` | GitHub username or org (defaults to `your-github-username`) |
 | `-v, --app-version <ver>` | Initial version (defaults to `0.1.0`) |
 | `--no-install` | Skip `pnpm install` |
 | `--no-git` | Skip `git init` |
-| `-b, --branch <branch>` | Template branch to clone (defaults to `master`) |
+| `-b, --branch <branch>` | Template branch to download (defaults to `master`) |
+| `-V, --version` | Print the CLI version |
+
+<Callout type="warn">
+Only `--directory` is used in interactive mode. The other flags take effect only together with `--name`. Without it, the prompts decide, and the branch is always `master`.
+</Callout>
+
+Project names may use lowercase letters, numbers, hyphens and underscores, and cannot start or end with a hyphen or underscore. The identifier must have at least three dot-separated parts, each starting with a lowercase letter.
 
 ## Directory Structure
 
@@ -80,9 +87,11 @@ npm create catalyzer@latest --name <your-project-name> --github-user <your-githu
       </Folder>
     </Folder>
     <Folder name="templates">
+      <File name="AGENTS.md" />
       <File name="README.md" />
       <Folder name="docs">
-        <File name="index.mdx" />
+        <File name="index.md" />
+        <File name="quick-start.md" />
         <File name="meta.json" />
       </Folder>
     </Folder>
@@ -94,7 +103,7 @@ npm create catalyzer@latest --name <your-project-name> --github-user <your-githu
 
 ## How It Works
 
-The scaffold pipeline runs 6 steps in order:
+`scaffold.ts` first checks the output directory. If it exists and is not empty, the CLI asks before it overwrites it. Then it runs six steps in order:
 
 <Tabs items={["1. Download", "2. Templates", "3. Rename", "4. Clean", "5. Git", "6. Install"]}>
   <Tab value="1. Download">
@@ -105,7 +114,7 @@ import { TEMPLATE_SOURCE } from "../consts.js";
 
 export async function cloneTemplate(
   directory: string,
-  branch: string = "master",
+  branch = "master"
 ): Promise<string> {
   const { dir } = await downloadTemplate(`${TEMPLATE_SOURCE}#${branch}`, {
     dir: directory,
@@ -115,49 +124,72 @@ export async function cloneTemplate(
 }
 ```
 
-Downloads the source from `github:odest/catalyzer` using giget. The branch defaults to `master` but can be overridden with `--branch`. No git history is carried over.
+Downloads the source from `github:stepupgaming/sveltyzer` with giget. The branch defaults to `master` and can be changed with `--branch`. No git history is carried over.
 
   </Tab>
   <Tab value="2. Templates">
 
-Replaces branded content with clean starter files (shadow templates):
+Replaces Sveltyzer's own content with starter files from `templates/`:
 
-- `apps/web/content/docs/` → replaced with minimal starter docs from `templates/docs/`
-- Root `README.md` → replaced with a project template, `{{PROJECT_NAME}}` is substituted with the user's project name
+- `apps/web/content/docs/` is replaced with the starter docs in `templates/docs/` (an index page and a quick start).
+- The root `README.md` and `AGENTS.md` are replaced with the templates. `{{PROJECT_NAME}}` in them becomes the project name.
 
-This ensures the scaffolded project starts with a clean documentation structure instead of the Catalyzer source docs.
+The new project starts with its own small docs instead of the Sveltyzer docs.
 
   </Tab>
   <Tab value="3. Rename">
 
-The most complex step. Split into focused modules under `actions/rename/`:
+The rename step does not run a find-replace over the whole project. It edits known files only. The modules live in `actions/rename/`:
 
-- **`utils.ts`** — shared helpers (`shouldSkip`, `replaceInFile`)
-- **`web.ts`** — renames web-specific config (`site.ts`, `layout.tsx`, `next.config.mjs`)
-- **`native.ts`** — renames Tauri config, Android/iOS identifiers, and `Cargo.toml` metadata
-- **`version.ts`** — updates version fields across `package.json`, `Cargo.toml`, `Cargo.lock`, `tauri.conf.json`, and `.release-please-manifest.json`
+- `index.ts` runs the steps below in order.
+- `web.ts` updates `packages/core/src/config/site.ts`, the `name` in the root `package.json`, and `package-name` and `component` for `"."` in `release-please-config.json`.
+- `native.ts` replaces text in every file under `apps/native/src-tauri/`, fills in `description` and `authors` in `Cargo.toml`, moves the Android `java` package folders to match the new identifier, and renames files and folders under `gen/apple/`.
+- `version.ts` sets the version in every `package.json` that has one, in `.release-please-manifest.json`, `Cargo.toml`, `Cargo.lock` and `tauri.conf.json`.
+- `utils.ts` holds the shared helpers (`shouldSkip`, `walkFiles`, `applyReplacements` and others).
 
-The global find-replace covers these identifiers:
+The search terms come from `SEARCH_TERMS` in `consts.ts`:
+
+```typescript title="consts.ts"
+export const SEARCH_TERMS = {
+  name: "sveltyzer",
+  namePascal: "Sveltyzer",
+  identifier: "com.sveltyzer.app",
+  githubUser: "stepupgaming",
+} as const;
+```
+
+In `packages/core/src/config/site.ts`:
 
 | Search term | Replaced with |
 |---|---|
-| `com.catalyzer.app` | User's app identifier |
-| `catalyzer_lib` | `<project_name_snake>_lib` |
-| `Catalyzer` | PascalCase project name |
-| `odest` | User's GitHub username |
-| `catalyzer` | User's project name |
+| `Sveltyzer` | PascalCase project name |
+| `stepupgaming/sveltyzer` | `<github-user>/<project-name>` |
+| `stepupgaming` | GitHub username |
+| `sveltyzer` | Project name |
 
-Binary files, lock files, and build artifacts are skipped via pattern matching.
+In every file under `apps/native/src-tauri/`, in this order:
+
+| Search term | Replaced with |
+|---|---|
+| `com.sveltyzer.app` | App identifier |
+| `sveltyzer_lib` | `<project_name_snake>_lib` |
+| `Sveltyzer` | PascalCase project name |
+| `sveltyzer` | snake_case project name |
+
+In `Cargo.toml`, `description = "A Tauri App"` becomes the PascalCase project name and `authors = ["you"]` becomes the GitHub username.
+
+Files and folders that match `SKIP_PATTERNS` are left alone: `node_modules`, `.git`, `target`, `dist`, `.turbo`, `.svelte-kit`, binary files such as images and fonts, and `pnpm-lock.yaml`.
 
   </Tab>
   <Tab value="4. Clean">
 
-Removes files that only belong to the source repo:
+Removes files that only belong to the Sveltyzer repo:
 
 ```typescript title="consts.ts"
 export const FILES_TO_CLEAN = [
   "CHANGELOG.md",
   "CONTRIBUTING.md",
+  "PORT_PLAN.md",
   "packages/cli",
   ".github/FUNDING.yml",
   ".github/workflows/publish-cli.yml",
@@ -165,20 +197,22 @@ export const FILES_TO_CLEAN = [
 ] as const;
 ```
 
-Also removes `packages/cli` references from `release-please-config.json` and `.release-please-manifest.json`.
+It also removes the `packages/cli` entries from `release-please-config.json` and `.release-please-manifest.json`.
 
   </Tab>
   <Tab value="5. Git">
 
-Runs `git init` and creates an initial commit. Skipped if `--no-git` was passed or if the user chose "No" in the interactive prompt. Falls back gracefully if git is not available on the system.
+Runs `git init`, `git add .` and a first commit with the message `chore: initialize project using create-sveltyzer`. Skipped with `--no-git` or when the user answers "No" to the prompt. If git fails, the CLI prints a warning and goes on.
 
   </Tab>
   <Tab value="6. Install">
 
-Runs `pnpm install` unless `--no-install` was passed. Before attempting installation, the CLI checks if pnpm is available on the system. If pnpm is not found, the project is still created successfully but dependencies are skipped with a helpful message guiding the user to install pnpm and run `pnpm install` manually.
+Runs `pnpm install` unless `--no-install` was passed. It first runs `pnpm --version`. If pnpm is missing, the project is still created, and the CLI tells the user to install pnpm and run `pnpm install` in the project folder.
 
   </Tab>
 </Tabs>
+
+If any of steps 1 to 4 fails, the CLI deletes the output directory and exits with an error. At the end it prints the next steps: `cd` into the project, `pnpm install` if it did not run, and `pnpm dev`.
 
 ## Interactive Prompts
 
@@ -186,28 +220,29 @@ In interactive mode, the CLI asks these questions:
 
 | Prompt | Default |
 |---|---|
-| Project name | — |
-| App identifier (reverse-domain) | `com.<project_name>.app` |
-| GitHub username / org | `your-github-username` |
-| Initial version | `0.1.0` |
+| What is your project name? | None (required) |
+| App identifier (reverse-domain)? | `com.<name_snake>.app` |
+| GitHub username / org (optional)? | `your-github-username` |
+| Initial version? | `0.1.0` |
 | Install dependencies? | Yes |
 | Initialize a new git repository? | Yes |
 
-After answering, a summary is shown and the user can confirm or re-enter their choices.
+The output directory is `./<project-name>`, or the `--directory` value if one was passed. After the last question, the CLI shows a summary. Answer "No" to "Proceed with these settings?" to start over.
 
-## Build & Development
+## Build and Development
 
-The CLI is built with tsup and published independently from the monorepo:
+The CLI is built with tsup and published on its own, separate from the monorepo:
 
 | Script | Command |
 |---|---|
-| `build` | `tsup` (bundles to `dist/index.js`) |
+| `build` | `tsup` (bundles `src/index.ts` to `dist/index.js` as minified ESM) |
 | `dev` | `tsup --watch` |
 | `start` | `node ./dist/index.js` |
+| `typecheck` | `tsc --noEmit` |
 | `test` | `vitest run` |
 
-The CLI version is auto-injected from `package.json` at build time via `tsup.config.ts` `define`, so it always stays in sync.
+Run the tests from the repo root with `pnpm --filter create-sveltyzer test`. `tsup.config.ts` injects the version from `package.json` as `__CLI_VERSION__` at build time, so `--version` always matches the published package.
 
 <Callout type="info">
-The CLI has its own version (`vX.Y.Z`) separate from the monorepo version. It's published to npm via the `publish-cli.yml` GitHub Actions workflow on new releases.
+The CLI has its own version, separate from the monorepo version. The `publish-cli.yml` GitHub Actions workflow publishes it to npm.
 </Callout>

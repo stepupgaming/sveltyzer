@@ -1,13 +1,13 @@
-export const TEMPLATE_SOURCE = "github:odest/catalyzer";
+export const TEMPLATE_SOURCE = "github:stepupgaming/sveltyzer";
 
 export const DEFAULT_VERSION = "0.1.0";
 
 /** Search terms used for automatic find-replace across the entire project. */
 export const SEARCH_TERMS = {
-  name: "catalyzer",
-  namePascal: "Catalyzer",
-  identifier: "com.catalyzer.app",
-  githubUser: "odest",
+  name: "sveltyzer",
+  namePascal: "Sveltyzer",
+  identifier: "com.sveltyzer.app",
+  githubUser: "stepupgaming",
 } as const;
 
 /**
@@ -20,7 +20,7 @@ export const SKIP_PATTERNS = [
   "target",
   "dist",
   ".turbo",
-  ".next",
+  ".svelte-kit",
   // Binary / non-text
   "*.png",
   "*.ico",
@@ -43,6 +43,7 @@ export const SKIP_PATTERNS = [
 export const FILES_TO_CLEAN = [
   "CHANGELOG.md",
   "CONTRIBUTING.md",
+  "PORT_PLAN.md",
   "packages/cli",
   ".github/FUNDING.yml",
   ".github/workflows/publish-cli.yml",

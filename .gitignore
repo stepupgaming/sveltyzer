@@ -41,3 +41,7 @@ npm-debug.log*
 
 # SvelteKit
 .svelte-kit
+
+# Cloudflare build output
+.cloudflare/
+.wrangler/

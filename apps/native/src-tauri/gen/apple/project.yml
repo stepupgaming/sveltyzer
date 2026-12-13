@@ -1,6 +1,6 @@
-name: catalyzer
+name: sveltyzer
 options:
-  bundleIdPrefix: com.catalyzer.app
+  bundleIdPrefix: com.sveltyzer.app
   deploymentTarget:
     iOS: 14.0
 fileGroups: [../../src]
@@ -10,8 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: catalyzer
-      PRODUCT_BUNDLE_IDENTIFIER: com.catalyzer.app
+      PRODUCT_NAME: sveltyzer
+      PRODUCT_BUNDLE_IDENTIFIER: com.sveltyzer.app
 targetTemplates:
   app:
     type: application
@@ -24,20 +24,20 @@ targetTemplates:
     settings:
       groups: [app]
 targets:
-  catalyzer_iOS:
+  sveltyzer_iOS:
     type: application
     platform: iOS
     sources:
       - path: Sources
       - path: Assets.xcassets
       - path: Externals
-      - path: catalyzer_iOS
+      - path: sveltyzer_iOS
       - path: assets
         buildPhase: resources
         type: folder
       - path: LaunchScreen.storyboard
     info:
-      path: catalyzer_iOS/Info.plist
+      path: sveltyzer_iOS/Info.plist
       properties:
         LSRequiresIPhoneOS: true
         UILaunchStoryboardName: LaunchScreen
@@ -54,7 +54,7 @@ targets:
         CFBundleShortVersionString: 1.2.1
         CFBundleVersion: "1.2.1"
     entitlements:
-      path: catalyzer_iOS/catalyzer_iOS.entitlements
+      path: sveltyzer_iOS/sveltyzer_iOS.entitlements
     scheme:
       environmentVariables:
         RUST_BACKTRACE: full

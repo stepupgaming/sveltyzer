@@ -1,21 +1,21 @@
-# create-catalyzer
+# create-sveltyzer
 
-Scaffolding CLI for [Catalyzer](https://github.com/odest/catalyzer). Creates a new cross-platform monorepo project (Web + Desktop + Mobile) from the Catalyzer.
+Scaffolding CLI for [Sveltyzer](https://github.com/stepupgaming/sveltyzer). Creates a new cross-platform monorepo project (Web + Desktop + Mobile) from the Sveltyzer template (SvelteKit + Tauri 2).
 
 ## Usage
 
 ```bash
-npm create catalyzer@latest
+npm create sveltyzer@latest
 ```
 
 <details>
 <summary>Other package managers</summary>
 
 ```bash
-pnpm create catalyzer@latest
-yarn create catalyzer@latest
-npx create-catalyzer@latest
-bunx create-catalyzer@latest
+pnpm create sveltyzer@latest
+yarn create sveltyzer@latest
+npx create-sveltyzer@latest
+bunx create-sveltyzer@latest
 ```
 
 </details>
@@ -25,7 +25,7 @@ bunx create-catalyzer@latest
 The CLI walks you through project name, GitHub username, app identifier, and version interactively. You can also skip the prompts:
 
 ```bash
-npm create catalyzer@latest --name <your-project-name> --github-user <your-github-username> --no-install
+npm create sveltyzer@latest --name <your-project-name> --github-user <your-github-username> --no-install
 ```
 
 ### Options
@@ -43,7 +43,7 @@ npm create catalyzer@latest --name <your-project-name> --github-user <your-githu
 
 ## What It Does
 
-1. Downloads the Catalyzer template from GitHub
+1. Downloads the Sveltyzer template from GitHub
 2. Replaces branded content with clean starter files (shadow templates)
 3. Replaces all project identifiers and names with your values
 4. Restructures mobile directories (Android and iOS) and updates versions across all config files
@@ -74,10 +74,10 @@ Before deploying or sharing your project, update the site metadata (URLs, headli
 
 ## Links
 
-- [Documentation](https://catalyzer.dev/docs)
-- [GitHub](https://github.com/odest/catalyzer)
-- [Issues](https://github.com/odest/catalyzer/issues)
+- [Documentation](https://sveltyzer.pages.dev/en/docs)
+- [GitHub](https://github.com/stepupgaming/sveltyzer)
+- [Issues](https://github.com/stepupgaming/sveltyzer/issues)
 
 ## License
 
-[MIT](https://github.com/odest/catalyzer/blob/master/LICENSE)
+[MIT](https://github.com/stepupgaming/sveltyzer/blob/master/LICENSE)

@@ -24,7 +24,7 @@
     {
       id: "web",
       title: "apps/web",
-      sub: "adapter-auto · SSR",
+      sub: "adapter-cloudflare · SSR",
       x: 320,
       y: 32,
       w: 200,

@@ -1,4 +1,4 @@
-# Contributing to Catalyzer
+# Contributing to Sveltyzer
 
 First off, thank you for considering contributing to this project!
 
@@ -19,11 +19,11 @@ This project uses:
 - **pnpm** for package management
 - **Turbo** for monorepo build orchestration
 - **Tauri** for desktop app development
-- **Next.js** for web frontend
+- **SvelteKit** and **Svelte 5** for the web and native frontends
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - pnpm 10+
 - Rust (for Tauri development)
 
@@ -31,8 +31,8 @@ This project uses:
 
 ```bash
 # Clone the repository
-git clone https://github.com/odest/catalyzer.git
-cd catalyzer
+git clone https://github.com/stepupgaming/sveltyzer.git
+cd sveltyzer
 
 # Install dependencies
 pnpm install
@@ -55,11 +55,14 @@ pnpm dev
 
 ```
 ├── apps/
-│   ├── native/              # Tauri + Next.js desktop app
-│   └── web/                 # Next.js web app
+│   ├── native/              # Tauri + SvelteKit desktop and mobile app
+│   └── web/                 # SvelteKit web app and docs
 ├── packages/
+│   ├── core/                # Shared pages, components and state
 │   ├── ui/                  # Shared UI components
 │   ├── i18n/                # Shared internationalization
+│   ├── 3d/                  # Optional Threlte 3D scenes
+│   ├── cli/                 # create-sveltyzer scaffolding CLI
 │   └── typescript-config/   # Shared TypeScript configuration
 └── .github/                 # GitHub workflows and templates
 ```
