@@ -142,7 +142,7 @@ The new project starts with its own small docs instead of the Sveltyzer docs.
 The rename step does not run a find-replace over the whole project. It edits known files only. The modules live in `actions/rename/`:
 
 - `index.ts` runs the steps below in order.
-- `web.ts` updates `packages/core/src/config/site.ts`, the `name` in the root `package.json`, and `package-name` and `component` for `"."` in `release-please-config.json`.
+- `web.ts` updates `packages/core/src/config/site.ts`, the web app's hosting name and docs edit link, the `name` in the root `package.json`, and `package-name` and `component` for `"."` in `release-please-config.json`.
 - `native.ts` replaces text in every file under `apps/native/src-tauri/`, fills in `description` and `authors` in `Cargo.toml`, moves the Android `java` package folders to match the new identifier, and renames files and folders under `gen/apple/`.
 - `version.ts` sets the version in every `package.json` that has one, in `.release-please-manifest.json`, `Cargo.toml`, `Cargo.lock` and `tauri.conf.json`.
 - `utils.ts` holds the shared helpers (`shouldSkip`, `walkFiles`, `applyReplacements` and others).
@@ -167,6 +167,14 @@ In `packages/core/src/config/site.ts`:
 | `stepupgaming` | GitHub username |
 | `sveltyzer` | Project name |
 
+In `apps/web`, so the site deploys to `<project-name>.pages.dev` and the docs link to your repository:
+
+| File | Change |
+|---|---|
+| `cloudflare.config.ts` | `name: "sveltyzer"` becomes the project name |
+| `package.json` | `--project-name sveltyzer` in the `deploy` script becomes the project name |
+| `src/lib/docs/source.ts` | `stepupgaming/sveltyzer` in the "Edit on GitHub" link becomes `<github-user>/<project-name>` |
+
 In every file under `apps/native/src-tauri/`, in this order:
 
 | Search term | Replaced with |
@@ -190,6 +198,7 @@ export const FILES_TO_CLEAN = [
   "CHANGELOG.md",
   "CONTRIBUTING.md",
   "PORT_PLAN.md",
+  "design.md",
   "packages/cli",
   ".github/FUNDING.yml",
   ".github/workflows/publish-cli.yml",

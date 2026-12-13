@@ -44,6 +44,7 @@ export const FILES_TO_CLEAN = [
   "CHANGELOG.md",
   "CONTRIBUTING.md",
   "PORT_PLAN.md",
+  "design.md",
   "packages/cli",
   ".github/FUNDING.yml",
   ".github/workflows/publish-cli.yml",

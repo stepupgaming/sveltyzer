@@ -75,3 +75,46 @@ export async function updateReleasePleaseConfig(
     );
   }
 }
+
+/**
+ * Point the web app's hosting and docs links at the new project:
+ * the Cloudflare project name (`<name>.pages.dev`) and the docs "Edit on GitHub" base URL.
+ */
+export async function updateWebHosting(
+  projectDir: string,
+  opts: ScaffoldOptions
+) {
+  const webDir = path.join(projectDir, "apps", "web");
+  const replacements: [string, [string, string][]][] = [
+    [
+      "cloudflare.config.ts",
+      [['name: "sveltyzer"', `name: "${opts.projectName}"`]],
+    ],
+    [
+      "package.json",
+      [["--project-name sveltyzer", `--project-name ${opts.projectName}`]],
+    ],
+    [
+      path.join("src", "lib", "docs", "source.ts"),
+      [["stepupgaming/sveltyzer", `${opts.githubUser}/${opts.projectName}`]],
+    ],
+  ];
+
+  for (const [file, pairs] of replacements) {
+    const filePath = path.join(webDir, file);
+    if (!(await fs.pathExists(filePath))) {
+      continue;
+    }
+    try {
+      let content = await fs.readFile(filePath, "utf-8");
+      for (const [from, to] of pairs) {
+        content = content.replaceAll(from, to);
+      }
+      await fs.writeFile(filePath, content, "utf-8");
+    } catch (err: unknown) {
+      log.warn(
+        `Failed to update ${file}: ${err instanceof Error ? err.message : String(err)}`
+      );
+    }
+  }
+}

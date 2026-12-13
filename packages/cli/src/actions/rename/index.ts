@@ -9,6 +9,7 @@ import {
   updateReleasePleaseConfig,
   updateRootPackageJson,
   updateSiteConfig,
+  updateWebHosting,
 } from "./web.js";
 
 /**
@@ -21,6 +22,7 @@ export async function renameProject(
 ): Promise<void> {
   // 1. Update site.ts specifically
   await updateSiteConfig(projectDir, opts);
+  await updateWebHosting(projectDir, opts);
 
   // 2. Update root package.json name and release-please config
   await updateRootPackageJson(projectDir, opts);
