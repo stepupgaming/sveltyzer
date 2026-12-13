@@ -3,6 +3,7 @@
   import { siteConfig } from "@workspace/core/config/site";
   import { getAppNavigation } from "@workspace/core/lib/app-navigation";
   import Logo from "@workspace/ui/components/landing/logo.svelte";
+  import { docHref, getPage } from "../docs/source";
 
   const nav = getAppNavigation();
 
@@ -15,12 +16,15 @@
   const sections: { label: string; links: FooterLink[] }[] = [
     {
       label: "Docs",
+      // Only link pages that exist: projects made with create-sveltyzer start with fewer docs.
       links: [
-        { title: "Introduction", href: "/docs" },
-        { title: "Quick start", href: "/docs/quick-start" },
-        { title: "Architecture", href: "/docs/architecture/overview" },
-        { title: "Tech stack", href: "/docs/tech-stack" },
-      ],
+        { title: "Introduction", slug: "" },
+        { title: "Quick start", slug: "quick-start" },
+        { title: "Architecture", slug: "architecture/overview" },
+        { title: "Tech stack", slug: "tech-stack" },
+      ]
+        .filter(({ slug }) => getPage(slug))
+        .map(({ title, slug }) => ({ title, href: docHref(slug) })),
     },
     {
       label: "Project",
