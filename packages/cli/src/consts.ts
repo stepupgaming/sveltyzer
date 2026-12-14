@@ -48,6 +48,7 @@ export const FILES_TO_CLEAN = [
   "packages/cli",
   ".github/FUNDING.yml",
   ".github/workflows/publish-cli.yml",
+  ".github/workflows/test-cli-ios.yml",
   ".github/assets",
 ] as const;
 

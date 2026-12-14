@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 (2026-12-13)
+
+### Bug Fixes
+
+* Bun projects: `bun run tauri` and the other workspace scripts ran `bun --cwd <dir> run`, which printed Bun's help instead of running the script. They now run `bun run --cwd <dir>`.
+* The default app identifier drops hyphens and underscores (`my-app` becomes `com.myapp.app`). Tauri rejected the old `com.my_app.app` and the native builds failed. The identifier prompt and `--identifier` now reject underscores too.
+* Yarn projects: install now generates the Paraglide messages and SvelteKit types, which Yarn skipped, so native builds failed with "Could not resolve './paraglide/messages.js'".
+
 ## 0.2.0 (2026-12-13)
 
 ### Features

@@ -12,6 +12,7 @@ import {
 import { runPrompts } from "./prompts.js";
 import { scaffold } from "./scaffold.js";
 import {
+  defaultIdentifier,
   toPascalCase,
   toSnakeCase,
   validateIdentifier,
@@ -84,8 +85,7 @@ const program = new Command()
         }
       }
 
-      const identifier =
-        flags.identifier ?? `com.${toSnakeCase(flags.name)}.app`;
+      const identifier = flags.identifier ?? defaultIdentifier(flags.name);
       const idErr = validateIdentifier(identifier);
       if (idErr) {
         cancel(idErr);

@@ -4,6 +4,7 @@ import pc from "picocolors";
 import type { PackageManager } from "./actions/package-manager.js";
 import { DEFAULT_VERSION } from "./consts.js";
 import {
+  defaultIdentifier,
   toPascalCase,
   toSnakeCase,
   validateIdentifier,
@@ -45,11 +46,11 @@ async function collectProjectInfo(defaultDir?: string) {
 
   const directory = defaultDir ?? `./${projectName}`;
 
-  const defaultIdentifier = `com.${toSnakeCase(projectName)}.app`;
+  const suggestedIdentifier = defaultIdentifier(projectName);
   const identifierRaw = exitIfCancelled(
     await text({
       message: "App identifier (reverse-domain)?",
-      placeholder: defaultIdentifier,
+      placeholder: suggestedIdentifier,
       validate: (val) => {
         if (!val) {
           return;
@@ -58,7 +59,7 @@ async function collectProjectInfo(defaultDir?: string) {
       },
     })
   );
-  const identifier = identifierRaw || defaultIdentifier;
+  const identifier = identifierRaw || suggestedIdentifier;
 
   const githubUserRaw = exitIfCancelled(
     await text({

@@ -45,7 +45,7 @@ npm create sveltyzer@latest -- --name my-app --github-user <your-github-username
 |---|---|
 | `-n, --name <name>` | Project name. Turns on non-interactive mode |
 | `-d, --directory <dir>` | Output directory (defaults to `./<name>`) |
-| `-i, --identifier <id>` | App identifier, reverse-domain (defaults to `com.<name_snake>.app`) |
+| `-i, --identifier <id>` | App identifier, reverse-domain (defaults to `com.<name>.app` with hyphens and underscores removed, e.g. `com.myapp.app`) |
 | `-g, --github-user <user>` | GitHub username or org (defaults to `your-github-username`) |
 | `-v, --app-version <ver>` | Initial version (defaults to `0.1.0`) |
 | `--no-install` | Skip the dependency install |
@@ -215,8 +215,9 @@ Then `package-manager.ts` adapts the project to the package manager. The CLI rea
 
 | What | Change |
 |---|---|
-| Root `package.json` | Adds `"workspaces": ["apps/*", "packages/*"]`, sets `packageManager` to the tool and version, and rewrites the `web`, `tauri`, `shadcn` and `deploy:web` scripts (`npm run -w apps/web`, `yarn workspace web`, `bun --cwd apps/web run`) |
+| Root `package.json` | Adds `"workspaces": ["apps/*", "packages/*"]`, sets `packageManager` to the tool and version, and rewrites the `web`, `tauri`, `shadcn` and `deploy:web` scripts (`npm run -w apps/web`, `yarn workspace web`, `bun run --cwd apps/web`) |
 | `workspace:*` versions | Become `*` for npm and Yarn 1, which do not support the protocol |
+| `prepare` scripts | Yarn skips `prepare` in workspaces, so Paraglide messages and SvelteKit types would not be generated on install. For Yarn 2+ they become `postinstall`; for Yarn 1 a root `postinstall` runs them after the install |
 | pnpm files | Deletes `pnpm-lock.yaml`, `pnpm-workspace.yaml` and `.npmrc`. The first install writes the new lockfile |
 | `tauri.conf.json` | `beforeDevCommand` and `beforeBuildCommand` use the new script runner |
 | Workflows | Swap the pnpm setup step and store cache for npm's cache, `corepack enable` (Yarn) or `oven-sh/setup-bun` |
@@ -245,7 +246,7 @@ In interactive mode, the CLI asks these questions:
 | Prompt | Default |
 |---|---|
 | What is your project name? | None (required) |
-| App identifier (reverse-domain)? | `com.<name_snake>.app` |
+| App identifier (reverse-domain)? | `com.<name>.app`, hyphens and underscores removed |
 | GitHub username / org (optional)? | `your-github-username` |
 | Initial version? | `0.1.0` |
 | Install dependencies? | Yes |

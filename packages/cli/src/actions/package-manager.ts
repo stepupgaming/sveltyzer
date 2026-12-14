@@ -18,6 +18,7 @@ const VERSION_RE = /^\d+\.\d+\.\d+[^\s]*$/;
 // whitespace runs, backticks, comments and table pipes.
 const PNPM_COMMAND_RE = /\bpnpm ([a-z][\w:-]*)((?: [^\s`#|]+)*)/g;
 const WORKSPACE_PROTOCOL_RE = /"workspace:\*"/g;
+const PREPARE_SCRIPT_RE = /"prepare":/g;
 const PACKAGE_MANAGER_FIELD_RE = /"packageManager": "[^"]*"/;
 const PACKAGE_MANAGER_LINE_RE = /\n\s*"packageManager": "[^"]*",?/;
 const PNPM_SETUP_STEP_RE =
@@ -116,7 +117,7 @@ function workspaceRun(pm: PackageManager, name: string, dir: string): string {
     case "yarn":
       return `yarn workspace ${name}`;
     default:
-      return `bun --cwd ${dir} run`;
+      return `bun run --cwd ${dir}`;
   }
 }
 
@@ -225,6 +226,18 @@ async function updateRootPackageJson(
       `${workspaceRun(pm, "native", "apps/native")} tauri${npmArgs}`
     );
     next = setScript(next, "web", workspaceRun(pm, "web", "apps/web"));
+    // Yarn 1 skips `prepare` in workspaces, and a workspace `postinstall` can
+    // run before every package is linked. The root `postinstall` runs last, so
+    // it runs the workspaces' `prepare` (Paraglide messages, SvelteKit types).
+    if (isYarnClassic(pm) && !next.includes('"postinstall"')) {
+      const steps = ["@workspace/i18n", "web", "native"]
+        .map((name) => `yarn workspace ${name} run prepare`)
+        .join(" && ");
+      next = next.replace(
+        '"scripts": {',
+        `"scripts": {\n    "postinstall": ${JSON.stringify(steps)},`
+      );
+    }
     if (!next.includes('"workspaces"')) {
       next = next.replace(
         '"private": true,',
@@ -333,7 +346,7 @@ async function updateLaunchConfig(
       case "yarn":
         return ["workspace", name, "dev"];
       default:
-        return ["--cwd", dir, "run", "dev"];
+        return ["run", "--cwd", dir, "dev"];
     }
   };
   await editFile(path.join(projectDir, ".claude", "launch.json"), (text) =>
@@ -375,6 +388,11 @@ export async function adaptPackageManager(
         next = next.replace(PNPM_COMPILE_RE, `${runCommand(pm)} compile`);
         if (!supportsWorkspaceProtocol(pm)) {
           next = next.replace(WORKSPACE_PROTOCOL_RE, '"*"');
+        }
+        // Yarn 2+ never runs `prepare`, so the Paraglide messages and SvelteKit
+        // types would not be generated. Yarn 1 is handled in the root package.
+        if (pm.name === "yarn" && !isYarnClassic(pm)) {
+          next = next.replace(PREPARE_SCRIPT_RE, '"postinstall":');
         }
         return next;
       })

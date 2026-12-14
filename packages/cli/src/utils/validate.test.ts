@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  defaultIdentifier,
   toPascalCase,
   toSnakeCase,
   validateIdentifier,
@@ -45,8 +46,8 @@ describe("validateVersion", () => {
 describe("validateIdentifier", () => {
   it("should accept valid reverse-domain identifiers", () => {
     expect(validateIdentifier("com.example.app")).toBeUndefined();
-    expect(validateIdentifier("org.my_org.app123")).toBeUndefined();
-    expect(validateIdentifier("com.test.my_app.mobile")).toBeUndefined();
+    expect(validateIdentifier("org.myorg.app123")).toBeUndefined();
+    expect(validateIdentifier("com.test.myapp.mobile")).toBeUndefined();
   });
 
   it("should reject empty input", () => {
@@ -61,6 +62,8 @@ describe("validateIdentifier", () => {
     expect(validateIdentifier("com.123.app")).toBeTypeOf("string");
     // Invalid characters
     expect(validateIdentifier("com.my-app.app")).toBeTypeOf("string");
+    // Tauri rejects underscores in bundle identifiers
+    expect(validateIdentifier("com.my_app.app")).toBeTypeOf("string");
     expect(validateIdentifier("Com.app.app")).toBeTypeOf("string");
     // Parts too short
     expect(validateIdentifier("c.app.app")).toBeTypeOf("string");
@@ -81,5 +84,17 @@ describe("toSnakeCase", () => {
     expect(toSnakeCase("my-app")).toBe("my_app");
     expect(toSnakeCase("test")).toBe("test");
     expect(toSnakeCase("hello-world-app")).toBe("hello_world_app");
+  });
+});
+
+describe("defaultIdentifier", () => {
+  it("builds a valid identifier from any project name", () => {
+    expect(defaultIdentifier("my-app")).toBe("com.myapp.app");
+    expect(defaultIdentifier("my_cool_app")).toBe("com.mycoolapp.app");
+    expect(defaultIdentifier("3d-viewer")).toBe("com.app3dviewer.app");
+    expect(defaultIdentifier("a")).toBe("com.appa.app");
+    for (const name of ["my-app", "my_cool_app", "3d-viewer", "a"]) {
+      expect(validateIdentifier(defaultIdentifier(name))).toBeUndefined();
+    }
   });
 });
