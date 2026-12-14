@@ -55,6 +55,8 @@
   "navigation_notifications": "Notifications",
   "navigation_log_out": "Se déconnecter",
   "navigation_search": "Rechercher...",
+  "navigation_search_tab": "Rechercher",
+  "navigation_profile": "Profil",
   "hotkeys_dialog_title": "Raccourcis Clavier",
   "hotkeys_dialog_description": "Liste des raccourcis.",
   "hotkeys_dialog_general": "Général",

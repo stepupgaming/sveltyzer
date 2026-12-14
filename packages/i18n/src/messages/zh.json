@@ -55,6 +55,8 @@
   "navigation_notifications": "通知",
   "navigation_log_out": "退出登录",
   "navigation_search": "搜索...",
+  "navigation_search_tab": "搜索",
+  "navigation_profile": "个人资料",
   "hotkeys_dialog_title": "键盘快捷键",
   "hotkeys_dialog_description": "快捷键列表",
   "hotkeys_dialog_general": "通用",

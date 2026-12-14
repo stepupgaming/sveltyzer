@@ -55,6 +55,8 @@
   "navigation_notifications": "Уведомления",
   "navigation_log_out": "Выйти",
   "navigation_search": "Поиск...",
+  "navigation_search_tab": "Поиск",
+  "navigation_profile": "Профиль",
   "hotkeys_dialog_title": "Горячие клавиши",
   "hotkeys_dialog_description": "Список клавиш.",
   "hotkeys_dialog_general": "Общее",

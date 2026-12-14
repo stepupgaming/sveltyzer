@@ -140,7 +140,7 @@ export const navigationData: NavigationData = {
       title: "Search",
       url: "#search",
       icon: Search,
-      translationKey: "search",
+      translationKey: "search_tab",
     },
     {
       title: "Dashboard",

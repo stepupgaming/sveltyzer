@@ -55,6 +55,8 @@
   "navigation_notifications": "Notifications",
   "navigation_log_out": "Log out",
   "navigation_search": "Search...",
+  "navigation_search_tab": "Search",
+  "navigation_profile": "Profile",
   "hotkeys_dialog_title": "Keyboard Shortcuts",
   "hotkeys_dialog_description": "List of all available keyboard shortcuts.",
   "hotkeys_dialog_general": "General",

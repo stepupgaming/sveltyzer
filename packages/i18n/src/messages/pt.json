@@ -55,6 +55,8 @@
   "navigation_notifications": "Notificações",
   "navigation_log_out": "Sair",
   "navigation_search": "Pesquisar...",
+  "navigation_search_tab": "Buscar",
+  "navigation_profile": "Perfil",
   "hotkeys_dialog_title": "Atalhos de Teclado",
   "hotkeys_dialog_description": "Lista de atalhos.",
   "hotkeys_dialog_general": "Geral",

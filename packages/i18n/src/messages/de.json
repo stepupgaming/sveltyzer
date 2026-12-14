@@ -55,6 +55,8 @@
   "navigation_notifications": "Benachrichtigungen",
   "navigation_log_out": "Abmelden",
   "navigation_search": "Suchen...",
+  "navigation_search_tab": "Suche",
+  "navigation_profile": "Profil",
   "hotkeys_dialog_title": "Tastaturkürzel",
   "hotkeys_dialog_description": "Liste aller Tastaturkürzel.",
   "hotkeys_dialog_general": "Allgemein",

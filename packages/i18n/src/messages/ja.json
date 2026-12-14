@@ -55,6 +55,8 @@
   "navigation_notifications": "通知",
   "navigation_log_out": "ログアウト",
   "navigation_search": "検索...",
+  "navigation_search_tab": "検索",
+  "navigation_profile": "プロフィール",
   "hotkeys_dialog_title": "キーボードショートカット",
   "hotkeys_dialog_description": "ショートカット一覧",
   "hotkeys_dialog_general": "一般",

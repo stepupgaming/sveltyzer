@@ -55,6 +55,8 @@
   "navigation_notifications": "Bildirimler",
   "navigation_log_out": "Çıkış Yap",
   "navigation_search": "Ara...",
+  "navigation_search_tab": "Ara",
+  "navigation_profile": "Profil",
   "hotkeys_dialog_title": "Klavye Kısayolları",
   "hotkeys_dialog_description": "Tüm kullanılabilir klavye kısayollarının listesi.",
   "hotkeys_dialog_general": "Genel",

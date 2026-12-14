@@ -55,6 +55,8 @@
   "navigation_notifications": "Notifiche",
   "navigation_log_out": "Esci",
   "navigation_search": "Cerca...",
+  "navigation_search_tab": "Cerca",
+  "navigation_profile": "Profilo",
   "hotkeys_dialog_title": "Scorciatoie da Tastiera",
   "hotkeys_dialog_description": "Elenco delle scorciatoie.",
   "hotkeys_dialog_general": "Generale",

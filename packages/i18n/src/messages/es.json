@@ -55,6 +55,8 @@
   "navigation_notifications": "Notificaciones",
   "navigation_log_out": "Cerrar sesión",
   "navigation_search": "Buscar...",
+  "navigation_search_tab": "Buscar",
+  "navigation_profile": "Perfil",
   "hotkeys_dialog_title": "Atajos de Teclado",
   "hotkeys_dialog_description": "Lista de todos los atajos.",
   "hotkeys_dialog_general": "General",

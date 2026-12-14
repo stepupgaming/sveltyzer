@@ -50,9 +50,29 @@
     };
   }
 
-  const isItemActive = (item: MobileBottomNavItem) =>
-    nav.pathname === item.url ||
-    (item.url !== "/" && nav.pathname.startsWith(item.url));
+  const isDrawerItem = (item: MobileBottomNavItem) =>
+    item.url === "#search" || item.url === "#profile";
+
+  // An open drawer owns the highlight; otherwise the tab for the current page.
+  const openDrawerUrl = $derived.by(() => {
+    if (commandPaletteStore.isOpen) {
+      return "#search";
+    }
+    if (profileDrawerStore.isOpen) {
+      return "#profile";
+    }
+    return null;
+  });
+
+  const isItemActive = (item: MobileBottomNavItem) => {
+    if (openDrawerUrl) {
+      return item.url === openDrawerUrl;
+    }
+    return (
+      nav.pathname === item.url ||
+      (item.url !== "/" && nav.pathname.startsWith(item.url))
+    );
+  };
 
   const CLOSE_TIMEOUT_MS = 300;
 
@@ -79,7 +99,7 @@
   // says: Search and Profile toggle their drawer, the other tabs close any
   // open drawer and go to their page.
   const handleClick = async (item: MobileBottomNavItem, event: MouseEvent) => {
-    if (item.url === "#search" || item.url === "#profile") {
+    if (isDrawerItem(item)) {
       event.preventDefault();
       const store =
         item.url === "#search" ? commandPaletteStore : profileDrawerStore;
@@ -115,7 +135,9 @@
     {#each items as item (item.url)}
       {@const isActive = isItemActive(item)}
       <a
-        aria-current={isActive ? "page" : undefined}
+        aria-current={isActive && !isDrawerItem(item) ? "page" : undefined}
+        aria-expanded={isDrawerItem(item) ? isActive : undefined}
+        aria-label={t(item.translationKey)}
         class={cn(
           "relative flex min-w-0 items-center justify-center gap-0 px-3 font-medium text-sm outline-none",
           "transition-[color,gap] active:translate-y-px",
