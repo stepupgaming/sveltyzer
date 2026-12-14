@@ -13,8 +13,8 @@
     "shadcn": "pnpm --filter @workspace/ui shadcn",
     "tauri": "pnpm --filter native tauri",
     "web": "pnpm --filter web",
-    "deps:check": "taze -r",
-    "deps:update": "taze -r -w -i -I"
+    "deps:check": "taze -r --maturity-period 2",
+    "deps:update": "taze -r -w -i -I --maturity-period 2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",
