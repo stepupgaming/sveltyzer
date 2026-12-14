@@ -1,4 +1,3 @@
-import { execSync } from "node:child_process";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -16,6 +15,12 @@ import { cleanFiles } from "./actions/clean.js";
 import { cloneTemplate } from "./actions/clone.js";
 import { initGit } from "./actions/git.js";
 import { installDeps } from "./actions/install.js";
+import {
+  adaptPackageManager,
+  type PackageManager,
+  renderForPackageManager,
+  runCommand,
+} from "./actions/package-manager.js";
 import { renameProject } from "./actions/rename/index.js";
 import type { ScaffoldOptions } from "./prompts.js";
 
@@ -57,9 +62,25 @@ async function downloadFiles(
   s.stop("Project files downloaded.");
 }
 
+async function renderTemplate(
+  from: string,
+  to: string,
+  projectName: string,
+  pm: PackageManager
+): Promise<void> {
+  const template = await fs.readFile(from, "utf-8");
+  await fs.writeFile(
+    to,
+    renderForPackageManager(
+      template.replace(/\{\{PROJECT_NAME\}\}/g, projectName),
+      pm
+    )
+  );
+}
+
 async function applyTemplates(
   projectDir: string,
-  projectName: string,
+  opts: ScaffoldOptions,
   s: ReturnType<typeof spinner>
 ): Promise<void> {
   s.start("Applying project templates…");
@@ -68,24 +89,26 @@ async function applyTemplates(
   const docsTarget = path.join(projectDir, "apps", "web", "content", "docs");
   await fs.remove(docsTarget);
   await fs.copy(path.join(templatesDir, "docs"), docsTarget);
+  for (const file of await fs.readdir(docsTarget)) {
+    if (file.endsWith(".md")) {
+      const docPath = path.join(docsTarget, file);
+      await renderTemplate(
+        docPath,
+        docPath,
+        opts.projectName,
+        opts.packageManager
+      );
+    }
+  }
 
-  const readmeTemplate = await fs.readFile(
-    path.join(templatesDir, "README.md"),
-    "utf-8"
-  );
-  await fs.writeFile(
-    path.join(projectDir, "README.md"),
-    readmeTemplate.replace(/\{\{PROJECT_NAME\}\}/g, projectName)
-  );
-
-  const agentsTemplate = await fs.readFile(
-    path.join(templatesDir, "AGENTS.md"),
-    "utf-8"
-  );
-  await fs.writeFile(
-    path.join(projectDir, "AGENTS.md"),
-    agentsTemplate.replace(/\{\{PROJECT_NAME\}\}/g, projectName)
-  );
+  for (const file of ["README.md", "AGENTS.md"]) {
+    await renderTemplate(
+      path.join(templatesDir, file),
+      path.join(projectDir, file),
+      opts.projectName,
+      opts.packageManager
+    );
+  }
   s.stop("Templates applied.");
 }
 
@@ -107,28 +130,12 @@ async function tryInitGit(
 
 async function tryInstallDeps(
   projectDir: string,
-  s: ReturnType<typeof spinner>
+  s: ReturnType<typeof spinner>,
+  pm: PackageManager
 ): Promise<boolean> {
-  s.start("Checking environment…");
-  let pnpmFound = true;
+  s.start(`Installing dependencies with ${pm.name}…`);
   try {
-    execSync("pnpm --version", { stdio: "ignore" });
-    s.stop("Environment ok.");
-  } catch {
-    s.stop("pnpm not found.");
-    pnpmFound = false;
-  }
-
-  if (!pnpmFound) {
-    log.warn(
-      "Your project is created! However, dependencies could not be installed because pnpm was not found on your system. Once you install pnpm, you can run `pnpm install` inside the project directory."
-    );
-    return false;
-  }
-
-  s.start("Installing dependencies…");
-  try {
-    await installDeps(projectDir);
+    await installDeps(projectDir, pm);
     s.stop("Dependencies installed.");
     return true;
   } catch (err: unknown) {
@@ -147,10 +154,11 @@ export async function scaffold(opts: ScaffoldOptions): Promise<void> {
 
   const s = spinner();
   let depsInstalled = false;
+  const pm = opts.packageManager;
 
   try {
     await downloadFiles(projectDir, opts.branch, s);
-    await applyTemplates(projectDir, opts.projectName, s);
+    await applyTemplates(projectDir, opts, s);
 
     s.start("Configuring project…");
     await renameProject(projectDir, opts);
@@ -158,6 +166,7 @@ export async function scaffold(opts: ScaffoldOptions): Promise<void> {
 
     s.start("Cleaning up…");
     await cleanFiles(projectDir);
+    await adaptPackageManager(projectDir, pm);
     s.stop("Done.");
 
     if (opts.initGit) {
@@ -165,7 +174,7 @@ export async function scaffold(opts: ScaffoldOptions): Promise<void> {
     }
 
     if (opts.installDeps) {
-      depsInstalled = await tryInstallDeps(projectDir, s);
+      depsInstalled = await tryInstallDeps(projectDir, s, pm);
     }
   } catch (err: unknown) {
     s.stop("Setup failed.");
@@ -180,7 +189,11 @@ export async function scaffold(opts: ScaffoldOptions): Promise<void> {
 
   // Done
   note(
-    [`cd ${opts.directory}`, depsInstalled ? "" : "pnpm install", "pnpm dev"]
+    [
+      `cd ${opts.directory}`,
+      depsInstalled ? "" : `${pm.name} install`,
+      `${runCommand(pm)} dev`,
+    ]
       .filter(Boolean)
       .join("\n"),
     "Next steps"

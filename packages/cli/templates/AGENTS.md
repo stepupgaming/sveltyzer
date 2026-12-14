@@ -1,13 +1,13 @@
 # {{PROJECT_NAME}}
 
-Cross-platform app built with SvelteKit, Svelte 5 and Tauri 2 in a pnpm monorepo. The web app (`apps/web`) runs with server-side rendering and a Markdown docs site (mdsvex). The native app (`apps/native`) builds the same SvelteKit code as a static SPA, which Tauri 2 loads into the system webview on Windows, macOS, Linux, Android and iOS. Both apps import their pages, stores and layout from `packages/core`, and their design system from `packages/ui`. A change to a component in `packages/ui` shows up everywhere.
+Cross-platform app built with SvelteKit, Svelte 5 and Tauri 2 in a {{PM}} workspace monorepo. The web app (`apps/web`) runs with server-side rendering and a Markdown docs site (mdsvex). The native app (`apps/native`) builds the same SvelteKit code as a static SPA, which Tauri 2 loads into the system webview on Windows, macOS, Linux, Android and iOS. Both apps import their pages, stores and layout from `packages/core`, and their design system from `packages/ui`. A change to a component in `packages/ui` shows up everywhere.
 
 The project includes 40+ OKLCh colour themes with light and dark variants, i18n for 10 languages (Paraglide JS), a command palette (Cmd+K), keyboard shortcuts and a sidebar dashboard layout. State lives in Svelte runes stores (`*.svelte.ts`) persisted to localStorage. Styling uses Tailwind CSS v4 with shadcn-svelte components built on bits-ui. `packages/3d` holds optional Threlte (three.js) scenes.
 
 ## Setup and commands
 
 ```bash
-# Install: always use pnpm, never npm/yarn
+# Install: always use {{PM}}, never mix package managers
 pnpm install
 
 # Development (web on :3001, native frontend on :3000)
@@ -69,7 +69,7 @@ Both apps import from `@workspace/core`, which uses `@workspace/ui` and `@worksp
 
 ### Do not
 
-- Do not use npm or yarn. This repo uses pnpm (v10+, via corepack).
+- Do not mix package managers. This project uses {{PM}}, and its lockfile is the only one.
 - Do not add app-specific dependencies to shared packages (`core`, `ui`, `i18n`).
 - Do not add server-only code (`+page.server.ts`, `+server.ts`) to `packages/core`: it must also run in the static native build.
 - Do not edit generated directories: `.svelte-kit/`, `.cloudflare/`, `.turbo/`, `build/`, `dist/`, `node_modules/`, `packages/i18n/src/paraglide/`. Edit `apps/native/src-tauri/gen/` only by hand when renaming the app.

@@ -1,6 +1,7 @@
 import process from "node:process";
 import { cancel, confirm, isCancel, log, note, text } from "@clack/prompts";
 import pc from "picocolors";
+import type { PackageManager } from "./actions/package-manager.js";
 import { DEFAULT_VERSION } from "./consts.js";
 import {
   toPascalCase,
@@ -17,6 +18,7 @@ export interface ScaffoldOptions {
   identifier: string;
   initGit: boolean;
   installDeps: boolean;
+  packageManager: PackageManager;
   projectName: string;
   projectNamePascal: string;
   projectNameSnake: string;
@@ -106,7 +108,8 @@ async function collectFlags() {
  * If the user cancels at any point, the process exits.
  */
 export async function runPrompts(
-  defaultDir?: string
+  defaultDir: string | undefined,
+  packageManager: PackageManager
 ): Promise<ScaffoldOptions> {
   while (true) {
     const info = await collectProjectInfo(defaultDir);
@@ -122,6 +125,7 @@ export async function runPrompts(
       version: info.version,
       installDeps: flags.installDeps,
       initGit: flags.initGit,
+      packageManager,
       branch: "master",
     };
 
@@ -133,7 +137,7 @@ export async function runPrompts(
         `${pc.bold("GitHub user")}   ${opts.githubUser}`,
         `${pc.bold("Identifier")}    ${opts.identifier}`,
         `${pc.bold("Version")}       ${opts.version}`,
-        `${pc.bold("Install deps")}  ${opts.installDeps ? "yes" : "no"}`,
+        `${pc.bold("Install deps")}  ${opts.installDeps ? `yes, with ${packageManager.name}` : "no"}`,
         `${pc.bold("Init Git")}      ${opts.initGit ? "yes" : "no"}`,
       ].join("\n"),
       "Summary"

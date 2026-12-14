@@ -25,7 +25,7 @@ bunx create-sveltyzer@latest
 The CLI walks you through project name, GitHub username, app identifier, and version interactively. You can also skip the prompts:
 
 ```bash
-npm create sveltyzer@latest --name <your-project-name> --github-user <your-github-username> --no-install
+npm create sveltyzer@latest -- --name <your-project-name> --github-user <your-github-username> --no-install
 ```
 
 ### Options
@@ -37,7 +37,8 @@ npm create sveltyzer@latest --name <your-project-name> --github-user <your-githu
 | `-i, --identifier <id>`    | App identifier (reverse-domain)     | `com.<name>.app`       |
 | `-g, --github-user <user>` | GitHub username or org              | `your-github-username` |
 | `-v, --app-version <ver>`  | Initial version                     | `0.1.0`                |
-| `--no-install`             | Skip dependency installation (pnpm) |                        |
+| `--no-install`             | Skip dependency installation        |                        |
+| `-p, --package-manager <pm>` | `npm`, `pnpm`, `yarn` or `bun`    | the one that ran the command |
 | `--no-git`                 | Skip git initialization             |                        |
 | `-b, --branch <branch>`    | Template branch to clone            | `master`               |
 
@@ -48,7 +49,8 @@ npm create sveltyzer@latest --name <your-project-name> --github-user <your-githu
 3. Replaces all project identifiers and names with your values
 4. Restructures mobile directories (Android and iOS) and updates versions across all config files
 5. Cleans up scaffold-only files and repo references
-6. Initializes git and optionally installs dependencies
+6. Adapts scripts, lockfile, workflows and docs to npm, Yarn or Bun when you use one of them instead of pnpm
+7. Initializes git and optionally installs dependencies
 
 ## What's Next?
 
@@ -58,13 +60,13 @@ Once the project is scaffolded, navigate to your new directory and start the dev
 cd <your-project-name>
 
 # Run this only if you skipped dependency installation during scaffolding
-pnpm install
+pnpm install   # or npm install, yarn, bun install
 ```
 
 ### Start Developing
 
 ```bash
-pnpm dev
+pnpm dev       # or npm run dev, yarn dev, bun run dev
 ```
 
 ### Configuration

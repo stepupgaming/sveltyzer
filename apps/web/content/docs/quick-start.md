@@ -13,7 +13,7 @@ icon: Zap
 You need these installed on your machine:
 
 - *[Node.js](https://nodejs.org/)* v22 or higher
-- *[pnpm](https://pnpm.io/)* v10 or higher
+- A package manager: *npm*, *[pnpm](https://pnpm.io/)*, *[Yarn](https://yarnpkg.com/)* or *[Bun](https://bun.sh/)*. The new project uses whichever one runs the create command.
 - *[Rust](https://www.rust-lang.org/tools/install)* (latest stable) for native builds
 
 <Callout title="Platform Dependencies" type="warn">
@@ -59,6 +59,7 @@ The CLI is interactive by default, but you can pass flags to skip prompts:
 | `-v, --app-version <ver>`  | Initial version | `0.1.0` |
 | `--no-install` | Skip dependency installation | (false) |
 | `--no-git` | Skip git initialization | (false) |
+| `-p, --package-manager <pm>` | `npm`, `pnpm`, `yarn` or `bun` | the one that ran the command |
 | `-b, --branch <branch>` | Template branch to clone | `master` |
 
 Example:
@@ -67,6 +68,10 @@ npm create sveltyzer@latest -- --name <your-project-name> --github-user <your-gi
 ```
 
 ## 2. Local Development
+
+<Callout title="Package managers">
+  The commands on this page use pnpm. The CLI writes your project's README, AGENTS.md and docs with the commands for the package manager you picked: `npm run dev`, `yarn dev` or `bun run dev`. With npm, put `--` before flags: `npm run tauri -- android build --apk`.
+</Callout>
 
 <Steps>
   <Step>
@@ -132,7 +137,7 @@ The CLI applies basic renaming, but you should manually update the site URLs, he
 For production builds and distribution, see the platform-specific deployment guides:
 
 <Cards>
-  <Card title="Web" href="/docs/deployment/web" description="Deploy the SvelteKit app to Vercel or self-host." />
+  <Card title="Web" href="/docs/deployment/web" description="Deploy the SvelteKit app to Cloudflare Pages or another host." />
   <Card title="Desktop" href="/docs/deployment/desktop" description="Local and CI builds for Windows, macOS, and Linux." />
   <Card title="Android" href="/docs/deployment/android" description="Keystore signing, CI secrets, and APK generation." />
   <Card title="iOS" href="/docs/deployment/ios" description="Prerequisites and local building for Apple devices." />

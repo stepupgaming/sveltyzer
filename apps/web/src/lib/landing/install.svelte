@@ -14,7 +14,7 @@
     <SectionHead
       index="05"
       label="Install"
-      lede="Node 20+, pnpm 10 and, for native builds, the Rust toolchain. pnpm dev starts the web app and the desktop app side by side."
+      lede="Node 22+, a package manager (npm, pnpm, Yarn or Bun) and, for native builds, the Rust toolchain. The dev script starts the web app and the desktop app side by side."
       title="Start from the template."
     />
     <div class="mt-12 grid gap-6 lg:grid-cols-12">

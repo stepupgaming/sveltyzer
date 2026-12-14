@@ -5,7 +5,7 @@
 ### Prerequisites
 
 - **[Node.js](https://nodejs.org/)** v22 or higher
-- **[pnpm](https://pnpm.io/installation)** v10 or higher
+- {{PM_PREREQ}}
 - **[Rust](https://www.rust-lang.org/tools/install)** (latest stable, needed for native builds)
 
 > [!NOTE]

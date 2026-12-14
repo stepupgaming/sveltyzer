@@ -48,13 +48,14 @@ npm create sveltyzer@latest -- --name my-app --github-user <your-github-username
 | `-i, --identifier <id>` | App identifier, reverse-domain (defaults to `com.<name_snake>.app`) |
 | `-g, --github-user <user>` | GitHub username or org (defaults to `your-github-username`) |
 | `-v, --app-version <ver>` | Initial version (defaults to `0.1.0`) |
-| `--no-install` | Skip `pnpm install` |
+| `--no-install` | Skip the dependency install |
+| `-p, --package-manager <pm>` | `npm`, `pnpm`, `yarn` or `bun` (defaults to the one that ran the command) |
 | `--no-git` | Skip `git init` |
 | `-b, --branch <branch>` | Template branch to download (defaults to `master`) |
 | `-V, --version` | Print the CLI version |
 
 <Callout type="warn">
-Only `--directory` is used in interactive mode. The other flags take effect only together with `--name`. Without it, the prompts decide, and the branch is always `master`.
+Only `--directory` and `--package-manager` are used in interactive mode. The other flags take effect only together with `--name`. Without it, the prompts decide, and the branch is always `master`.
 </Callout>
 
 Project names may use lowercase letters, numbers, hyphens and underscores, and cannot start or end with a hyphen or underscore. The identifier must have at least three dot-separated parts, each starting with a lowercase letter.
@@ -80,6 +81,8 @@ Project names may use lowercase letters, numbers, hyphens and underscores, and c
         <File name="clean.ts" />
         <File name="git.ts" />
         <File name="install.ts" />
+        <File name="package-manager.ts" />
+        <File name="package-manager.test.ts" />
       </Folder>
       <Folder name="utils">
         <File name="validate.ts" />
@@ -208,6 +211,18 @@ export const FILES_TO_CLEAN = [
 
 It also removes the `packages/cli` entries from `release-please-config.json` and `.release-please-manifest.json`.
 
+Then `package-manager.ts` adapts the project to the package manager. The CLI reads it from `npm_config_user_agent`, which npm, pnpm, Yarn and Bun all set when they run a create command, or from `--package-manager`. For pnpm nothing changes. For the others it:
+
+| What | Change |
+|---|---|
+| Root `package.json` | Adds `"workspaces": ["apps/*", "packages/*"]`, sets `packageManager` to the tool and version, and rewrites the `web`, `tauri`, `shadcn` and `deploy:web` scripts (`npm run -w apps/web`, `yarn workspace web`, `bun --cwd apps/web run`) |
+| `workspace:*` versions | Become `*` for npm and Yarn 1, which do not support the protocol |
+| pnpm files | Deletes `pnpm-lock.yaml`, `pnpm-workspace.yaml` and `.npmrc`. The first install writes the new lockfile |
+| `tauri.conf.json` | `beforeDevCommand` and `beforeBuildCommand` use the new script runner |
+| Workflows | Swap the pnpm setup step and store cache for npm's cache, `corepack enable` (Yarn) or `oven-sh/setup-bun` |
+| README, AGENTS.md, docs | Every `pnpm <script>` becomes `npm run`, `yarn` or `bun run`, and `pnpm dlx` becomes `npx`, `yarn dlx` or `bunx` |
+| Yarn 2+ | Writes `.yarnrc.yml` with `nodeLinker: node-modules`, because the Svelte tooling does not support Plug'n'Play |
+
   </Tab>
   <Tab value="5. Git">
 
@@ -216,12 +231,12 @@ Runs `git init`, `git add .` and a first commit with the message `chore: initial
   </Tab>
   <Tab value="6. Install">
 
-Runs `pnpm install` unless `--no-install` was passed. It first runs `pnpm --version`. If pnpm is missing, the project is still created, and the CLI tells the user to install pnpm and run `pnpm install` in the project folder.
+Runs `<package manager> install` unless `--no-install` was passed. If pnpm was picked but is not installed, it runs `npx pnpm@10 install` instead. If the install fails, the project is still created and the CLI prints a warning.
 
   </Tab>
 </Tabs>
 
-If any of steps 1 to 4 fails, the CLI deletes the output directory and exits with an error. At the end it prints the next steps: `cd` into the project, `pnpm install` if it did not run, and `pnpm dev`.
+If any of steps 1 to 4 fails, the CLI deletes the output directory and exits with an error. At the end it prints the next steps: `cd` into the project, the install command if it did not run, and the dev command for the chosen package manager.
 
 ## Interactive Prompts
 

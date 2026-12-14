@@ -1,6 +1,6 @@
 // Turns the Cloudflare adapter's Worker output into a Cloudflare Pages folder,
 // so the site can be served from the free <project>.pages.dev address.
-// Run after `vite build`; `pnpm web deploy` does both and then uploads the folder.
+// Run after `vite build`; `pnpm deploy:web` does both and then uploads the folder.
 import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 

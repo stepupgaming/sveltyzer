@@ -43,7 +43,7 @@ yarn create sveltyzer@latest
 bunx create-sveltyzer@latest
 ```
 
-The CLI asks for a project name, app identifier and GitHub user, downloads the template, renames everything to match, and can set up git and install dependencies. To skip the questions:
+The new project uses the package manager that ran the command: its scripts, lockfile, CI workflows and docs are set up for npm, pnpm, Yarn or Bun. The CLI asks for a project name, app identifier and GitHub user, downloads the template, renames everything to match, and can set up git and install dependencies. To skip the questions:
 
 ```bash
 npm create sveltyzer@latest -- --name my-app --github-user my-name --no-install
@@ -53,11 +53,11 @@ Then:
 
 ```bash
 cd my-app
-pnpm install   # if you skipped it
-pnpm dev       # web and desktop together
+npm install    # if you skipped it
+npm run dev    # web and desktop together
 ```
 
-You need Node.js 22+, pnpm 10+ and, for native builds, Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
+The rest of this README uses pnpm, which this repo itself uses. You need Node.js 22+ and, for native builds, Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
 
 ## What's in it
 
