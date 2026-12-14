@@ -1,6 +1,6 @@
 {
   "name": "@workspace/3d",
-  "version": "2.1.6",
+  "version": "2.2.0",
   "type": "module",
   "private": true,
   "description": "Optional Threlte (Three.js for Svelte) scenes. Apps that never import it ship no 3D code.",

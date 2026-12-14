@@ -1,6 +1,6 @@
 {
   "name": "native",
-  "version": "2.1.6",
+  "version": "2.2.0",
   "type": "module",
   "private": true,
   "imports": {
