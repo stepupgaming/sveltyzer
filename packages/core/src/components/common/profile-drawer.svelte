@@ -20,7 +20,10 @@
 <Drawer.Root
   bind:open={() => profileDrawerStore.isOpen, profileDrawerStore.setOpen}
 >
-  <Drawer.Content class="p-2">
+  <!-- Ends above the mobile bottom bar, which stays tappable over drawers. -->
+  <Drawer.Content
+    class="bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] p-2"
+  >
     <Drawer.Header class="sr-only">
       <Drawer.Title>{m.navigation_account()}</Drawer.Title>
       <Drawer.Description>{user.name}</Drawer.Description>

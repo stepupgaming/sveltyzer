@@ -54,25 +54,60 @@
     nav.pathname === item.url ||
     (item.url !== "/" && nav.pathname.startsWith(item.url));
 
-  const handleClick = (item: MobileBottomNavItem, event: MouseEvent) => {
-    if (item.url === "#search") {
-      event.preventDefault();
-      commandPaletteStore.open();
+  const CLOSE_TIMEOUT_MS = 300;
+
+  const anyDrawerOpen = () =>
+    commandPaletteStore.isOpen || profileDrawerStore.isOpen;
+
+  // A drawer adds a history entry and goes back when it closes (see
+  // useDrawerHistory). Wait for that before navigating, or the back step
+  // would undo the navigation.
+  const closeDrawers = async () => {
+    if (!anyDrawerOpen()) {
+      return;
     }
-    if (item.url === "#profile") {
+    const wentBack = new Promise<void>((resolve) => {
+      window.addEventListener("popstate", () => resolve(), { once: true });
+      setTimeout(resolve, CLOSE_TIMEOUT_MS);
+    });
+    commandPaletteStore.close();
+    profileDrawerStore.close();
+    await wentBack;
+  };
+
+  // The bar stays above an open drawer, so one tap always does what the tab
+  // says: Search and Profile toggle their drawer, the other tabs close any
+  // open drawer and go to their page.
+  const handleClick = async (item: MobileBottomNavItem, event: MouseEvent) => {
+    if (item.url === "#search" || item.url === "#profile") {
       event.preventDefault();
-      profileDrawerStore.open();
+      const store =
+        item.url === "#search" ? commandPaletteStore : profileDrawerStore;
+      const wasOpen = store.isOpen;
+      await closeDrawers();
+      if (!wasOpen) {
+        store.open();
+      }
+      return;
+    }
+    if (anyDrawerOpen()) {
+      event.preventDefault();
+      await closeDrawers();
+      nav.navigate(item.href ?? item.url);
     }
   };
 </script>
 
+<!-- data-svaul-ignore keeps the bar usable while a drawer is open; z-index
+     puts it above the drawer overlay (svaul's starts at 999). -->
 <nav
   class={cn(
-    "fixed inset-x-0 bottom-0 z-50 border-t bg-background md:hidden",
+    "fixed inset-x-0 bottom-0 z-[1001] border-t bg-background md:hidden",
     "pb-[env(safe-area-inset-bottom)]",
     "[-webkit-tap-highlight-color:transparent]",
     className
   )}
+  data-svaul-ignore
 >
   <div
     class="mx-auto flex h-14 max-w-[480px] items-stretch justify-around px-2"

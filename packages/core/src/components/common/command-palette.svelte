@@ -286,7 +286,7 @@
 {#if isMobile.current}
   <Drawer.Root bind:open={getOpen, setOpen}>
     <Drawer.Content
-      class="h-[96dvh] overflow-hidden"
+      class="bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] h-[calc(96dvh-3.5rem-1px-env(safe-area-inset-bottom))] overflow-hidden"
       onOpenAutoFocus={(e: Event) => e.preventDefault()}
     >
       <Drawer.Header class="sr-only">
